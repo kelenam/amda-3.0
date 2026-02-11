@@ -1,0 +1,50 @@
+---
+import DefaultHero from "../../components/Headings/DefaultHero.astro";
+import Intro from "../../components/Sections/Intro";
+import Layout from "../../layouts/Layout.astro";
+const data = {
+	header: {
+		title: "About",
+		display_title: "About AMDA",
+		hero_image: {
+			url: "https://amda-main.s3.amazonaws.com/images/page-banners/20170924_la_kiss-me-kate_musical_perf_megan-cullen7577-webhero-1.jpg",
+			alt: "",
+		},
+	},
+	intro: {
+		page_nav: {
+			sidebar: [
+				{
+					title: "Campuses",
+					link: "/campuses",
+					subpages: [
+						{ title: "New York Campus", link: "/campuses/new-york" },
+						{ title: "Los Angeles Campus", link: "/campuses/los-angeles" },
+					],
+				},
+				{
+					title: "Videos",
+					link: "/videos",
+					subpages: [
+						{ title: "Featured Videos", link: "/videos" },
+						{ title: "Alumni Videos", link: "/videos/alumni-videos" },
+					],
+				},
+			],
+			breadcrumbs: [],
+		},
+		tagline:
+			"Success in the performing arts goes beyond talent. From day one, AMDA prepares you to enter the competitive industry with world-class training in Los Angeles and New York City.",
+		body: `Learn from active industry professionals—Broadway performers, directors, choreographers, and producers—while gaining the skills that will last a lifetime.
+        It’s time for your next role—you're ready.
+        Welcome to AMDA!`,
+	},
+	page_content: {},
+};
+---
+
+<Layout>
+	<DefaultHero details={data.header} />
+	<Intro details={data.intro} client:load />
+	<!-- Intro -->
+</Layout>

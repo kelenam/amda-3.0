@@ -9,6 +9,23 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.17.1"
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/sitemap": "^3.7.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "@tailwindplus/elements": "^1.0.22",
+    "@types/react": "^19.2.13",
+    "@types/react-dom": "^19.2.3",
+    "@vimeo/player": "^2.30.2",
+    "astro": "^5.17.1",
+    "html-to-react": "^1.7.0",
+    "nuka-carousel": "^8.2.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "react-player": "^3.4.0",
+    "tailwindcss": "^4.1.18"
+  },
+  "devDependencies": {
+    "@headlessui/react": "^2.0.0",
+    "@heroicons/react": "^2.0.18"
   }
 }

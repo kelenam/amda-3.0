@@ -1,0 +1,23 @@
+---
+import DefaultHero from "../components/Headings/DefaultHero.astro";
+import Layout from "../layouts/Layout.astro";
+const data = {
+    header: {
+        title: "Giving",
+        display_title: "Giving",
+        hero_image: {
+            url: "https://amda-main.s3.amazonaws.com/assets/dark-fuchsia-bg.jpg",
+            alt: ""
+         }
+    },
+    page_navigation: {},
+    intro: {
+    },
+    page_content: {
+		
+    }
+}
+---
+<Layout>
+    <DefaultHero data={data.header}/>
+</Layout>

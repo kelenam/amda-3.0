@@ -1,0 +1,185 @@
+---
+import { Carousel } from "nuka-carousel";
+
+const details = {
+	title: "See What's Happening at AMDA",
+	description:
+		"Whether an acclaimed alum joins us at an Open House event or as a guest speaker for an exclusive Preview Class, AMDA always has an event you won't want to miss!",
+	more_content_link: "#",
+	more_content_title: "Browse All Events",
+	carousel_items: [
+		{
+			id: "1",
+			title: "",
+			link: "#",
+			image: {
+				url: "https://amda-main.s3.amazonaws.com/images/la_alumni_banner-openhouse-202601.jpg",
+				alt: "na",
+			},
+		},
+		{
+			id: "1",
+			title: "",
+			link: "#",
+			image: {
+				url: "https://amda-main.s3.amazonaws.com/images/la_alumni_banner-openhouse-202601.jpg",
+				alt: "na",
+			},
+		},
+		{
+			id: "1",
+			title: "",
+			link: "#",
+			image: {
+				url: "https://amda-main.s3.amazonaws.com/images/la_alumni_banner-openhouse-202601.jpg",
+				alt: "na",
+			},
+		},
+	],
+};
+---
+
+<div class="bg-linear-to-b from-primary via-primary to-white">
+	<div class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+		<div class="xl:mx-auto xl:max-w-7xl xl:px-8">
+			<div
+				class="px-4 sm:flex sm:items-center sm:justify-between sm:px-6 lg:px-8 xl:px-0"
+			>
+				<div class="mx-auto max-w-4xl text-center">
+					<p class="p-1 text-sm font-semibold uppercase tracking-wide">
+						<span
+							class="bg-linear-to-r from-secondary-lighter to-primary-lightest bg-clip-text text-transparent"
+						>
+							{/* {details.tagline} */}
+						</span>
+					</p>
+					<h2
+						id="#"
+						class="text-2xl font-extrabold text-white md:text-3xl lg:text-4xl"
+					>
+						{details.title}
+					</h2>
+					<p class="text-md mt-2 text-indigo-50 sm:mt-4 md:text-lg">
+						{details.description}
+					</p>
+				</div>
+			</div>
+			<a
+				href={details.more_content_link}
+				class="hidden pb-2 text-end text-sm font-medium text-primary-lightest hover:text-secondary-lighter sm:block"
+			>
+				{details.more_content_title}{" "}
+				{details.more_content_title && <span aria-hidden="true"> &rarr;</span>}
+				{
+					/* {details.continuation}
+                        {details.continuation ? (<span aria-hidden="true"> &rarr;</span>) : <span></span>} */
+				}
+			</a>
+			<div class="flow-root">
+				<div class="">
+					<div class="relative overflow-x-auto py-2">
+                        <Carousel autoplay showDots>
+							<div>Slide 1</div>
+							<div>Slide 2</div>
+							<div>Slide 3</div>
+							</Carousel>
+						<!-- <Carousel
+							id="non-mobile-carousel"
+							key="non-mobile-carousel"
+							autoplay={true}
+							autoplayInterval={3600}
+							transitionMode={"scroll"}
+							wrapAround={true}
+							withoutControls={true}
+							cellSpacing={8}
+							animation={"zoom"}
+							cellAlign={"center"}
+							pauseOnHover={true}
+							slidesToShow={3}
+							speed={1200}
+							class="hidden sm:block"
+						>
+							{
+								details.carousel_items.map((card) => (
+									<a
+										key={card.id}
+										href={card.link}
+										class="relative flex h-52 w-80 flex-col overflow-hidden xl:rounded-xl p-6 hover:saturate-150 xl:w-auto md:rounded-none"
+									>
+										<span aria-hidden="true" class="absolute inset-0">
+											<img
+												src={card.image && card.image.url}
+												alt={card.image && card.image.alt}
+												class="h-full w-full object-cover object-center"
+											/>
+										</span>
+										{/* 
+                                    <span
+                                        aria-hidden="true"
+                                        class="absolute inset-x-0 bottom-0 h-full bg-gradient-to-t from-gray-900"
+                                    />
+                                    <span class="relative mt-auto pb-2 text-center text-2xl text-white">
+                                        {card.name} 
+                                    </span> */}
+									</a>
+								))
+							}
+						</Carousel> -->
+						<!-- <Carousel
+							id="mobile-carousel"
+							key="mobile-carousel"
+							autoplay={true}
+							autoplayInterval={2400}
+							transitionMode={"scroll"}
+							wrapAround={true}
+							withoutControls={true}
+							animation={"zoom"}
+							cellSpacing={1}
+							cellAlign={"center"}
+							pauseOnHover={true}
+							slidesToShow={1.5}
+							speed={850}
+							class="block sm:hidden"
+						>
+							{
+								details.carousel_items.map((card) => (
+									<a
+										key={card.id}
+										href={card.link}
+										class="relative flex h-48 w-80 flex-col overflow-hidden rounded-lg border border-primary-lightest object-fill p-6 hover:saturate-150 xl:w-auto"
+									>
+										<span aria-hidden="true" class="absolute inset-0">
+											<img
+												src={card.image && card.image.url}
+												alt={card.image && card.image.alt}
+												class="h-full w-full object-cover object-center"
+											/>
+										</span>
+										<span
+											aria-hidden="true"
+											class="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-gray-800 opacity-50"
+										/>
+										{/* <span class="relative mt-auto text-center text-xl font-bold text-white">
+                                        {card.title}
+                                    </span> */}
+									</a>
+								))
+							}
+						</Carousel> -->
+					</div>
+				</div>
+			</div>
+			<div class="mt-6 px-4 sm:hidden">
+				{details.more_content_link && (
+				<a
+					href={details.more_content_link}
+					class="block pb-2 text-center text-sm font-semibold text-primary-dark hover:text-secondary-dark hover:opacity-90"
+				>
+					Browse all Events
+					<span aria-hidden="true"> &rarr;</span>
+				</a>
+				)}
+			</div>
+		</div>
+	</div>
+</div>
