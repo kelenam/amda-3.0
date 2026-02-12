@@ -1,0 +1,32 @@
+---
+import DefaultHero from "../../../../components/Headings/DefaultHero.astro";
+import Intro from "../../../../components/Sections/Intro";
+import Layout from "../../../../layouts/Layout.astro";
+
+const data = {
+	header: {
+		title: "Acting",
+		display_title: "",
+		hero_image: {
+			url: "https://amda-main.s3.amazonaws.com/images/page-banners/20240825_ny_sound-stage_spencer-pazer_0174-rt-webhero-1.jpg",
+			alt: "",
+		},
+	},
+	intro: {
+		page_nav: {
+			sidebar: [],
+			breadcrumbs: [],
+		},
+		tagline:
+			"",
+		body: ``,
+	},
+	page_content: {},
+};
+---
+
+<Layout>
+	<DefaultHero data={data.header} />
+	<Intro data={data.intro} client:load />
+	<!-- Intro -->
+</Layout>

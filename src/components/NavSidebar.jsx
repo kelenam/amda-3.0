@@ -1,12 +1,12 @@
 import { Disclosure } from "@headlessui/react";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
-export default function NavSidebar({details}) {
+export default function NavSidebar({data}) {
 	return (
 		<div className="cms-nav-sidebar sm:pt-8 pt-4">
 			<div className="hidden sm:flex">
 				<div className="w-80 px-4 py-2 mb-4 text-md font-bold leading-6 text-gray-300 divide-y shadow-lg ring-1 ring-gray-900/5 shrink">
-					{details.map((item) => (
+					{data.map((item) => (
 						<Disclosure as="div" key={item.id}>
 							{({ open }) => (
 								<>

@@ -1,7 +1,7 @@
 ---
 import DefaultHero from "../../components/Headings/DefaultHero.astro";
 import Layout from "../../layouts/Layout.astro";
-const details = {
+const data = {
     header: {
         title: "Academics",
         display_title: "Academics",
@@ -19,5 +19,5 @@ const details = {
 }
 ---
 <Layout>
-    <DefaultHero details={details.header}/>
+    <DefaultHero data={data.header}/>
 </Layout>

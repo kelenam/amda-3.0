@@ -1,0 +1,109 @@
+---
+import DefaultHero from "../../../../components/Headings/DefaultHero.astro";
+import Intro from "../../../../components/Sections/Intro";
+import Layout from "../../../../layouts/Layout.astro";
+import AnchoredHeading from "../../../../components/AnchoredHeading";
+import HtmlToReact from "html-to-react";
+
+const htmlToReact = new HtmlToReact.Parser();
+
+const data = {
+	header: {
+		title: "Bachelor of Fine Arts",
+		display_title: "Bachelor of Fine Arts (BFA) Degree Programs",
+		hero_image: {
+			url: "https://amda-main.s3.amazonaws.com/images/page-banners/20240825_ny_sound-stage_spencer-pazer_0174-rt-webhero-1.jpg",
+			alt: "",
+		},
+	},
+	intro: {
+		page_nav: {
+			sidebar: [
+				{
+					title: "Campuses",
+					link: "/campuses",
+					subpages: [
+						{ title: "New York Campus", link: "/campuses/new-york" },
+						{ title: "Los Angeles Campus", link: "/campuses/los-angeles" },
+					],
+				},
+				{
+					title: "Videos",
+					link: "/videos",
+					subpages: [
+						{ title: "Featured Videos", link: "/videos" },
+						{ title: "Alumni Videos", link: "/videos/alumni-videos" },
+					],
+				},
+			],
+			breadcrumbs: [],
+		},
+		tagline:
+			"Transform your passion into a career with our BFA Degree programs, offering immersive training and industry connections in the vibrant entertainment hubs of New York City and Los Angeles.",
+		body: `Learn from active industry professionals—Broadway performers, directors, choreographers, and producers—while gaining the skills that will last a lifetime. <br>It’s time for your next role—you're ready.<br><br><strong>Welcome to AMDA!</strong>`,
+	},
+	page_content: `	<p>
+				The American Musical and Dramatic Academy’s Bachelor of Fine Arts (BFA)
+				degree programs combine a comprehensive, engaging college education with
+				rigorous conservatory-level artistic training. Join the <strong
+					>170+ performances</strong
+				> AMDA hosts each year to transform yourself into a multi-threat artist prepared
+				to work in the entertainment industry.
+			</p>`,
+};
+---
+
+<Layout>
+	<DefaultHero data={data.header} />
+	<Intro data={data.intro} client:load />
+	<!-- body -->
+			{htmlToReact.parse(data.page_content)}
+
+	<div class="py-2 max-w-6xl px-6 lg:px-8 mx-auto cms">
+		<div class="cms py-2 max-w-6xl mx-auto px-4 md:px-6 lg:px-8 xl:px-8">
+			<AnchoredHeading
+				data={{ title: "Bachelor of Fine Arts Degree Overview", type: "h2" }}
+			/>
+		<p>
+				Enter a welcoming, diverse community of creative artists from around the
+				world with <a rel="noopener noreferrer" href="/campuses"
+					><strong>Hollywood or Broadway</strong></a
+				> as your classroom. You will see firsthand how the entertainment business
+				works and learn from faculty who are active, experienced industry professionals.
+			</p><p>
+				Our 120-credit hour fine arts programs are eight semesters in length.
+				BFA degree programs can be completed in four years on the traditional
+				track OR in as little as two and a half years on the accelerated track.
+				Pathways through our New York City campus and online are also
+				available*.
+			</p><p>
+				All BFA degree programs require 30 credits of general education and 90
+				credits of artistic immersion courses.
+			</p><p>
+				<small
+					>*Credits earned through AMDA Certificate Program studies are not
+					applicable toward degree completion at the New York campus. These
+					credits are fully transferable to degree programs offered at AMDA Los
+					Angeles or AMDA Online.</small
+				>
+			</p><h3>Why Earn a Bachelor of Fine Arts Degree?</h3><p>
+				If you are looking to combine your artistic passion with a specialized
+				undergraduate degree, a BFA degree program may be your best path. Arts
+				degrees allow you to develop your talent inside and outside of the
+				classroom through intensive coursework and hands-on studio experiences
+				that teach you how the entertainment business works.
+			</p>
+		</div>
+	</div>
+	<!-- <div class="cms py-2 max-w-5xl mx-auto px-4 md:px-6 lg:px-8 xl:px-8">
+		<AnchoredHeading
+			data={{ title: "Bachelor of Fine Arts Degree Overview", type: "h2" }}
+		/>
+        <div
+            class="py-2 max-w-6xl px-6 lg:px-8 mx-auto cms"
+            key=""
+        >
+            {htmlToReact.parse(section.text)}
+        </div>
+	</div> -->
+</Layout>

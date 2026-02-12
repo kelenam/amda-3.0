@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @theme {
     --color-primary-lightest: #F2E3F7;
     --color-primary-lighter: #CA8DDD;
@@ -31,4 +32,100 @@
     --color-tertiary-dark: #0E9FDD;
     --color-tertiary-darker: #096B95;
     --color-tertiary-darkest: #043448;
+}
+
+.html a {
+    @apply text-secondary;
+}
+
+.cms a {
+    @apply text-secondary;
+}
+
+.cms h2 {
+    @apply mt-6 text-3xl font-extrabold tracking-tight text-secondary2 sm:text-4xl;
+}
+
+.cms h3 {
+    @apply mt-5 text-2xl sm:text-3xl font-bold text-gray-800;
+}
+
+.cms h4 {
+    @apply mt-4 text-2xl font-bold text-gray-800;
+}
+
+.cms h5 {
+    @apply mt-4 text-xl font-bold text-gray-800;
+}
+
+.cms p {
+    @apply leading-6 text-gray-700 pt-1 pb-2;
+}
+
+/* .cms p a {
+    @apply text-tertiary-dark;
+  } */
+
+.cms ul {
+    @apply list-disc ml-5 text-gray-600;
+}
+
+.cms ol {
+    @apply list-decimal ml-5 text-gray-600;
+}
+
+.cms li p {
+    @apply px-1 leading-6;
+}
+
+.cms hr {
+    @apply my-10 border border-gray-200;
+}
+
+.cms-nav-sidebar ul {
+    @apply list-none;
+}
+
+.cms table {
+    @apply my-1 border border-slate-200 pb-2 w-full sm:table-fixed table-auto break-words sm:break-normal;
+}
+
+.cms table h3 {
+    @apply text-2xl sm:text-3xl font-semibold text-gray-800;
+}
+
+.cms th {
+    @apply bg-slate-50 border-e border-slate-200;
+}
+
+.cms td {
+    @apply border border-slate-200;
+}
+
+.cms tr td p {
+    @apply leading-6 text-gray-700 pt-1;
+}
+
+.cms td h3 {
+    @apply p-2;
+}
+
+.cms td h4 {
+    @apply p-2;
+}
+
+.cms td h5 {
+    @apply p-2;
+}
+
+.cms td p {
+    @apply p-2;
+}
+
+.cms blockquote p {
+    @apply p-8 font-serif bg-gray-100 text-gray-800 rounded-sm italic;
+}
+
+.cms img {
+    @apply rounded-lg w-full;
 }
