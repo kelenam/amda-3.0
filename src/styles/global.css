@@ -34,6 +34,10 @@
     --color-tertiary-darkest: #043448;
 }
 
+.tagline {
+    @apply text-lg font-semibold leading-8 tracking-tight block bg-linear-to-r from-primary-light to-secondary-dark bg-clip-text text-transparent;
+}
+
 .html a {
     @apply text-secondary;
 }

@@ -26,13 +26,13 @@ export default function NavSidebarMobile({sidebar}) {
 								</Disclosure.Button>
 							</dt>
 							<Disclosure.Panel as="dd">
-								<div className="w-full p-4 text-md font-bold leading-6 text-gray-900 divide-y shadow-lg ring-1 ring-gray-900/5 shrink">
+								<div className="w-full p-4 text-md font-bold leading-6 text-gray-300 divide-y shadow-lg ring-1 ring-gray-900/5 shrink">
 									{sidebar.map((item) => (
 										<Disclosure key={item.id} as="div">
 											{({ open }) => (
 												<>
 													<dt className="flex">
-														<Disclosure.Button className="flex w-full items-start justify-between text-left text-gray">
+														<Disclosure.Button className="flex w-full items-start justify-between text-left text-primary">
 															<a
 																key={item.id}
 																href={item.link}

@@ -7,7 +7,7 @@ const html2React = new Html2React.Parser();
 
 export default function Intro({ data }) {
 	return (
-		<div className="max-w-5xl mx-auto">
+		<div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 xl:px-8">
 			{/* Sidebar Nav - Mobile Version */}
 			{data.page_nav.sidebar && data.page_nav.sidebar.length > 0 && (
 				<NavSidebarMobile sidebar={data.page_nav.sidebar} />
@@ -38,7 +38,7 @@ export default function Intro({ data }) {
 						{data.tagline && (
 							<h2
 								className={classNames(
-									"sm:pt-8 pt-4 tracking-tight text-gray-900 block bg-gradient-to-r from-primary-light to-tertiary-dark bg-clip-text text-transparent text-3xl sm:text-4xl font-light italic max-w-6xl",
+									"sm:pt-8 pt-4 tracking-tight block bg-gradient-to-r from-primary-light to-tertiary-dark bg-clip-text text-transparent text-3xl sm:text-4xl font-light italic max-w-6xl",
 								)}
 							>
 								{data.tagline}
