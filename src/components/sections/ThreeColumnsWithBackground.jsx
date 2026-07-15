@@ -1,5 +1,5 @@
 import { BANNER_FALLBACK } from "@/Constants";
-import classNames from "@/Utilities/classNames";
+import classNames from "../../lib/classNames";
 import { Link } from "@inertiajs/react";
 import HtmlToReact from "html-to-react";
 

@@ -1,4 +1,3 @@
-import { Link } from "@inertiajs/react";
 
 export default function ThreeColumnsWithImages({ details }) {
     return (

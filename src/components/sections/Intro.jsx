@@ -1,4 +1,4 @@
-import classNames from "../../utilities/classNames";
+import classNames from "../../lib/classNames";
 import NavSidebar from "../NavSidebar";
 import NavSidebarMobile from "../NavSidebarMobile";
 import Html2React from "html-to-react";

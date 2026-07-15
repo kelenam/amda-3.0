@@ -1,0 +1,112 @@
+---
+/**
+ * src/pages/[...slug].astro
+ *
+ * Catch-all CMS page route — replaces every Route::prefix(...)->group(...)
+ * block in routes/web.php that called PageController::show().
+ *
+ * This single file handles: /academics/**, /programs/**, /admissions-aid/**,
+ * /financial-aid-scholarships/**, /student-life/**, /about/**, /alumni/**,
+ * /campuses/**, /events/**, /graduation/**, /giving/**, /edi/**, /ilo/**,
+ * /current-students/**, /admitted-students/**, /international-students/**,
+ * /parents-guardians/**, /counselors/**, /student-orientation/**, /etc/**,
+ * /thank-you/**, /apply, /request-info, /canvas, /webcampus, and more.
+ *
+ * Pages that have their own file (index.astro, news/[slug].astro, etc.)
+ * take priority over this catch-all — Astro resolves most-specific first.
+ */
+import Layout from '../layouts/Layout.astro';
+import PageContent from '../layouts/PageContent.astro'
+import StaticPageTemplate from './StaticPageTemplate.astro';
+// import ListTemplate from '../components/pages/Dynamic/ListTemplate.jsx';
+// import BlankTemplate from '../components/pages/BlankTemplate.jsx';
+// import GraduationProgram from '../components/pages/GraduationProgram.jsx';
+// import FormTemplate from '../components/pages/Dynamic/Forms/FormTemplate.jsx';
+// import Home from '../components/pages/Home.jsx';
+
+import { fetchPage } from '../lib/api.js';
+
+// Build the URI from the catch-all param (Astro passes it as an array)
+export function getStaticPaths() {
+  return [
+    { params: { slug: "programs" }},
+    { params: { slug: "about" }},
+    { params: { slug: "student-life" }},
+    { params: { slug: "/student-life/housing-residential-life" }},
+    { params: { slug: "/student-life/student-affairs" }},
+    { params: { slug: "academics" }},
+    { params: { slug: "academics/undergraduate" }},
+    { params: { slug: "canvas" }},
+  ];
+}
+const { slug } = Astro.params;
+const uri = slug ? '/' + slug : '/';
+
+let page_details = null;
+let error = null;
+
+try {
+  page_details = await fetchPage(uri);
+} catch (e) {
+  error = e;
+}
+
+// If the page is a "link" blueprint, the CMS redirects the browser
+if (page_details?.blueprint?.handle === 'link') {
+  return Astro.redirect(page_details.url);
+}
+
+// 404 if nothing was found
+if (!page_details && !error) {
+  return Astro.redirect('/404');
+}
+
+// Determine which template to use based on the Statamic blueprint handle
+const blueprint = page_details?.blueprint?.handle ?? 'page';
+
+// Pick the right React page component
+const COMPONENTS = {
+  page:               StaticPageTemplate,
+  // dynamic:            ListTemplate,
+  // blank:              BlankTemplate,
+  // graduation_program: GraduationProgram,
+  // form:               FormTemplate,
+};
+const PageComponent = COMPONENTS[blueprint] ?? StaticPageTemplate
+
+const title = page_details?.display_title ?? page_details?.title ?? 'AMDA';
+const metaTitle = page_details?.meta_page_title ?? title;
+const metaDescription = page_details?.meta_page_description ?? '';
+const metaImage = page_details?.meta_page_thumbnail?.url;
+---
+
+<Layout
+  title={title}
+  metaTitle={metaTitle}
+  metaDescription={metaDescription}
+  metaImage={metaImage}
+>
+  {error ? (
+    // <!--
+    //   CMS was unreachable. You can add DB fallback logic in the frontmatter
+    //   above (see migration guide section 10) and render normally.
+    // -->
+    <div class="max-w-6xl mx-auto px-6 py-24 text-center">
+      <h1 class="text-2xl font-semibold text-gray-700">Page temporarily unavailable</h1>
+      <p class="mt-4 text-gray-500">Please try again in a moment.</p>
+    </div>
+  ) : (
+    // <!--
+    //   Pass page_details as a prop. The React component renders on the server
+    //   by default. Add client:load if it needs browser interactivity at mount.
+    //   For most CMS pages, client:visible is sufficient (hydrates on scroll).
+    // -->
+
+    <StaticPageTemplate page_details={page_details} origin="api" />
+
+    // <PageContent
+    //   page_details={page_details}
+    //   origin="api"
+    // />
+  )}
+</Layout>

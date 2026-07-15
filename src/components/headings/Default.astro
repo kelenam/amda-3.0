@@ -1,0 +1,107 @@
+---
+import { BANNER_FALLBACK } from "../../lib/constants";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+const { details } = Astro.props
+---
+
+<div>
+	<div class="relative isolate overflow-hidden bg-black py-24 sm:py-32">
+		<img
+			src={details.hero_image ? details.hero_image.url : BANNER_FALLBACK}
+			alt={details.hero_image
+				? details.hero_image.alt
+				: "abstract dark fuchsia colored swirled background"}
+			class="absolute inset-0 -z-10 h-full w-full object-cover opacity-55"
+		/>
+		<div class="mx-auto max-w-7xl px-6 lg:px-8">
+			<div class="mx-auto max-w-5xl lg:mx-0">
+				<h1
+					class="text-6xl sm:text-7xl font-bold tracking-tight text-white"
+				>
+					{details.display_title ? details.display_title : details.title}
+				</h1>
+			</div>
+		</div>
+	</div>
+	{
+		details.page_nav && details.page_nav.breadcrumbs.length > 0 && (
+			<div class="max-w-6xl mx-auto px-6">
+				<nav class="sm:hidden" aria-label="Back">
+					<a
+						href={
+							details.page_nav.breadcrumbs[
+								details.page_nav.breadcrumbs.length - 1
+							].link.url
+						}
+						class="flex items-center text-sm font-medium text-secondary hover:text-secondary-lighter pt-10 pb-2"
+					>
+						<ChevronLeftIcon
+							class="-ml-1 mr-1 h-5 w-5 flex-shrink-0 text-primary-lighter"
+							aria-hidden="true"
+						/>
+						Back
+					</a>
+				</nav>
+				<nav class="hidden sm:flex px-1 " aria-label="Breadcrumb">
+					<ol role="list" class="flex items-center space-x-4 pt-12 pb-2">
+						<li key="Home">
+							<div class="flex items-center">
+								<a
+									href="/"
+									class="text-sm font-medium text-secondary hover:text-secondary-lighter"
+								>
+									Home
+								</a>
+								<ChevronRightIcon
+									class="ml-2 h-5 w-5 flex-shrink-0 text-secondary-dark"
+									aria-hidden="true"
+								/>
+							</div>
+						</li>
+						{details.page_nav.breadcrumbs.map((item, index) => (
+							<li key={item.id}>
+								<div class="flex items-center">
+									{index <= 0 ? (
+										<a
+											href={item.link}
+											class="text-sm font-medium text-secondary hover:text-secondary-lighter"
+										>
+											{item.title}
+										</a>
+									) : (
+										<div class="flex items-center">
+											<ChevronRightIcon
+												class="h-5 w-5 flex-shrink-0 text-secondary-dark"
+												aria-hidden="true"
+											/>
+											<a
+												href={item.link}
+												class="ml-4 text-sm font-medium text-secondary hover:text-secondary-lighter"
+											>
+												{item.title}
+											</a>
+										</div>
+									)}
+								</div>
+							</li>
+						))}
+						<li>
+							{" "}
+							<div class="flex items-center">
+								<ChevronRightIcon
+									class="h-5 w-5 flex-shrink-0 text-secondary-dark"
+									aria-hidden="true"
+								/>
+								<p class="ml-4 text-sm font-semibold text-fuchsia-950">
+									{details.display_title
+										? details.display_title
+										: details.title}
+								</p>
+							</div>
+						</li>
+					</ol>
+				</nav>
+			</div>
+		)
+	}
+</div>

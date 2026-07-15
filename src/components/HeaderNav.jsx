@@ -1,4 +1,4 @@
-import classNames from "../utilities/classNames";
+import classNames from "../lib/classNames";
 import { Dialog, Disclosure, Popover, Transition } from "@headlessui/react";
 import {
 	Bars3Icon,

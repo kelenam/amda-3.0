@@ -1,0 +1,24 @@
+---
+import DefaultHero from "../../components/headings/DefaultHero.astro";
+import Layout from "../../layouts/Layout.astro";
+// const data = {
+//     header: {
+//         title: "Academics",
+//         display_title: "Academics",
+//         hero_image: {
+//             url: "https://amda-main.s3.amazonaws.com/assets/dark-fuchsia-bg.jpg",
+//             alt: ""
+//          }
+//     },
+//     page_navigation: {},
+//     intro: {
+//     },
+//     page_content: {
+		
+//     }
+// }
+import { COMPONENTS } from "../lib/constants";
+---
+<Layout>
+    <DefaultHero data={data.header}/>
+</Layout>

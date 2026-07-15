@@ -1,4 +1,4 @@
-import classNames from "@/Utilities/classNames";
+import classNames from "../lib/classNames";
 
 export default function CTAGroup({ details }) {
 	const alignment = {

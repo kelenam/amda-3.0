@@ -1,0 +1,53 @@
+---
+// Used inside [...slug].astro after fetching page_details
+// import HeadingBanner from '../components/HeadingBanners/HeadingBanner.jsx';
+// import IntroBardRenderer from '../components/IntroBardRenderer.jsx';
+import NavSidebar from "../components/NavSidebar.jsx";
+import NavSidebarMobile from "../components/NavSidebarMobile.jsx";
+import BardRenderer from "../components/BardRenderer.jsx";
+import Default from "../components/headings/Default.astro";
+const { page_details } = Astro.props;
+const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
+---
+<!-- <HeadingBanner page_details={page_details} client:load /> -->
+<Default details={page_details} client:load />
+<div class="max-w-6xl mx-auto px-6">
+	{
+		hasSidebar && (
+			<NavSidebarMobile sidebar={page_details.page_nav.sidebar} client:load />
+		)
+	}
+	<div class={`flex ${hasSidebar ? "justify-between flex-row-reverse" : ""}`}>
+		{
+			hasSidebar && (
+				<NavSidebar sidebar={page_details.page_nav.sidebar} client:load />
+			)
+		}
+		{
+			page_details.hero_banner_type?.value === "default" && (
+				<div>
+					{page_details.tagline && (
+						<h2 class="sm:pt-8 pt-4 tracking-tight text-gray-900 block bg-gradient-to-r from-primary-light to-tertiary-dark bg-clip-text text-transparent text-3xl sm:text-4xl font-light italic max-w-6xl">
+							{page_details.tagline}
+						</h2>
+					)}
+					<div class="mt-6 text-lg leading-7">
+						{/* <IntroBardRenderer sections={page_details.intro} client:load /> */}
+					</div>
+				</div>
+			)
+		}
+	</div>
+</div>
+
+<div
+	class={page_details.hero_banner_type?.value === "tile_selections_only"
+		? ""
+		: "pb-12"}
+>
+	<div class="flex">
+		<div class="grow flex-0">
+			<BardRenderer sections={page_details.page_content} client:visible />
+		</div>
+	</div>
+</div>

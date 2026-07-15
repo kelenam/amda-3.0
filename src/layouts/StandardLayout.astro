@@ -1,0 +1,33 @@
+---
+// src/layouts/StandardLayout.astro
+import HeaderNav from '../components/HeaderNav.jsx';
+import Footer from '../components/Footer.astro';
+// import AnnouncementBanner from '../components/AnnouncementBanner.jsx';
+
+interface Props {
+  title: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  metaImage?: string;
+}
+const { title, metaTitle, metaDescription, metaImage } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{metaTitle ?? title} | AMDA</title>
+    {metaDescription && <meta name="description" content={metaDescription} />}
+    {metaImage && <meta property="og:image" content={metaImage} />}
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <!-- <AnnouncementBanner client:load /> -->
+    <HeaderNav client:load />
+    <main>
+      <slot />   
+    </main>
+    <Footer client:idle />
+  </body>
+</html>
