@@ -1,4 +1,4 @@
-import CTAGroup from '@/Components/Bard/CTAGroup';
+import CTAGroup from '../components/bard/CTAGroup';
 import HtmlToReact from 'html-to-react';
 
 const htmlToReact = new HtmlToReact.Parser();

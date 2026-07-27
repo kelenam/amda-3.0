@@ -1,0 +1,182 @@
+---
+import classNames from "../lib/classNames";
+import {
+	Bars3Icon,
+	ChevronDownIcon,
+	ChevronUpIcon,
+	MagnifyingGlassIcon,
+	XMarkIcon,
+} from "@heroicons/react/24/outline";
+import Dropdown from "./Dropdown.astro";
+const primaryNavItems = [
+	{ title: "About", url: "/about" },
+	{ title: "Programs", url: "/programs" },
+	{ title: "Academics", url: "/academics" },
+	{ title: "Admissions & Aid", url: "/admissions-aid" },
+	{ title: "Student Life", url: "/student-life" },
+];
+const secondaryNavItems = [
+	{ title: "GIVING", url: "/giving", children: [] },
+	{ title: "NEWS", url: "/news", children: [] },
+	{ title: "CALENDAR", url: "/calendar", children: [] },
+	{ title: "EVENTS", url: "/events", children: [] },
+	{
+		title: "INFO FOR",
+		url: "",
+		children: [
+			{ title: "Admitted Students", url: "/admitted-students" },
+			{
+				title: "International Students",
+				url: "/international-students",
+			},
+			{ title: "Current Students", url: "/current-students" },
+			{ title: "Parents & Guardians", url: "/parents-guardians" },
+			{ title: "Alumni", url: "/alumni" },
+		],
+	},
+];
+---
+
+<div>
+	<header class="overflow-x-hidden border-b border-gray-200 bg-white">
+		{/* CTA Nav */}
+
+		{/* Mobile Nav */}
+	</header>
+	{/* Non-Mobile Nav */}
+	<header class="border-b-2 border-b-slate-100 bg-white">
+		<div class="flex justify-center">
+			<div
+				x-data="{
+					open: false,
+					toggle() {
+						if (this.open) {
+							return this.close()
+						}
+
+						this.$refs.button.focus()
+
+						this.open = true
+					},
+					close(focusAfter) {
+						if (! this.open) return
+
+						this.open = false
+
+						focusAfter && focusAfter.focus()
+					}
+				}"
+				x-on:keydown.escape.prevent.stop="close($refs.button)"
+				x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
+				x-id="['dropdown-button']"
+				class="relative"
+			>
+				<!-- Button -->
+				<button
+					x-ref="button"
+					x-on:click="toggle()"
+					:aria-expanded="open"
+					:aria-controls="$id('dropdown-button')"
+					type="button"
+					class="relative flex items-center whitespace-nowrap justify-center gap-2 py-2 rounded-lg shadow-sm bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 hover:border-gray-200 px-4"
+				>
+					<span>Options</span>
+
+					<!-- Heroicon: micro chevron-down -->
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 16 16"
+						fill="currentColor"
+						class="size-4"
+					>
+						<path
+							fill-rule="evenodd"
+							d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z"
+							clip-rule="evenodd"></path>
+					</svg>
+				</button>
+
+				<!-- Panel -->
+				<div
+					x-ref="panel"
+					x-show="open"
+					x-transition.origin.top.left
+					x-on:click.outside="close($refs.button)"
+					:id="$id('dropdown-button')"
+					x-cloak
+					class="absolute left-0 min-w-48 rounded-lg shadow-sm mt-2 z-10 origin-top-left bg-white p-1.5 outline-none border border-gray-200"
+				>
+					<a
+						href="#new"
+						class="px-2 lg:py-1.5 py-2 w-full flex items-center rounded-md transition-colors text-left text-gray-800 hover:bg-gray-50 focus-visible:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+					>
+						New Task
+					</a>
+
+					<a
+						href="#edit"
+						class="px-2 lg:py-1.5 py-2 w-full flex items-center rounded-md transition-colors text-left text-gray-800 hover:bg-gray-50 focus-visible:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+					>
+						Edit Task
+					</a>
+
+					<a
+						href="#delete"
+						class="px-2 lg:py-1.5 py-2 w-full flex items-center rounded-md transition-colors text-left text-gray-800 hover:bg-red-50 hover:text-red-600 focus-visible:bg-red-50 focus-visible:text-red-600 disabled:opacity-50 disabled:cursor-not-allowed"
+					>
+						Delete Task
+					</a>
+				</div>
+			</div>
+		</div>
+		<nav
+			class="tems-center mx-auto hidden justify-between p-6 lg:flex lg:px-16"
+			aria-label="Global"
+		>
+			<div class="flex flex-1">
+				<div class="hidden lg:flex lg:gap-x-11">
+					{
+						primaryNavItems.map((nav) => (
+							<a
+								key={nav.title}
+								href={nav.url}
+								class="border-b-2 border-b-white text-lg font-semibold leading-6 text-primary-darkest transition hover:border-b-primary-lighter"
+							>
+								{nav.title}
+							</a>
+						))
+					}
+				</div>
+			</div>
+			<div class="flex flex-1 justify-end">
+				<div class="space-y-2 py-6">
+					<Dropdown id="more-info" container-gap={8} content-z-index={40}>
+						<button class="flex"
+							>More Info <ChevronDownIcon
+								className="h-5 w-5"
+								aria-hidden="true"
+							/></button
+						>
+						<div>
+							<ul>
+								{
+									secondaryNavItems.map((item) => (
+										<li>
+											<a
+												key={item.title}
+												href={item.url}
+												className="px-3 text-xs font-semibold leading-6 text-gray-900"
+											>
+												{item.title}
+											</a>
+										</li>
+									))
+								}
+							</ul>
+						</div>
+					</Dropdown>
+				</div>
+			</div>
+		</nav>
+	</header>
+</div>

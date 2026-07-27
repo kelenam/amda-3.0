@@ -1,0 +1,63 @@
+---
+const { sidebar } = Astro.props;
+---
+<div class="cms-nav-sidebar sm:pt-8 pt-4">
+	<div class="hidden sm:flex">
+		<div
+			class="w-80 px-4 py-2 mb-4 text-md font-bold leading-6 text-gray-300 shadow-lg ring-1 ring-gray-900/5 shrink"
+		>
+			{
+				sidebar && sidebar.map((item) => (
+					    <div x-data="{
+							id: 1,
+							get expanded() {
+								return this.active === this.id
+							},
+							set expanded(value) {
+								this.active = value ? this.id : null
+							},
+						}" role="region" class="block border-b border-gray-800/10 py-2 first:pt-0 last:border-b-0 last:pb-0">
+						<div class="flex">
+							<div class="flex w-full items-start justify-between text-left text-primary">
+								<a
+									href={item.link}
+									class="block p-2  hover:text-primary-light "
+								>
+									{item.title}
+								</a>
+								{item.subpages.length > 0 ? (
+									  <button
+											type="button"
+											x-on:click="expanded = !expanded"
+											:aria-expanded="expanded"
+											class="ml-6 flex h-7 items-center pt-6 text-gray-400"
+										>
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-6 mb-2">
+												<path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+											</svg>
+									</button>
+								) : (
+									<></>
+								)}
+							</div>
+						</div>
+						<div x-show="expanded" x-collapse class="text-base leading-7 pr-12">
+							{item.subpages.map((subpage) => (
+								<div
+									class="relative px-4 mb-1"
+								>
+									<a
+										href={subpage.link}
+										class="font-medium text-primary-dark  hover:text-secondary-dark"
+									>
+										{subpage.title}
+									</a>
+								</div>
+							))}
+						</div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</div>

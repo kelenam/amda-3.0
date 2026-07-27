@@ -18,9 +18,30 @@ export async function fetchPage(uri) {
   return data?.[0] ?? null;
 }
 
+export async function fetchCollection(collection, queryParams = "") {
+  const data = await fetchCms(
+    `collections/${collection}/entries?filter[published]=true${queryParams}`
+  );
+  return data ?? null;
+}
+
 export async function fetchEntry(collection, slug) {
   const data = await fetchCms(
-    `collections/${collection}/entries?filter[slug]=${slug}`
+    `collections/${collection}/entries?filter[slug]=${slug}&filter[published]=true`
+  );
+  return data?.[0] ?? null;
+}
+
+export async function fetchTaxonomies(taxonomy, slug, queryParams = "") {
+  const data = await fetchCms(
+    `taxonomies/${taxonomy}/terms?filter[slug]=${slug}&filter[published]=true${queryParams}`
+  );
+  return data ?? null;
+}
+
+export async function fetchTaxonomy(taxonomy, slug, queryParams = "") {
+  const data = await fetchCms(
+    `taxonomies/${taxonomy}/terms?filter[slug]=${slug}&filter[published]=true${queryParams}`
   );
   return data?.[0] ?? null;
 }

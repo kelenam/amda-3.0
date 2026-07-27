@@ -36,7 +36,7 @@ export default function CTAGroup({ details }) {
 					href={typeof cta.link === "string" ? cta.link : cta.link.url}
 					className={classNames(
 						`${cta.display_options.key}`,
-						"m-1 sm:flex-0 m-w-1/2"
+						"m-1"
 					)}
 				>
 					{cta.title}{" "}

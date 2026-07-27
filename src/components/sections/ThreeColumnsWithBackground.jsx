@@ -1,6 +1,5 @@
 import { BANNER_FALLBACK } from "@/Constants";
 import classNames from "../../lib/classNames";
-import { Link } from "@inertiajs/react";
 import HtmlToReact from "html-to-react";
 
 const htmlToReact = new HtmlToReact.Parser();
@@ -63,7 +62,7 @@ export default function ThreeColumnWithBackground({ details }) {
                                     </p>
                                     <div className="flex mt-8 flex-wrap justify-start">
                                         {card.cta_group.map((cta) => (
-                                            <Link
+                                            <a
                                                 key={cta.id}
                                                 href={cta.link}
                                                 className="text-white pr-8 text-lg"
@@ -76,7 +75,7 @@ export default function ThreeColumnWithBackground({ details }) {
                                                 ) : (
                                                     <></>
                                                 )} */}
-                                            </Link>
+                                            </a>
                                         ))}
                                     </div>
                                 </div>

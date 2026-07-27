@@ -6,6 +6,7 @@ import Html2React from "html-to-react";
 const html2React = new Html2React.Parser();
 
 export default function Intro({ data }) {
+	{console.log(data)}
 	return (
 		<div className="max-w-5xl mx-auto px-4 md:px-6 lg:px-8 xl:px-8">
 			{/* Sidebar Nav - Mobile Version */}

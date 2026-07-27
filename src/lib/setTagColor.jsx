@@ -1,0 +1,28 @@
+export default function setTagColor(color = "primary") {
+    return {
+        primary: "bg-primary text-primary-50",
+        secondary: "bg-secondary text-secondary-50",
+        pink: "bg-pink-100 text-pink-800",
+        yellow: "bg-yellow-100 text-yellow-800",
+        orange: "bg-orange-100 text-orange-800 ",
+        green: "bg-green-100 text-green-800 ",
+        blue: "bg-blue-100 text-blue-800 ",
+        purple: "bg-purple-100 text-purple-800 ",
+        gray: "bg-slate-100 text-slate-800",
+        acting: "bg-orange-100 text-orange-800 ",
+        dance: "bg-blue-100 text-blue-800 ",
+        camera: "bg-orange-100 text-orange-800 ",
+        'film-television-arts': "bg-yellow-100 text-yellow-800 ",
+        'musical-theatre': "bg-purple-100 text-purple-800 ",
+        'performing-arts': "bg-green-100 text-green-800 ",
+        'content-creation': "bg-green-100 text-green-800 ",
+        'performance-studies': "bg-green-100 text-green-800 ",
+        'vocal-performance': "bg-purple-100 text-purple-800",
+        'commercial-music': "bg-purple-100 text-purple-800",
+        screenwriting: "bg-yellow-100 text-yellow-800 ",
+        'los-angeles': "bg-primary-lightest text-primary", 
+        'new-york': "bg-primary text-white", 
+        'online': "bg-secondary2-lightest text-secondary2",
+        'featured': "bg-green-100 text-green-800 ",
+    }[color.toLowerCase()];
+}

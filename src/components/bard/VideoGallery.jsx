@@ -14,6 +14,7 @@ export default function VideoGallery({ details }) {
 						controls={true}
 						light={true}
 						url={video.video}
+						src={video.video}
 					/>
 					{video.title && <p className="text-sm text-center font-light pt-1">{video.title}</p>}
                     </div>

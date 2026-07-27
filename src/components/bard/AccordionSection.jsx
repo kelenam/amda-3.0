@@ -1,6 +1,6 @@
 import classNames from '../../lib/classNames';
 // import renderGraduationBardComponent from '../utilities/renderGraduationBardComponent';
-// import renderIntroBardComponent from '../utilities/renderIntroBardComponent';
+import RenderBardComponent from '../../lib/RenderBardComponent';
 import {
     Disclosure,
     DisclosureButton,
@@ -65,6 +65,7 @@ export default function AccordionSection({ details, index }) {
             key={details.id}
             as="div"
             className="z-10 mx-auto max-w-6xl px-6 lg:px-8 text-lg"
+            client:load 
         >
             {({ open }) => (
                 <dl>
@@ -90,7 +91,7 @@ export default function AccordionSection({ details, index }) {
                     </dt>
                     <DisclosurePanel as="dd" className="accordion">
                         {details.body.map((section) =>
-                            renderIntroBardComponent(section),
+                            RenderBardComponent(section),
                         )}
                     </DisclosurePanel>
                 </dl>

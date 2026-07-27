@@ -9,7 +9,8 @@ export default function VideoEmbed({ details }) {
                 height="auto"
                 controls={true}
                 url={details.video}
-            />
+                src={details.video}
+                />
         </div>
     );
 }

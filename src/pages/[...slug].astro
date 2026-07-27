@@ -1,112 +1,238 @@
 ---
-/**
- * src/pages/[...slug].astro
- *
- * Catch-all CMS page route — replaces every Route::prefix(...)->group(...)
- * block in routes/web.php that called PageController::show().
- *
- * This single file handles: /academics/**, /programs/**, /admissions-aid/**,
- * /financial-aid-scholarships/**, /student-life/**, /about/**, /alumni/**,
- * /campuses/**, /events/**, /graduation/**, /giving/**, /edi/**, /ilo/**,
- * /current-students/**, /admitted-students/**, /international-students/**,
- * /parents-guardians/**, /counselors/**, /student-orientation/**, /etc/**,
- * /thank-you/**, /apply, /request-info, /canvas, /webcampus, and more.
- *
- * Pages that have their own file (index.astro, news/[slug].astro, etc.)
- * take priority over this catch-all — Astro resolves most-specific first.
- */
-import Layout from '../layouts/Layout.astro';
-import PageContent from '../layouts/PageContent.astro'
-import StaticPageTemplate from './StaticPageTemplate.astro';
-// import ListTemplate from '../components/pages/Dynamic/ListTemplate.jsx';
-// import BlankTemplate from '../components/pages/BlankTemplate.jsx';
-// import GraduationProgram from '../components/pages/GraduationProgram.jsx';
-// import FormTemplate from '../components/pages/Dynamic/Forms/FormTemplate.jsx';
-// import Home from '../components/pages/Home.jsx';
-
-import { fetchPage } from '../lib/api.js';
-
-// Build the URI from the catch-all param (Astro passes it as an array)
+import StaticPageContent from "../layouts/StaticPageContent.astro";
+import { fetchPage } from "../lib/api.js";
+import StandardLayout from "../layouts/StandardLayout.astro";
 export function getStaticPaths() {
-  return [
-    { params: { slug: "programs" }},
-    { params: { slug: "about" }},
-    { params: { slug: "student-life" }},
-    { params: { slug: "/student-life/housing-residential-life" }},
-    { params: { slug: "/student-life/student-affairs" }},
-    { params: { slug: "academics" }},
-    { params: { slug: "academics/undergraduate" }},
-    { params: { slug: "canvas" }},
-  ];
+	return [
+		{ params: { slug: "programs" } },
+		{ params: { slug: "academics" } },
+		{ params: { slug: "/academics/undergraduate" } },
+		{ params: { slug: "/academics/undergraduate/degrees-certificates" } },
+		{ params: { slug: "/academics/undergraduate/bfa" } },
+		{ params: { slug: "/academics/undergraduate/ba" } },
+		{ params: { slug: "/academics/undergraduate/aos" } },
+		{ params: { slug: "/academics/undergraduate/cert" } },
+		{ params: { slug: "/academics/undergraduate/areas-of-study" } },
+		{ params: { slug: "/academics/undergraduate/areas-of-study/acting" } },
+		{ params: { slug: "/academics/undergraduate/areas-of-study/dance" } },
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/musical-theatre",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/performing-arts",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/performance-studies",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/vocal-performance",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/content-creation-minor",
+			},
+		},
+		{ params: { slug: "/academics/graduate" } },
+		{ params: { slug: "/academics/graduate/degrees" } },
+		{ params: { slug: "/academics/graduate/degrees/master-of-fine-arts" } },
+		{ params: { slug: "/academics/graduate/degrees/master-of-arts" } },
+		{ params: { slug: "/academics/high-school" } },
+		{ params: { slug: "/academics/high-school/college-credits" } },
+		{ params: { slug: "/academics/academic-advising" } },
+		{ params: { slug: "/academics/registrar" } },
+		{ params: { slug: "/academics/academic-affairs" } },
+		{ params: { slug: "/academics/institutional-effectiveness-research" } },
+		{ params: { slug: "/academics/institutional-effectiveness-research" } },
+		{
+			params: {
+				slug: "/academics/institutional-effectiveness-research/online-programs-state-authorization",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/institutional-effectiveness-research/heerf-quarterly-reports",
+			},
+		},
+		{ params: { slug: "/academics/catalog-archive" } },
+		{ params: { slug: "admissions-aid" } },
+		{ params: { slug: "/admissions-aid/undergraduate" } },
+		{ params: { slug: "/admissions-aid/undergraduate/more-info" } },
+		{ params: { slug: "/admissions-aid/undergraduate/audition" } },
+		{
+			params: {
+				slug: "/admissions-aid/undergraduate/audition/campus-auditions",
+			},
+		},
+		{ params: { slug: "/admissions-aid/undergraduate/dates-lengths" } },
+		{
+			params: { slug: "/admissions-aid/undergraduate/alumni-program-options" },
+		},
+		{
+			params: {
+				slug: "/admissions-aid/undergraduate/alumni-program-options/ac-for-alumni-admissions",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/undergraduate/alumni-program-options/bfa-for-alumni-admissions",
+			},
+		},
+			{
+			params: {
+				slug: "/admissions-aid/graduate",
+			},
+		},
+		{ params: { slug: "/admissions-aid/graduate/dates-lengths" } },
+		{ params: { slug: "financial-aid-scholarships" } },
+		{ params: { slug: "/financial-aid-scholarships/undergraduate" } },
+		{
+			params: {
+				slug: "/financial-aid-scholarships/undergraduate/tuition-costs",
+			},
+		},
+		{ params: { slug: "/financial-aid-scholarships/graduate" } },
+		{ params: { slug: "/financial-aid-scholarships/graduate/tuition-costs" } },
+		{ params: { slug: "/financial-aid-scholarships/online" } },
+		{ params: { slug: "/financial-aid-scholarships/online/tuition-costs" } },
+		{ params: { slug: "/financial-aid-scholarships/gap" } },
+		{ params: { slug: "student-life" } },
+		{ params: { slug: "/student-life/housing-residential-life" } },
+		{ params: { slug: "/student-life/student-affairs" } },
+		{ params: { slug: "/student-life/student-success" } },
+		{ params: { slug: "/student-life/student-accounts" } },
+		// { params: { slug: "/student-life/student-employment" }},
+		{ params: { slug: "/student-life/student-handbook" } },
+		{ params: { slug: "/student-life/student-organizations" } },
+		{ params: { slug: "/student-life/amda-eats" } },
+		{ params: { slug: "/student-life/emergency-preparedness" } },
+		{ params: { slug: "about" } },
+		{ params: { slug: "/amda-at-a-glance" } },
+		{ params: { slug: "/about/offices-services" } },
+		{ params: { slug: "/about/offices-services/performing-arts-library" } },
+		{ params: { slug: "/about/contact-us" } },
+		{ params: { slug: "/about/instituitional-learning-outcomes" } },
+		{ params: { slug: "edi" } },
+		{ params: { slug: "/edi/drc" } },
+		{ params: { slug: "/edi/drc/esa-policy" } },
+		{ params: { slug: "/edi/reporting-bias-incidents" } },
+		{ params: { slug: "/edi/title-ix" } },
+		{ params: { slug: "/edi/casting-practices" } },
+		{ params: { slug: "/edi/lives-name-policy" } },
+		{ params: { slug: "admitted-students" } },
+		{ params: { slug: "student-orientation" } },
+		{ params: { slug: "/student-orientation/new-york" } },
+		{ params: { slug: "/student-orientation/los-angeles" } },
+		{ params: { slug: "/student-orientation/high-school" } },
+		{ params: { slug: "/student-orientation/high-school/los-angeles" } },
+		{ params: { slug: "/student-orientation/high-school/new-york" } },
+		{ params: { slug: "/student-orientation/gap" } },
+		{ params: { slug: "international-students" } },
+		{ params: { slug: "current-students" } },
+		{ params: { slug: "parents-guardians" } },
+		{ params: { slug: "/parents-guardians/supporting-your-student" } },
+		{ params: { slug: "alumni" } },
+		{ params: { slug: "/alumni/campus-access-policies" } },
+		{ params: { slug: "campuses" } },
+		{ params: { slug: "/campuses/new-york" } },
+		{ params: { slug: "/campuses/los-angeles" } },
+		{ params: { slug: "graduation" } },
+		{ params: { slug: "/graduation/new-york" } },
+		{ params: { slug: "/graduation/los-angeles" } },
+		{ params: { slug: "giving" } },
+		{ params: { slug: "/giving/ways-to-give" } },
+		{ params: { slug: "events" } },
+		{ params: { slug: "/events/bring-amda-to-you" } },
+		{ params: { slug: "etc" } },
+		{ params: { slug: "/etc/terms-of-use" } },
+		{ params: { slug: "/etc/privacy-policy" } },
+		{ params: { slug: "/etc/disclosures" } },
+		{ params: { slug: "/etc/building-hours" } },
+		{ params: { slug: "ilo" } },
+		{ params: { slug: "videos" } },
+		{ params: { slug: "/videos/faculty-videos" } },
+		{ params: { slug: "/videos/alumin-videos" } },
+		{ params: { slug: "canvas" } },
+		{ params: { slug: "campusportal" } },
+		{ params: { slug: "webcampus" } },
+		{ params: { slug: "request-info" } },
+		{ params: { slug: "apply" } },
+		{ params: { slug: "thank-you" } },
+	];
 }
 const { slug } = Astro.params;
-const uri = slug ? '/' + slug : '/';
+const uri = slug ? "/" + slug : "/";
 
 let page_details = null;
 let error = null;
 
 try {
-  page_details = await fetchPage(uri);
+	page_details = await fetchPage(uri);
 } catch (e) {
-  error = e;
+	error = e;
 }
 
 // If the page is a "link" blueprint, the CMS redirects the browser
-if (page_details?.blueprint?.handle === 'link') {
-  return Astro.redirect(page_details.url);
+if (page_details?.blueprint?.handle === "link") {
+	return Astro.redirect(page_details.url);
 }
 
 // 404 if nothing was found
 if (!page_details && !error) {
-  return Astro.redirect('/404');
+	return Astro.redirect("/404");
 }
 
 // Determine which template to use based on the Statamic blueprint handle
-const blueprint = page_details?.blueprint?.handle ?? 'page';
+// const blueprint = page_details?.blueprint?.handle ?? 'page';
 
 // Pick the right React page component
-const COMPONENTS = {
-  page:               StaticPageTemplate,
-  // dynamic:            ListTemplate,
-  // blank:              BlankTemplate,
-  // graduation_program: GraduationProgram,
-  // form:               FormTemplate,
-};
-const PageComponent = COMPONENTS[blueprint] ?? StaticPageTemplate
+// const COMPONENTS = {
+//   page:               StaticPageTemplate,
+//   dynamic:            ListTemplate,
+//   blank:              BlankTemplate,
+//   graduation_program: GraduationProgram,
+//   form:               FormTemplate,
+// };
+// const PageComponent = COMPONENTS[blueprint] ?? StaticPageTemplate
 
-const title = page_details?.display_title ?? page_details?.title ?? 'AMDA';
+const title = page_details?.display_title ?? page_details?.title ?? "AMDA";
 const metaTitle = page_details?.meta_page_title ?? title;
-const metaDescription = page_details?.meta_page_description ?? '';
+const metaDescription = page_details?.meta_page_description ?? "";
 const metaImage = page_details?.meta_page_thumbnail?.url;
 ---
 
-<Layout
-  title={title}
-  metaTitle={metaTitle}
-  metaDescription={metaDescription}
-  metaImage={metaImage}
+<StandardLayout
+	title={title}
+	metaTitle={metaTitle}
+	metaDescription={metaDescription}
+	metaImage={metaImage}
 >
-  {error ? (
-    // <!--
-    //   CMS was unreachable. You can add DB fallback logic in the frontmatter
-    //   above (see migration guide section 10) and render normally.
-    // -->
-    <div class="max-w-6xl mx-auto px-6 py-24 text-center">
-      <h1 class="text-2xl font-semibold text-gray-700">Page temporarily unavailable</h1>
-      <p class="mt-4 text-gray-500">Please try again in a moment.</p>
-    </div>
-  ) : (
-    // <!--
-    //   Pass page_details as a prop. The React component renders on the server
-    //   by default. Add client:load if it needs browser interactivity at mount.
-    //   For most CMS pages, client:visible is sufficient (hydrates on scroll).
-    // -->
-
-    <StaticPageTemplate page_details={page_details} origin="api" />
-
-    // <PageContent
-    //   page_details={page_details}
-    //   origin="api"
-    // />
-  )}
-</Layout>
+	{
+		error ? (
+			// <!--
+			//   CMS was unreachable. You can add DB fallback logic in the frontmatter
+			//   above (see migration guide section 10) and render normally.
+			// -->
+			<div class="max-w-6xl mx-auto px-6 py-24 text-center">
+				<h1 class="text-2xl font-semibold text-gray-700">
+					Page temporarily unavailable
+				</h1>
+				<p class="mt-4 text-gray-500">Please try again in a moment.</p>
+			</div>
+		) : (
+			// <!--
+			//   Pass page_details as a prop. The React component renders on the server
+			//   by default. Add client:load if it needs browser interactivity at mount.
+			//   For most CMS pages, client:visible is sufficient (hydrates on scroll).
+			// -->
+			<StaticPageContent page_details={page_details} origin="api" />
+		)
+	}
+</StandardLayout>

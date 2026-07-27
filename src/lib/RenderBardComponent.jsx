@@ -17,7 +17,7 @@ import ImagesWithDetails from "../components/bard/ImagesWithDetails";
 // import NewsArticlePreviews from "../components/NewsArticlePreviews";
 import ScrollingCards from "../components/bard/ScrollingCards";
 // import ScrollingCarousel from "../components/bard/ScrollingCarousel";
-import SideBySide from "../components/bard/SideBySide";
+// import SideBySide from "../components/bard/SideBySide";
 // import SlateEmbed from "../components/bard/SlateEmbed";
 // import SplitCarousel from "../components/bard/SplitCarousel";
 import StatsWithBackground from "../components/bard/StatsWithBackground";
@@ -35,7 +35,7 @@ import Image from "../components/bard/Image";
 
 const htmlToReact = new HtmlToReact.Parser();
 
-export default function RenderBardComponent(section, dynamicContent = {}, needsFetch, index) {
+export function DelegateBardComponent(section, dynamicContent = {}, needsFetch, index) {
 	switch (section.type) {
 		case "text":
 			return (
@@ -50,11 +50,11 @@ export default function RenderBardComponent(section, dynamicContent = {}, needsF
 			return (
 				<AnchoredHeading key={section.id} details={section} />
 			);
-		case "side_by_side":
-			return <SideBySide key={section.id} details={section} />;
+		// case "side_by_side":
+		// 	return <SideBySide key={section.id} details={section} />;
 		case "accordion":
 			return (
-				<AccordionSection key={section.id} details={section} index={index} />
+				<AccordionSection key={section.id} details={section} index={index} client:load />
 			);
 		case "stats_with_background":
 			return (
@@ -200,4 +200,11 @@ export default function RenderBardComponent(section, dynamicContent = {}, needsF
 				</div>
 			);
 	}
+}
+
+
+export default function RenderBardComponent({ sections, dynamicContent }) {
+  return sections.map((section, i) =>
+    DelegateBardComponent(section, dynamicContent, false, i)
+  );
 }

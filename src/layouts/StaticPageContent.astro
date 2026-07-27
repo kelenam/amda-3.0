@@ -1,16 +1,15 @@
 ---
-// Used inside [...slug].astro after fetching page_details
-// import HeadingBanner from '../components/HeadingBanners/HeadingBanner.jsx';
-// import IntroBardRenderer from '../components/IntroBardRenderer.jsx';
-import NavSidebar from "../components/NavSidebar.jsx";
+import NavSidebar from "../components/NavSidebar.astro";
 import NavSidebarMobile from "../components/NavSidebarMobile.jsx";
-import BardRenderer from "../components/BardRenderer.jsx";
-import Default from "../components/headings/Default.astro";
+import RenderBardComponent from "../lib/RenderBardComponent.jsx";
+import RenderBardIntro from "../lib/RenderBardIntro.jsx";
+import RenderHeading from "../lib/RenderHeading.jsx";
+
 const { page_details } = Astro.props;
 const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 ---
-<!-- <HeadingBanner page_details={page_details} client:load /> -->
-<Default details={page_details} client:load />
+
+<RenderHeading page_details={page_details} />
 <div class="max-w-6xl mx-auto px-6">
 	{
 		hasSidebar && (
@@ -20,7 +19,7 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 	<div class={`flex ${hasSidebar ? "justify-between flex-row-reverse" : ""}`}>
 		{
 			hasSidebar && (
-				<NavSidebar sidebar={page_details.page_nav.sidebar} client:load />
+				<NavSidebar sidebar={page_details.page_nav.sidebar} />
 			)
 		}
 		{
@@ -33,13 +32,15 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 					)}
 					<div class="mt-6 text-lg leading-7">
 						{/* <IntroBardRenderer sections={page_details.intro} client:load /> */}
+						{page_details.intro && (
+							<RenderBardIntro sections={page_details.intro} />
+						)}
 					</div>
 				</div>
 			)
 		}
 	</div>
 </div>
-
 <div
 	class={page_details.hero_banner_type?.value === "tile_selections_only"
 		? ""
@@ -47,7 +48,10 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 >
 	<div class="flex">
 		<div class="grow flex-0">
-			<BardRenderer sections={page_details.page_content} client:visible />
+			<RenderBardComponent
+				sections={page_details.page_content}
+				client:visible
+			/>
 		</div>
 	</div>
 </div>

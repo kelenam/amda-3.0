@@ -1,6 +1,5 @@
-import { BANNER_FALLBACK } from "@/Constants";
+import { BANNER_FALLBACK } from "../../lib/constants";
 import classNames from "../../lib/classNames"
-// import { Link } from "@inertiajs/react";
 
 export default function ThreeColumnWithBackground({ details }) {
     return (

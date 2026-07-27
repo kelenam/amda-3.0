@@ -1,0 +1,288 @@
+---
+import classNames from "../lib/classNames";
+import { Dialog, Disclosure, Popover, Transition } from "@headlessui/react";
+import {
+	Bars3Icon,
+	ChevronDownIcon,
+	ChevronUpIcon,
+	MagnifyingGlassIcon,
+	XMarkIcon,
+} from "@heroicons/react/24/outline";
+import CTASlideout from "./CTASlideout";
+const navCtas = [
+		{
+			title: "Request Information",
+			className:
+				"rounded-md bg-primary-lightest px-6 py-2.5 font-semibold text-primary shadow-sm hover:bg-tertiary-lighter",
+			id: "rfi_cta",
+			url: "/rfi",
+			slideout: {
+				id: "rfi_slideout",
+				title: "Please Select Your Program of Interest",
+				tagline: "Request For Information",
+				options: [
+					{
+						title: "Undergraduate",
+						link: "https://explore.amda.edu/register/?id=13ffe372-c6e6-4bab-b6eb-1d1bb6aa63f9",
+						image: {
+							url: "https://amda-main.s3.amazonaws.com/images/bfa.jpg",
+							alt: "alt text",
+						},
+					},
+					{
+						title: "Graduate",
+						link: "https://explore.amda.edu/register/?id=3a1b8f05-ba40-4255-9ded-e90e8f8fac06",
+						image: {
+							url: "https://amda-main.s3.amazonaws.com/images/grad.jpg",
+							alt: "alt text",
+						},
+					},
+					{
+						title: "High School",
+						link: "https://explore.amda.edu/register/?id=18778a13-2da9-4448-b8ac-a665f7624408",
+						image: {
+							url: "https://amda-main.s3.amazonaws.com/images/hs.jpg",
+							alt: "alt text",
+						},
+					},
+					{
+						title: "Gap",
+						link: "https://explore.amda.edu/register/?id=8c388a69-81dc-424d-a8ca-d7b72f97180e",
+						image: {
+							url: "https://amda-main.s3.amazonaws.com/images/hs-pop.jpg",
+							alt: "alt text",
+						},
+					},
+				],
+			},
+		},
+		{
+			title: "Schedule An Audition",
+			className:
+				"rounded-md bg-primary-lightest px-6 py-2.5 font-semibold text-primary shadow-sm hover:bg-tertiary-lighter",
+			id: "audition_cta",
+			url: "/admissions-aid/undergraduate/audition",
+		},
+		{
+			title: "Apply Now",
+			className:
+				"rounded-md border border-transparent bg-primary px-9 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-light px-14",
+			id: "apply_cta",
+			url: "/apply",
+			slideout: {
+				id: "apply_slideout",
+				title: "Please Select Your Program of Interest",
+				tagline: "AMDA Application",
+				options: [
+					{
+						title: "Undergraduate",
+						link: "https://explore.amda.edu/portal/apply-ug",
+						image: {
+							url: "https://amda-main.s3.amazonaws.com/images/bfa.jpg",
+							alt: "alt text",
+						},
+					},
+					{
+						title: "Graduate",
+						link: "https://explore.amda.edu/portal/apply-gr",
+						image: {
+							url: "https://amda-main.s3.amazonaws.com/images/grad.jpg",
+							alt: "alt text",
+						},
+					},
+					{
+						title: "High School",
+						link: "https://explore.amda.edu/portal/apply-hsc",
+						image: {
+							url: "https://amda-main.s3.amazonaws.com/images/hs.jpg",
+							alt: "alt text",
+						},
+					},
+					{
+						title: "Gap",
+						link: "https://explore.amda.edu/portal/apply-gap",
+						image: {
+							url: "https://amda-main.s3.amazonaws.com/images/hs-pop.jpg",
+							alt: "alt text",
+						},
+					},
+				],
+			},
+		},
+	];
+const primaryNavItems = [
+	{ title: "About", url: "/about" },
+	{ title: "Programs", url: "/programs" },
+	{ title: "Academics", url: "/academics" },
+	{ title: "Admissions & Aid", url: "/admissions-aid" },
+	{ title: "Student Life", url: "/student-life" },
+];
+const secondaryNavItems = [
+	{ title: "GIVING", url: "/giving", children: [] },
+	{ title: "NEWS", url: "/news", children: [] },
+	{ title: "CALENDAR", url: "/calendar", children: [] },
+	{ title: "EVENTS", url: "/events", children: [] },
+	{
+		title: "INFO FOR",
+		url: "",
+		children: [
+			{ title: "Admitted Students", url: "/admitted-students" },
+			{
+				title: "International Students",
+				url: "/international-students",
+			},
+			{ title: "Current Students", url: "/current-students" },
+			{ title: "Parents & Guardians", url: "/parents-guardians" },
+			{ title: "Alumni", url: "/alumni" },
+		],
+	},
+];
+---
+
+<div>
+	<header class="overflow-x-hidden border-b border-gray-200 bg-white">
+		{/* CTA Nav */}
+			<nav
+			class="flex items-center justify-between p-5 lg:px-16"
+			aria-label="Global"
+		>
+			<div class="flex lg:flex-1">
+				<a href="/" class="flex">
+					<span class="sr-only">AMDA</span>
+					<img
+						class="h-10 w-auto sm:h-14"
+						src="https://amda-main.s3.amazonaws.com/assets/amda_wordmark.svg"
+						alt="AMDA wordmark Logo"
+					/>
+				</a>
+				
+			</div>
+			<div class="hidden lg:flex lg:gap-x-12">
+					{navCtas.map((cta) =>
+						<a
+							key={cta.url}
+							id={cta.id}
+							href={cta.url}
+							class={classNames(cta.className)}
+						>
+							{cta.title}
+						</a>
+					)}
+				</div>
+			<div class="flex lg:hidden" x-data="{ open: false }">
+				<button
+					type="button"
+					class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 hover:bg-transparent"
+					x-on:click="open = true"
+				>
+					<span class="sr-only">Open main menu</span>
+					<!-- <Bars3Icon class="h-6 w-6" aria-hidden="true" /> -->
+					<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width={1.5} stroke="currentColor" class="size-6" aria-hidden="true" >
+					<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+					</svg>
+				</button>
+			</div>
+			<div x-show="open"
+				style="display: none"
+				x-on:keydown.escape.prevent.stop="open = false"
+				role="dialog"
+				aria-modal="true"
+				x-id="['modal-title']"
+				:aria-labelledby="$id('modal-title')"
+				class="fixed inset-0 z-10 overflow-y-auto" class="hidden lg:flex lg:gap-x-12">
+			
+			</div>
+		</nav>
+		{/* Mobile Nav */}
+	</header>
+	{/* Non-Mobile Nav */}
+	<header class="border-b-2 border-b-slate-100 bg-white">
+		<nav
+			class="tems-center mx-auto hidden justify-between p-6 lg:flex lg:px-16"
+			aria-label="Global"
+		>
+			<div class="flex flex-1">
+				<div class="hidden lg:flex lg:gap-x-11">
+					{
+						primaryNavItems.map((nav) => (
+							<a
+								key={nav.title}
+								href={nav.url}
+								class="border-b-2 border-b-white text-lg font-semibold leading-6 text-primary-darkest transition hover:border-b-primary-lighter"
+							>
+								{nav.title}
+							</a>
+						))
+					}
+				</div>
+			</div>
+			<div class="flex flex-1 justify-end">
+				<div class="relative flex items-center">
+					{secondaryNavItems.map((nav) =>
+						nav.children.length <= 0 ? (
+							<a
+								key={nav.url}
+								href={nav.url}
+								class="px-3 text-xs font-semibold leading-6 text-gray-900"
+							>
+								{nav.title}
+							</a>
+						) : <div  x-data="{open: false,
+								toggle() {
+									if (this.open) {
+										return this.close()
+									}
+					
+									this.$refs.button.focus()
+					
+									this.open = true
+								},
+								close(focusAfter) {
+									if (! this.open) return
+					
+									this.open = false
+					
+									focusAfter && focusAfter.focus()
+								}
+							}"
+							x-on:keydown.escape.prevent.stop="close($refs.button)"
+							x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
+							x-id="['dropdown-button']"
+							class="relative">
+							<button
+								x-ref="button"
+								x-on:click="toggle()"
+								:aria-expanded="open"
+								:aria-controls="$id('dropdown-button')"
+								type="button"
+								class="relative flex items-center whitespace-nowrap justify-center gap-2 py-2 "
+							>
+								<span class="pl-3 text-xs font-semibold leading-6 text-gray-900">{nav.title}</span>
+					
+								<!-- Heroicon: micro chevron-down -->
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-4 mb-1">
+									<path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+								</svg>
+							</button>
+							<div
+									x-ref="panel"
+									x-show="open"
+									x-transition.origin.top.right
+									x-on:click.outside="close($refs.button)"
+									:id="$id('dropdown-button')"
+									x-cloak
+									class="absolute right-0 min-w-48 rounded-lg shadow-sm mt-2 z-10 origin-top-right bg-white p-1.5 outline-none border border-gray-200"
+								>
+									{nav.children.map(subnav =>
+						
+									<a href={subnav.url} class="px-2 lg:py-1.5 py-2 w-full flex items-center rounded-md transition-colors text-left text-gray-800 hover:bg-gray-50 focus-visible:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-semibold">
+										{subnav.title}
+									</a>)}
+							</div>
+						</div>
+					)}
+				</div>
+			</div>
+		</nav>
+	</header>
+</div>

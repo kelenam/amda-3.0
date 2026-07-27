@@ -1,0 +1,57 @@
+---
+import DefaultHero from "../components/Headings/DefaultHero.astro";
+import StandardLayout from "../layouts/StandardLayout.astro";
+import News from "../components/sections/News";
+import { fetchCollection, fetchTaxonomy } from "../lib/api.js";
+
+let news = null;
+let news_filters = null;
+let error = null;
+
+try {
+	news = await fetchCollection("news_articles");
+	news_filters = await fetchTaxonomy("news_filters", "news");
+} catch (e) {
+	error = e;
+}
+const page_details = {
+	title: "News",
+    display_title: "AMDA College News, Student Stories, Alumni Updates & Events",
+	"metaTitle": "AMDA College News, Student Stories, Alumni Updates & Events",
+	"metaDescription": "Explore stories, achievements, and the latest happenings from AMDA College of the Performing Arts — where artists create.",
+	"metaImage": "",
+	tagline: "Discover",
+	body: "Explore stories, achievements, and the latest happenings from AMDA College of the Performing Arts — where artists create.",
+	dark: false,
+	display_options: {
+		value: "justify-center",
+		key: "justify-center",
+	},
+	cta_group: [
+		{
+			link: "/admissions-aid/undergraduate/audition",
+			title: "Visit Audition Page",
+			display_options: {
+				key: "cta-primary-background-light-w-primary-text",
+			},
+		},
+	],
+    hero_image: {
+        url: "https://amda-main.s3.amazonaws.com/images/on-air.jpg",
+        alt: "",
+    }
+};
+---
+
+<StandardLayout
+	title={page_details.title}
+	metaTitle={page_details.metaTitle}
+	metaDescription={page_details.metaDescription}
+	metaImage={page_details.metaImage}
+>
+    <DefaultHero data={page_details}/>
+	{
+        // console.log(news_filters.filters)
+       news && news_filters ? <News news={news} filters={news_filters.filters}/> : <></>
+	}
+</StandardLayout>

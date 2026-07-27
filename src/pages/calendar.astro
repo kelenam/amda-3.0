@@ -1,0 +1,182 @@
+---
+import StandardLayout from "../layouts/StandardLayout.astro";
+import { fetchCollection } from "../lib/api.js";
+import CTAGroup from "../components/bard/CTAGroup";
+import classNames from "../lib/classNames";
+import dateFormatter from "../lib/dateFormatter";
+import setTagColor from "../lib/setTagColor";
+import HtmlToReact from "html-to-react";
+const htmlToReact = new HtmlToReact.Parser();
+const today = new Date().toISOString();
+const details = {
+	title: "Schedule your Audition & More",
+	"metaTitle": "",
+	"metaDescription": "",
+	"metaImage": "",
+	tagline: "Looking for Admissions Events?",
+	body: "Visit our Audition page to see our calendar and other ways to experience AMDA",
+	dark: false,
+	display_options: {
+		value: "justify-center",
+		key: "justify-center",
+	},
+	cta_group: [
+		{
+			link: "/admissions-aid/undergraduate/audition",
+			title: "Visit Audition Page",
+			display_options: {
+				key: "cta-primary-background-light-w-primary-text",
+			},
+		},
+	],
+};
+
+let calendar_items = null;
+let error = null;
+
+try {
+	calendar_items = await fetchCollection("calendar_items");
+} catch (e) {
+	error = e;
+}
+
+// // 404 if nothing was found
+// if (!calendar_items && !error) {
+// 	return Astro.redirect("/404");
+// }
+---
+
+<StandardLayout
+	title={details.title}
+	metaTitle={details.metaTitle}
+	metaDescription={details.metaDescription}
+	metaImage={details.metaImage}
+>
+	{
+		error ? (
+			<div class="max-w-6xl mx-auto px-6 py-24 text-center">
+				<h1 class="text-2xl font-semibold text-gray-700">
+					Page temporarily unavailable
+				</h1>
+				<p class="mt-4 text-gray-500">Please try again in a moment.</p>
+			</div>
+		) : (
+			<div class="relative bg-white py-6">
+				<div class="mx-auto max-w-6xl px-6 lg:px-8">
+					<div class="relative isolate overflow-hidden bg-gray-900 px-6 pt-10 pb-8 text-center shadow-2xl rounded-2xl sm:px-16">
+						<p class="tagline">{details.tagline}</p>
+						<h2
+							id={
+								details.title
+									? details.title.replace(/\s+/g, "-").toLowerCase()
+									: ""
+							}
+							class="mx-auto max-w-4xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl"
+						>
+							{details.title}
+						</h2>
+						{details.body && (
+							<p class="mx-auto mt-3 max-w-4xl text-lg leading-8 text-gray-300">
+								{htmlToReact.parse(details.body)}
+							</p>
+						)}
+						<div class="mt-3 flex items-center justify-center gap-x-6">
+							<CTAGroup details={details} />
+						</div>
+						<svg
+							viewBox="0 0 1024 1024"
+							class="absolute left-1/2 top-1/2 -z-10 h-[64rem] w-[64rem] -translate-x-1/2 [mask-image:radial-gradient(closest-side,white,transparent)]"
+							aria-hidden="true"
+						>
+							<circle
+								cx={512}
+								cy={512}
+								r={512}
+								fill="url(#827591b1-ce8c-4110-b064-7cb85a0b1217)"
+								fillOpacity="0.7"
+							/>
+							<defs>
+								<radialGradient id="827591b1-ce8c-4110-b064-7cb85a0b1217">
+									<stop stopColor="#7775D6" />
+									<stop offset={1} stopColor="#E935C1" />
+								</radialGradient>
+							</defs>
+						</svg>
+					</div>
+					<div class="cms pt-8 pb-3">
+						<h3>Academic Calendar</h3>
+					</div>
+					<ul date="list" class="divide-y divide-gray-100">
+						{calendar_items && calendar_items.length > 0 ? (
+							calendar_items.map(
+								(item) =>
+									item.date_start > today && (
+										<li key={item.id} class="flex justify-between gap-x-6 py-2">
+											<div class="flex min-w-0 gap-x-4">
+												<div class="flex h-14 w-14 flex-col items-center rounded-lg border text-sm">
+													<p class="w-full rounded-t-lg bg-[#F9CDE9] pt-1 text-center">
+														{dateFormatter(item.date_start).split(" ")[0]}
+													</p>
+													<p class="px-2 py-1">
+														{dateFormatter(item.date_start).split(" ")[1]}
+													</p>
+												</div>
+												<div class="min-w-0 flex-auto">
+													<div class="mt-2 flex-wrap font-semibold leading-6 text-gray-900">
+														{item.title} <br class="flex sm:hidden" />
+														{item.campuses.map((campus) => (
+															<span
+																class={classNames(
+																	"ml-1 rounded-full px-3 py-1 text-sm leading-6",
+																	setTagColor(campus.slug),
+																)}
+															>
+																{campus.title}
+															</span>
+														))}
+													</div>
+													<p class="mt-1 truncate text-sm leading-5 text-gray-500">
+														{`${dateFormatter(item.date_start, true)} ${
+															item.date_end ? " - " : ""
+														} ${
+															item.date_end
+																? dateFormatter(item.date_end, true)
+																: ""
+														}`}
+													</p>
+												</div>
+											</div>
+											<div class="shrink-0 sm:flex sm:flex-col sm:items-end">
+												<p class="text mt-1 italic text-secondary2">
+													{item.term_semester && (
+														<time dateTime={item.term_semester}>
+															{item.term_semester.title}{" "}
+														</time>
+													)}
+													{item.year && (
+														<time dateTime={item.year}>{item.year.title}</time>
+													)}
+												</p>
+												<p>
+													{item.calendar_tags.map((tag) => (
+														<span
+															class="text-sm font-light text-secondary"
+															key={tag.id}
+														>
+															{`#${tag.title} `}
+														</span>
+													))}
+												</p>
+											</div>
+										</li>
+									),
+							)
+						) : (
+							<p>No items currently available.</p>
+						)}
+					</ul>
+				</div>
+			</div>
+		)
+	}
+</StandardLayout>

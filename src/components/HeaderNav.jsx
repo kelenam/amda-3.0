@@ -414,44 +414,21 @@ export default function HeaderNav() {
 										{nav.title}
 									</a>
 								) : (
-									<span key="info">
-										<Popover.Button
-											key={nav.title}
-											className="inline-flex items-center gap-x-1 px-3 text-xs font-semibold leading-6 text-gray-900 shadow-none hover:bg-transparent"
-											// border-r-2
-										>
-											<span>{nav.title}</span>
-											<ChevronDownIcon className="h-5 w-5" aria-hidden="true" />
-										</Popover.Button>
-										<Transition
-											as={Fragment}
-											enter="transition ease-out duration-200"
-											enterFrom="opacity-0 translate-y-1"
-											enterTo="opacity-100 translate-y-0"
-											leave="transition ease-in duration-150"
-											leaveFrom="opacity-100 translate-y-0"
-											leaveTo="opacity-0 translate-y-1"
-										>
-											<Popover.Panel className="absolute left-1/2 z-10 mt-5 flex w-screen max-w-max -translate-x-4 px-4">
-												<div className="w-1/2 max-w-sm flex-auto rounded-sm bg-white p-4 text-sm leading-6 shadow-lg ring-1 ring-gray-900/5">
-													{nav.children.map((subnav) => (
-														<div
-															key={subnav.title}
-															className="relative rounded-sm p-1 px-2 hover:bg-gray-50"
-														>
-															<a
-																href={subnav.url}
-																className="font-semibold text-gray-900"
-															>
-																{subnav.title}
-																<span className="absolute inset-0" />
-															</a>
-														</div>
-													))}
-												</div>
-											</Popover.Panel>
-										</Transition>
-									</span>
+									<div
+										x-data="{
+											id: 1,
+											get expanded() {
+												return this.active === this.id
+											},
+											set expanded(value) {
+												this.active = value ? this.id : null
+											},
+										}"
+										role="region"
+										class="block border-b border-gray-800/10 pb-4 pt-4 first:pt-0 last:border-b-0 last:pb-0"
+									>
+																			
+									</div>
 								),
 							)}
 							{/* <button onClick={() => setSearchState(true)}>
