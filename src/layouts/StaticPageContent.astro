@@ -1,7 +1,8 @@
 ---
 import NavSidebar from "../components/NavSidebar.astro";
 import NavSidebarMobile from "../components/NavSidebarMobile.jsx";
-import RenderBardComponent from "../lib/RenderBardComponent.jsx";
+import AccordionSection from "../components/sections/AccordionSection.astro";
+import RenderBardComponent from "../lib/RenderBardComponent.astro";
 import RenderBardIntro from "../lib/RenderBardIntro.jsx";
 import RenderHeading from "../lib/RenderHeading.jsx";
 
@@ -17,11 +18,7 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 		)
 	}
 	<div class={`flex ${hasSidebar ? "justify-between flex-row-reverse" : ""}`}>
-		{
-			hasSidebar && (
-				<NavSidebar sidebar={page_details.page_nav.sidebar} />
-			)
-		}
+		{hasSidebar && <NavSidebar sidebar={page_details.page_nav.sidebar} />}
 		{
 			page_details.hero_banner_type?.value === "default" && (
 				<div>
@@ -48,10 +45,8 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 >
 	<div class="flex">
 		<div class="grow flex-0">
-			<RenderBardComponent
-				sections={page_details.page_content}
-				client:visible
-			/>
+			<!-- { RenderBardComponent(page_details.page_content)} -->
+			<RenderBardComponent sections={page_details.page_content}/>
 		</div>
 	</div>
 </div>

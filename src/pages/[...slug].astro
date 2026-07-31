@@ -232,7 +232,7 @@ const metaImage = page_details?.meta_page_thumbnail?.url;
 			//   by default. Add client:load if it needs browser interactivity at mount.
 			//   For most CMS pages, client:visible is sufficient (hydrates on scroll).
 			// -->
-			<StaticPageContent page_details={page_details} origin="api" />
+			<StaticPageContent page_details={page_details} />
 		)
 	}
 </StandardLayout>

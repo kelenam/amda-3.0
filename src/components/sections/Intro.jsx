@@ -1,5 +1,5 @@
 import classNames from "../../lib/classNames";
-import NavSidebar from "../NavSidebar";
+import NavSidebar from "../../archived/NavSidebar";
 import NavSidebarMobile from "../NavSidebarMobile";
 import Html2React from "html-to-react";
 

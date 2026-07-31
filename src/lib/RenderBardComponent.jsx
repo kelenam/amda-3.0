@@ -202,7 +202,6 @@ export function DelegateBardComponent(section, dynamicContent = {}, needsFetch, 
 	}
 }
 
-
 export default function RenderBardComponent({ sections, dynamicContent }) {
   return sections.map((section, i) =>
     DelegateBardComponent(section, dynamicContent, false, i)

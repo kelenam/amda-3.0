@@ -1,101 +1,165 @@
-import classNames from '../../lib/classNames';
-// import renderGraduationBardComponent from '../utilities/renderGraduationBardComponent';
-import RenderBardComponent from '../../lib/RenderBardComponent';
-import {
-    Disclosure,
-    DisclosureButton,
-    DisclosurePanel,
-} from '@headlessui/react';
-import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline';
 
 export default function AccordionSection({ details, index }) {
-    return details.style.value === 'graduation' ? (
-        <Disclosure
-            key={details.id}
-            as="div"
-            className="z-10 mx-auto max-w-5xl px-6 lg:px-8"
-        >
-            {({ open }) => (
-                <dl>
-                    <dt className="flex">
-                        {open ? (
-                            <DisclosureButton
-                                className={classNames(
-                                    `text-gray flex w-full items-start justify-between border border-gray-300 bg-primary px-6 py-4 text-left transition duration-300`,
-                                )}
-                            >
-                                <p className="text-2xl font-semibold uppercase text-[#efdaac]">
-                                    {details.title}
-                                </p>
-                                <span className="ml-6 flex h-7 items-center text-secondary">
-                                    <ChevronUpIcon
-                                        className="h-6 w-6"
-                                        aria-hidden="true"
-                                    />
-                                </span>
-                            </DisclosureButton>
-                        ) : (
-                            <DisclosureButton
-                                className={classNames(
-                                    `text-gray flex w-full items-start justify-between border border-gray-300 px-6 py-4 text-left ${index % 2 === 0 ? 'bg-[#efdaac]' : 'bg-[#dfca9d]'}`,
-                                )}
-                            >
-                                <p className="text-2xl font-semibold uppercase text-primary">
-                                    {details.title}
-                                </p>
-                                <span className="ml-6 flex h-7 items-center text-secondary">
-                                    <ChevronDownIcon
-                                        className="h-6 w-6"
-                                        aria-hidden="true"
-                                    />
-                                </span>
-                            </DisclosureButton>
-                        )}
-                    </dt>
-                    <DisclosurePanel as="dd" className="accordion bg-white">
-                        {details.body.map((section) =>
-                            renderGraduationBardComponent(section),
-                        )}
-                    </DisclosurePanel>
-                </dl>
-            )}
-        </Disclosure>
-    ) : (
-        <Disclosure
-            key={details.id}
-            as="div"
-            className="z-10 mx-auto max-w-6xl px-6 lg:px-8 text-lg"
-            client:load 
-        >
-            {({ open }) => (
-                <dl>
-                    <dt className="flex">
-                        <DisclosureButton className="text-gray mt-1.5 flex w-full items-start justify-between bg-primary px-6 py-4 text-left">
-                            <p className="text-md font-bold text-white">
-                                {details.title}
-                            </p>
-                            <span className="ml-6 flex h-7 items-center text-white">
-                                {open ? (
-                                    <ChevronUpIcon
-                                        className="h-6 w-6"
-                                        aria-hidden="true"
-                                    />
-                                ) : (
-                                    <ChevronDownIcon
-                                        className="h-6 w-6"
-                                        aria-hidden="true"
-                                    />
-                                )}
-                            </span>
-                        </DisclosureButton>
-                    </dt>
-                    <DisclosurePanel as="dd" className="accordion">
-                        {details.body.map((section) =>
-                            RenderBardComponent(section),
-                        )}
-                    </DisclosurePanel>
-                </dl>
-            )}
-        </Disclosure>
-    );
+	return (
+		<div x-data class="mx-auto min-h-[16rem] w-full max-w-3xl">
+            <script defer src="https://unpkg.com/@alpinejs/ui@3.x.x/dist/cdn.min.js"></script>
+            <script defer src="https://unpkg.com/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+            <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+			<div
+				x-disclosure
+				class="block border-b border-gray-800/10 pb-4 pt-4 first:pt-0 last:border-b-0 last:pb-0"
+			>
+				<button
+					x-disclosure:button
+					type="button"
+					class="group flex w-full items-center justify-between text-left font-medium text-gray-800"
+				>
+					<span class="flex-1">What's your refund policy?</span>
+					<svg
+						x-show="$disclosure.isOpen"
+						x-cloak
+						class="shrink-0 text-gray-300 size-5 group-hover:text-gray-800"
+						aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 20 20"
+						fill="currentColor"
+					>
+						<path
+							fill-rule="evenodd"
+							d="M9.47 6.47a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 1 1-1.06 1.06L10 8.06l-3.72 3.72a.75.75 0 0 1-1.06-1.06l4.25-4.25Z"
+							clip-rule="evenodd"
+						></path>
+					</svg>
+
+					<svg
+						x-show="!$disclosure.isOpen"
+						class="shrink-0 text-gray-300 size-5 group-hover:text-gray-800"
+						aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 20 20"
+						fill="currentColor"
+					>
+						<path
+							fill-rule="evenodd"
+							d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+							clip-rule="evenodd"
+						></path>
+					</svg>
+				</button>
+
+				<div x-disclosure:panel>
+					<div class="pt-2 text-gray-600 max-w-xl">
+						If you are not satisfied with your purchase, we offer a 30-day
+						money-back guarantee. Please contact our support team for
+						assistance.
+					</div>
+				</div>
+			</div>
+
+			<div
+				x-disclosure
+				class="block border-b border-gray-800/10 pb-4 pt-4 first:pt-0 last:border-b-0 last:pb-0"
+			>
+				<button
+					x-disclosure:button
+					type="button"
+					class="group flex w-full items-center justify-between text-left font-medium text-gray-800"
+				>
+					<span class="flex-1">
+						Do you offer any discounts for bulk purchases?
+					</span>
+
+					<svg
+						x-show="$disclosure.isOpen"
+						x-cloak
+						class="shrink-0 text-gray-300 size-5 group-hover:text-gray-800"
+						aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 20 20"
+						fill="currentColor"
+					>
+						<path
+							fill-rule="evenodd"
+							d="M9.47 6.47a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 1 1-1.06 1.06L10 8.06l-3.72 3.72a.75.75 0 0 1-1.06-1.06l4.25-4.25Z"
+							clip-rule="evenodd"
+						></path>
+					</svg>
+
+					<svg
+						x-show="!$disclosure.isOpen"
+						class="shrink-0 text-gray-300 size-5 group-hover:text-gray-800"
+						aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 20 20"
+						fill="currentColor"
+					>
+						<path
+							fill-rule="evenodd"
+							d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+							clip-rule="evenodd"
+						></path>
+					</svg>
+				</button>
+
+				<div x-disclosure:panel>
+					<div class="pt-2 text-gray-600 max-w-xl">
+						Yes, we offer special discounts for bulk orders. Please reach out to
+						our sales team with your requirements.
+					</div>
+				</div>
+			</div>
+
+			<div
+				x-disclosure
+				class="block border-b border-gray-800/10 pb-4 pt-4 first:pt-0 last:border-b-0 last:pb-0"
+			>
+				<button
+					x-disclosure:button
+					type="button"
+					class="group flex w-full items-center justify-between text-left font-medium text-gray-800"
+				>
+					<span class="flex-1">How do I track my order?</span>
+
+					<svg
+						x-show="$disclosure.isOpen"
+						x-cloak
+						class="shrink-0 text-gray-300 size-5 group-hover:text-gray-800"
+						aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 20 20"
+						fill="currentColor"
+					>
+						<path
+							fill-rule="evenodd"
+							d="M9.47 6.47a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 1 1-1.06 1.06L10 8.06l-3.72 3.72a.75.75 0 0 1-1.06-1.06l4.25-4.25Z"
+							clip-rule="evenodd"
+						></path>
+					</svg>
+
+					<svg
+						x-show="!$disclosure.isOpen"
+						class="shrink-0 text-gray-300 size-5 group-hover:text-gray-800"
+						aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 20 20"
+						fill="currentColor"
+					>
+						<path
+							fill-rule="evenodd"
+							d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+							clip-rule="evenodd"
+						></path>
+					</svg>
+				</button>
+
+				<div x-disclosure:panel>
+					<div class="pt-2 text-gray-600 max-w-xl">
+						Once your order is shipped, you will receive an email with a
+						tracking number. Use this number to track your order on our website.
+					</div>
+				</div>
+			</div>
+		</div>
+        
+	);
 }
