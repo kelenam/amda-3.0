@@ -65,7 +65,7 @@
 }
 
 .cms p {
-    @apply leading-6 text-gray-700 pt-1 pb-2;
+    /* @apply leading-6 text-gray-700 pt-1 pb-2; */
 }
 
 /* .cms p a {

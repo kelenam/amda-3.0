@@ -7,7 +7,6 @@ const schema = {
 }
 */
 export default function AnchoredHeading({ data }) {
-	{console.log('loaded')}
 	function headingType(type) {
 		switch (type) {
 			case "h2":
@@ -104,8 +103,10 @@ export default function AnchoredHeading({ data }) {
 	}
 
 	return (
-		<div className="mt-6">
-			<p className="tagline">{data.tagline}</p>
+		<div className="mt-8 max-w-6xl mx-auto">
+			<p className="tagline g-linear-to-r from-primary-light to-secondary-dark bg-clip-text text-transparent">
+				{data.tagline}
+			</p>
 			{headingType(data.type)}
 		</div>
 	);

@@ -43,10 +43,8 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 		? ""
 		: "pb-12"}
 >
-	<div class="flex">
-		<div class="grow flex-0">
-			<!-- { RenderBardComponent(page_details.page_content)} -->
-			<RenderBardComponent sections={page_details.page_content}/>
-		</div>
+	<!-- <div class="grow flex-0 cms py-2 max-w-6xl mx-auto px-4 md:px-6 lg:px-8 xl:px-8"> -->
+	<div class="">
+		<slot />
 	</div>
 </div>

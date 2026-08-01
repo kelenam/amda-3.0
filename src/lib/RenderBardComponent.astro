@@ -8,6 +8,5 @@ let component = null;
 if (props.type === componentsList[props.type]) {
     component = await import("../components/bard/AnchoredHeading.jsx");
 } 
-console.log(component)
 ---
 <!-- {astroComponent ? <astroComponent props={props} /> : <astroComponent props={props} />} -->

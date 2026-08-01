@@ -1,0 +1,276 @@
+---
+import { getPageData } from "../lib/data";
+import StandardLayout from "../layouts/StandardLayout.astro";
+//****  jx Bard Components *****/
+import StaticPageContent from "../layouts/StaticPageContent.astro";
+import AnchoredHeading from "../components/AnchoredHeading";
+import Text from "../components/bard/Text";
+import AccordionSection from "../components/sections/AccordionSection.astro";
+import BackgroundImageWithDetailOverlay from "../components/bard/BackgroundImageWithDetailOverlay";
+import CenteredCallout from "../components/bard/CenteredCallout";
+import CenteredStatementWithAccentBG from "../components/bard/CenteredStatementWithAccentBG";
+import CompactWideCallout from "../components/bard/CompactWideCallout";
+import CtaCalloutWithImage from "../components/bard/CtaCalloutWithImage";
+import CTAGroup from "../components/bard/CTAGroup";
+import FourColumnsImageAndTextCards from "../components/bard/FourColumnsImageAndTextCards";
+import FullWidthAccordionListSection from "../components/bard/FullWidthAccordionListSection";
+import AdmissionRequirementsList from "../components/bard/AdmissionRequirementsList";
+import HalfImageHalfText from "../components/bard/HalfImageHalfText";
+import HalfTextQuadrantHalfImage from "../components/bard/HalfTextQuadrantHalfImage";
+import ImagesWithDetails from "../components/bard/ImagesWithDetails";
+import ScrollingCards from "../components/bard/ScrollingCards";
+import StatsWithBackground from "../components/bard/StatsWithBackground";
+import LinkableStatsWithBackground from "../components/bard/LinkableStatsWithBackground";
+import TabbedSectionCards from "../components/bard/TabbedSectionCards";
+import TwoColumnImageCards from "../components/bard/TwoColumnImageCards";
+import TestimonialsGrid from "../components/bard/TestimonialsGrid";
+import ThreeColumnsWithHeader from "../components/bard/ThreeColumnsWithHeader";
+import ThreeColumnsWithImages from "../components/bard/ThreeColumnsWithImages";
+import ThreeColumnsWithBackground from "../components/bard/ThreeColumnsWithBackground";
+import VideoEmbed from "../components/bard/VideoEmbed";
+import VideoGallery from "../components/bard/VideoGallery";
+import Image from "../components/bard/Image";
+export function getStaticPaths() {
+	return [
+		{ params: { slug: "programs" } },
+		{ params: { slug: "academics" } },
+		{ params: { slug: "/academics/undergraduate" } },
+		{ params: { slug: "/academics/undergraduate/degrees-certificates" } },
+		{ params: { slug: "/academics/undergraduate/bfa" } },
+		{ params: { slug: "/academics/undergraduate/ba" } },
+		{ params: { slug: "/academics/undergraduate/aos" } },
+		{ params: { slug: "/academics/undergraduate/cert" } },
+		{ params: { slug: "/academics/undergraduate/areas-of-study" } },
+		{ params: { slug: "/academics/undergraduate/areas-of-study/acting" } },
+		{ params: { slug: "/academics/undergraduate/areas-of-study/dance" } },
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/musical-theatre",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/performing-arts",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/performance-studies",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/vocal-performance",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/content-creation-minor",
+			},
+		},
+		{ params: { slug: "/academics/graduate" } },
+		{ params: { slug: "/academics/graduate/degrees" } },
+		{ params: { slug: "/academics/graduate/degrees/master-of-fine-arts" } },
+		{ params: { slug: "/academics/graduate/degrees/master-of-arts" } },
+		{ params: { slug: "/academics/high-school" } },
+		{ params: { slug: "/academics/high-school/college-credits" } },
+		{ params: { slug: "/academics/academic-advising" } },
+		{ params: { slug: "/academics/registrar" } },
+		{ params: { slug: "/academics/academic-affairs" } },
+		{ params: { slug: "/academics/institutional-effectiveness-research" } },
+		{ params: { slug: "/academics/institutional-effectiveness-research" } },
+		{
+			params: {
+				slug: "/academics/institutional-effectiveness-research/online-programs-state-authorization",
+			},
+		},
+		{
+			params: {
+				slug: "/academics/institutional-effectiveness-research/heerf-quarterly-reports",
+			},
+		},
+		{ params: { slug: "/academics/catalog-archive" } },
+		{ params: { slug: "admissions-aid" } },
+		{ params: { slug: "/admissions-aid/undergraduate" } },
+		{ params: { slug: "/admissions-aid/undergraduate/more-info" } },
+		{ params: { slug: "/admissions-aid/undergraduate/audition" } },
+		{
+			params: {
+				slug: "/admissions-aid/undergraduate/audition/campus-auditions",
+			},
+		},
+		{ params: { slug: "/admissions-aid/undergraduate/dates-lengths" } },
+		{
+			params: { slug: "/admissions-aid/undergraduate/alumni-program-options" },
+		},
+		{
+			params: {
+				slug: "/admissions-aid/undergraduate/alumni-program-options/ac-for-alumni-admissions",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/undergraduate/alumni-program-options/bfa-for-alumni-admissions",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/graduate",
+			},
+		},
+		{ params: { slug: "/admissions-aid/graduate/dates-lengths" } },
+		{ params: { slug: "financial-aid-scholarships" } },
+		{ params: { slug: "/financial-aid-scholarships/undergraduate" } },
+		{
+			params: {
+				slug: "/financial-aid-scholarships/undergraduate/tuition-costs",
+			},
+		},
+		{ params: { slug: "/financial-aid-scholarships/graduate" } },
+		{ params: { slug: "/financial-aid-scholarships/graduate/tuition-costs" } },
+		{ params: { slug: "/financial-aid-scholarships/online" } },
+		{ params: { slug: "/financial-aid-scholarships/online/tuition-costs" } },
+		{ params: { slug: "/financial-aid-scholarships/gap" } },
+		{ params: { slug: "student-life" } },
+		{ params: { slug: "/student-life/housing-residential-life" } },
+		{ params: { slug: "/student-life/student-affairs" } },
+		{ params: { slug: "/student-life/student-success" } },
+		{ params: { slug: "/student-life/student-accounts" } },
+		// { params: { slug: "/student-life/student-employment" }},
+		{ params: { slug: "/student-life/student-handbook" } },
+		{ params: { slug: "/student-life/student-organizations" } },
+		{ params: { slug: "/student-life/amda-eats" } },
+		{ params: { slug: "/student-life/emergency-preparedness" } },
+		{ params: { slug: "about" } },
+		{ params: { slug: "/amda-at-a-glance" } },
+		{ params: { slug: "/about/offices-services" } },
+		{ params: { slug: "/about/offices-services/performing-arts-library" } },
+		{ params: { slug: "/about/contact-us" } },
+		{ params: { slug: "/about/instituitional-learning-outcomes" } },
+		{ params: { slug: "edi" } },
+		{ params: { slug: "/edi/drc" } },
+		{ params: { slug: "/edi/drc/esa-policy" } },
+		{ params: { slug: "/edi/reporting-bias-incidents" } },
+		{ params: { slug: "/edi/title-ix" } },
+		{ params: { slug: "/edi/casting-practices" } },
+		{ params: { slug: "/edi/lives-name-policy" } },
+		{ params: { slug: "admitted-students" } },
+		{ params: { slug: "student-orientation" } },
+		{ params: { slug: "/student-orientation/new-york" } },
+		{ params: { slug: "/student-orientation/los-angeles" } },
+		{ params: { slug: "/student-orientation/high-school" } },
+		{ params: { slug: "/student-orientation/high-school/los-angeles" } },
+		{ params: { slug: "/student-orientation/high-school/new-york" } },
+		{ params: { slug: "/student-orientation/gap" } },
+		{ params: { slug: "international-students" } },
+		{ params: { slug: "current-students" } },
+		{ params: { slug: "parents-guardians" } },
+		{ params: { slug: "/parents-guardians/supporting-your-student" } },
+		{ params: { slug: "alumni" } },
+		{ params: { slug: "/alumni/campus-access-policies" } },
+		{ params: { slug: "campuses" } },
+		{ params: { slug: "/campuses/new-york" } },
+		{ params: { slug: "/campuses/los-angeles" } },
+		{ params: { slug: "graduation" } },
+		{ params: { slug: "/graduation/new-york" } },
+		{ params: { slug: "/graduation/los-angeles" } },
+		{ params: { slug: "giving" } },
+		{ params: { slug: "/giving/ways-to-give" } },
+		{ params: { slug: "events" } },
+		{ params: { slug: "/events/bring-amda-to-you" } },
+		{ params: { slug: "etc" } },
+		{ params: { slug: "/etc/terms-of-use" } },
+		{ params: { slug: "/etc/privacy-policy" } },
+		{ params: { slug: "/etc/disclosures" } },
+		{ params: { slug: "/etc/building-hours" } },
+		{ params: { slug: "ilo" } },
+		{ params: { slug: "videos" } },
+		{ params: { slug: "/videos/faculty-videos" } },
+		{ params: { slug: "/videos/alumin-videos" } },
+		{ params: { slug: "canvas" } },
+		{ params: { slug: "campusportal" } },
+		{ params: { slug: "webcampus" } },
+		{ params: { slug: "request-info" } },
+		{ params: { slug: "apply" } },
+		{ params: { slug: "thank-you" } },
+		{ params: { slug: "blackboard" } },
+	];
+}
+const { slug } = Astro.params;
+const page_details = getPageData(slug);
+---
+
+<StandardLayout
+	title={page_details?.display_title ?? page_details?.title ?? "AMDA"}
+	metaTitle={page_details?.meta_page_title ?? page_details?.title}
+	metaDescription={page_details?.meta_page_description ?? ""}
+	metaImage={page_details?.meta_page_thumbnail?.url}
+>
+	<StaticPageContent page_details={page_details}>
+		{
+			page_details.page_content.map((section) => {
+				if (section.type === "anchored_heading") {
+					return <AnchoredHeading data={section} />;
+				} else if (section.type === "text") {
+					return <Text data={section} />;
+				} else if (section.type === "accordion") {
+					return <AccordionSection />;
+				} else if (section.type === "stats_with_background") {
+					return <StatsWithBackground details={section} />;
+				} else if (section.type === "linkable_stats_with_background") {
+					return <LinkableStatsWithBackground details={section} />;
+				} else if (section.type === "centered_callout") {
+					return <CenteredCallout details={section} />;
+				} else if (section.type === "half_text_half_image") {
+					return <HalfImageHalfText details={section} />;
+				} else if (section.type === "half_text_quadrant_half_image") {
+					return <HalfTextQuadrantHalfImage details={section} />;
+				} else if (section.type === "testimonials_grid") {
+					return <TestimonialsGrid details={section} />;
+				} else if (section.type === "three_columns_with_header") {
+					return <ThreeColumnsWithHeader details={section} />;
+				} else if (section.type === "three_columns_with_background") {
+					return <ThreeColumnsWithBackground details={section} />;
+				} else if (section.type === "three_columns_with_images") {
+					return <ThreeColumnsWithImages details={section} />;
+				} else if (section.type === "background_image_with_detail_overlay") {
+					return <BackgroundImageWithDetailOverlay details={section} />;
+				} else if (section.type === "cta_group") {
+					return <CTAGroup details={section} />;
+				} else if (section.type === "image") {
+					return <Image details={section} />;
+				} else if (section.type === "images_with_details") {
+					return <ImagesWithDetails details={section} />;
+				} else if (section.type === "scrolling_cards") {
+					return <ScrollingCards details={section} />;
+				} else if (section.type === "cta_callout_with_image") {
+					return <CtaCalloutWithImage details={section} />;
+				} else if (section.type === "two_column_image_cards") {
+					return <TwoColumnImageCards details={section} />;
+				} else if (section.type === "split_carousel") {
+					// return <SplitCarousel details={section} />
+				} else if (section.type === "centered_statement_with_accent_bg") {
+					return <CenteredStatementWithAccentBG details={section} />;
+				} else if (section.type === "four_columns_image_and_text_cards") {
+					return <FourColumnsImageAndTextCards details={section} />;
+				} else if (section.type === "compact_wide_callout") {
+					return <CompactWideCallout details={section} />;
+				} else if (section.type === "full_width_accordion_list_section") {
+					return <FullWidthAccordionListSection details={section} />;
+				} else if (section.type === "tabbed_section_cards") {
+					return <TabbedSectionCards details={section} />;
+				} else if (section.type === "video_embed") {
+					return <VideoEmbed details={section} />;
+				} else if (section.type === "video_gallery") {
+					return <VideoGallery details={section} />;
+				} else if (section.type === "with_sidebar") {
+					// return <WithSidebar details={section} />
+				} else if (section.type === "admission_requirements_list") {
+					return <AdmissionRequirementsList details={section} />;
+				} else {
+					return <Text data={section} />;
+				}
+			})
+		}
+	</StaticPageContent>
+</StandardLayout>
