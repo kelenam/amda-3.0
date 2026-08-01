@@ -1,5 +1,5 @@
 ---
-import { getPageData } from "../lib/data";
+import { fetchPage } from "../lib/api.js";
 import StandardLayout from "../layouts/StandardLayout.astro";
 //****  jx Bard Components *****/
 import StaticPageContent from "../layouts/StaticPageContent.astro";
@@ -197,7 +197,26 @@ export function getStaticPaths() {
 	];
 }
 const { slug } = Astro.params;
-const page_details = getPageData(slug);
+const uri = slug ? "/" + slug : "/";
+let error = null;
+
+let page_details = null;
+page_details = await fetchPage(uri);
+try {
+	page_details = await fetchPage(uri);
+} catch (e) {
+	error = e;
+}
+
+// If the page is a "link" blueprint, the CMS redirects the browser
+if (page_details?.blueprint?.handle === "link") {
+	return Astro.redirect(page_details.url);
+}
+
+// 404 if nothing was found
+if (!page_details && !error) {
+	return Astro.redirect("/404");
+}
 ---
 
 <StandardLayout
@@ -232,7 +251,7 @@ const page_details = getPageData(slug);
 				} else if (section.type === "three_columns_with_background") {
 					return <ThreeColumnsWithBackground details={section} />;
 				} else if (section.type === "three_columns_with_images") {
-					return <ThreeColumnsWithImages details={section} />;
+					// return <ThreeColumnsWithImages details={section} />;
 				} else if (section.type === "background_image_with_detail_overlay") {
 					return <BackgroundImageWithDetailOverlay details={section} />;
 				} else if (section.type === "cta_group") {

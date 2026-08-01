@@ -1,4 +1,4 @@
-import { BANNER_FALLBACK } from "@/Constants";
+import { BANNER_FALLBACK } from "../../lib/constants";
 import classNames from "../../lib/classNames";
 import HtmlToReact from "html-to-react";
 
