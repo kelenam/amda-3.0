@@ -7,6 +7,7 @@ const schema = {
 }
 */
 export default function AnchoredHeading({ data }) {
+	{console.log('loaded')}
 	function headingType(type) {
 		switch (type) {
 			case "h2":

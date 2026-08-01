@@ -1,0 +1,75 @@
+---
+import { getPageData } from "../../lib/data";
+import StandardLayout from "../../layouts/StandardLayout.astro";
+import NavSidebar from "../../components/NavSidebar.astro";
+// import NavSidebarMobile from "../../AnchoredHeading";
+import RenderBardComponent from "../../lib/RenderBardComponent.astro";
+import RenderBardIntro from "../../lib/RenderBardIntro.jsx";
+import RenderHeading from "../../lib/RenderHeading.jsx";
+const page_details = getPageData("about");
+const section = {
+          "anchor_heading": null,
+          "tagline": null,
+          "title": "Mission Statement",
+          "heading_type": {
+            "value": "h2",
+            "label": "H2",
+            "key": "h2"
+          },
+          "anchor_link_override": "our-mission",
+          "id": "mrb2dcf3",
+          "type": "anchored_heading"
+        }
+---
+<StandardLayout
+	title={page_details?.display_title ?? page_details?.title ?? "AMDA"}
+	metaTitle={page_details?.meta_page_title ?? page_details?.title}
+	metaDescription={page_details?.meta_page_description ?? ""}
+	metaImage={page_details?.meta_page_thumbnail?.url}
+>
+	<RenderHeading page_details={page_details} />
+	<div class="max-w-6xl mx-auto px-6">
+		<!-- {
+			(page_details.page_nav?.sidebar?.length > 0) && (
+				<NavSidebarMobile sidebar={page_details.page_nav.sidebar} client:load />
+			)
+		} -->
+		<div
+			class={`flex ${page_details.page_nav?.sidebar?.length > 0 ? "justify-between flex-row-reverse" : ""}`}
+		>
+			{
+				page_details.page_nav?.sidebar?.length > 0 && (
+					<NavSidebar sidebar={page_details.page_nav.sidebar} />
+				)
+			}
+			{
+				page_details.hero_banner_type?.value === "default" && (
+					<div>
+						{page_details.tagline && (
+							<h2 class="sm:pt-8 pt-4 tracking-tight text-gray-900 block bg-gradient-to-r from-primary-light to-tertiary-dark bg-clip-text text-transparent text-3xl sm:text-4xl font-light italic max-w-6xl">
+								{page_details.tagline}
+							</h2>
+						)}
+						<div class="mt-6 text-lg leading-7">
+							{/* <IntroBardRenderer sections={page_details.intro} client:load /> */}
+							{page_details.intro && (
+								<RenderBardIntro sections={page_details.intro} />
+							)}
+						</div>
+					</div>
+				)
+			}
+		</div>
+	</div>
+	<div
+		class={page_details.hero_banner_type?.value === "tile_selections_only"
+			? ""
+			: "pb-12"}
+	>
+		<div class="flex">
+			<div class="grow flex-0">
+				<RenderBardComponent sections={section} />
+			</div>
+		</div>
+	</div>
+</StandardLayout>

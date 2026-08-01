@@ -1,0 +1,21 @@
+---
+import StaticPageContent from "../../layouts/StaticPageContent.astro";
+import { fetchPage } from "../../lib/api.js";
+import StandardLayout from "../../layouts/StandardLayout.astro";
+
+
+const page_details = 
+
+// const title = page_details?.display_title ?? page_details?.title ?? "AMDA";
+// const metaTitle = page_details?.meta_page_title ?? title;
+// const metaDescription = page_details?.meta_page_description ?? "";
+// const metaImage = page_details?.meta_page_thumbnail?.url;
+---
+<StandardLayout
+	title={title}
+	metaTitle={metaTitle}
+	metaDescription={metaDescription}
+	metaImage={metaImage}
+>
+
+</StandardLayout>

@@ -1,0 +1,166 @@
+{
+  "data": [
+    {
+      "blueprint": {
+        "title": "Page",
+        "handle": "page"
+      },
+      "collection": {
+        "title": "Pages",
+        "handle": "pages"
+      },
+      "date": null,
+      "display_title": "Advanced Certificate for Alumni Admissions",
+      "hero_banner_type": {
+        "value": "default",
+        "label": "Default",
+        "key": "default"
+      },
+      "hero_image": {
+        "id": "images::images/page-banners/20181106_ny_da4a_a4-dance_chris-macke_0221-webhero-1.jpg",
+        "url": "https://amda-main.s3.amazonaws.com/images/page-banners/20181106_ny_da4a_a4-dance_chris-macke_0221-webhero-1.jpg",
+        "permalink": "https://amda-main.s3.amazonaws.com/images/page-banners/20181106_ny_da4a_a4-dance_chris-macke_0221-webhero-1.jpg",
+        "alt": "AMDA New York students perform onstage in a Hollywood-themed musical number"
+      },
+      "hero_images": [],
+      "id": "6982915c-4530-450e-b982-5edcccaf2e91",
+      "intro": [
+        {
+          "type": "text",
+          "text": "\u003Cp\u003EAMDA Associate of Occupational Studies (AOS) Degree and Certificate graduates are eligible to earn an Advanced Certificate (AC) in Performing Arts with a concentration in Acting, Acting for Camera, Dance, or Musical Theatre by transferring in 60 credits and completing an additional 30 credits.\u003C/p\u003E\u003Cp style=\"text-align: start;\"\u003EAMDA Advanced Certificate graduates are eligible to then continue on to earn a Bachelor of Fine Arts (BFA) Degree in Acting, Film &amp; Television Arts: Acting for Camera, Music Theatre or Dance by transferring in 90 credits and completing 12 performance and 18 general education credits. \u003C/p\u003E\u003Cp style=\"text-align: start;\"\u003E\u003Cstrong\u003ENote:\u003C/strong\u003E Additional coursework may be required if you are applying for an Advanced Certificate or BFA Program outside of your AOS or Certificate area of study. Credits earned through AMDA Certificate Program studies are not applicable toward degree completion at the New York Campus but may be transferred to degree programs at AMDA Los Angeles or AMDA online.\u003C/p\u003E"
+        }
+      ],
+      "intro_simple": null,
+      "is_entry": true,
+      "last_modified": "2025-10-07T22:27:30.000000Z",
+      "locale": "default",
+      "meta_append_utms": false,
+      "meta_page_description": null,
+      "meta_page_thumbnail": null,
+      "meta_page_title": null,
+      "mount": null,
+      "nav_link_dropdown": {
+        "title": null,
+        "isDark": null,
+        "description": null,
+        "default_option": {
+          "title": null
+        },
+        "links": []
+      },
+      "order": 56,
+      "origin_id": null,
+      "page_content": [
+        {
+          "anchor_heading": null,
+          "tagline": "AC for AOS/Cert Alumni",
+          "title": "Admission Requirements",
+          "heading_type": {
+            "value": "h2",
+            "label": "H2",
+            "key": "h2"
+          },
+          "anchor_link_override": null,
+          "id": "lve4ppm9",
+          "type": "anchored_heading"
+        },
+        {
+          "type": "text",
+          "text": "\u003Cp\u003EThe requirements are simple: you must be a graduate of AMDA&#039;s AOS or Certificate programs or be in your 4th semester of your AOS/Certificate program.\u003C/p\u003E\u003Cp style=\"text-align: start;\"\u003EYou must be in good academic and financial standing for acceptance.\u003C/p\u003E"
+        },
+        {
+          "display_options": {
+            "value": "centered",
+            "label": "Centered",
+            "key": "centered"
+          },
+          "margin_left": false,
+          "cta_group": [
+            {
+              "section": null,
+              "title": "Apply Now",
+              "new_window": false,
+              "link": "https://explore.amda.edu/portal/apply-alumni",
+              "display_options": {
+                "value": "rounded-md bg-primary px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-light",
+                "label": "Primary Background /w Light Text",
+                "key": "rounded-md bg-primary px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-light"
+              },
+              "append_arrow": false,
+              "id": "lve4sjuc",
+              "type": "new_cta"
+            }
+          ],
+          "id": "lve4sh5m",
+          "type": "cta_group"
+        },
+        {
+          "anchor_heading": null,
+          "tagline": "Continue Studies in New York",
+          "title": "AOS & Certificate Graduates",
+          "heading_type": {
+            "value": "h2",
+            "label": "H2",
+            "key": "h2"
+          },
+          "anchor_link_override": null,
+          "id": "lve4vlkm",
+          "type": "anchored_heading"
+        },
+        {
+          "type": "text",
+          "text": "\u003Cp\u003EAMDA AOS &amp; Certificate graduates will be able to transfer in 60 credits towards their BFA.\u003C/p\u003E\u003Cp\u003EUse the information below to select the right program for you.\u003C/p\u003E\u003Ctable\u003E\u003Ctbody\u003E\u003Ctr\u003E\u003Cth rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003EAOS &amp; Certificate by Area of Study\u003C/p\u003E\u003C/th\u003E\u003Cth rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003EAC for AOS/Cert Alumni Option(s)\u003C/p\u003E\u003C/th\u003E\u003C/tr\u003E\u003Ctr\u003E\u003Ctd rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003E\u003Cstrong\u003EActing:\u003C/strong\u003E\u003C/p\u003E\u003Cp\u003EAOS Acting\u003C/p\u003E\u003Cp\u003EStudio Certificate\u003C/p\u003E\u003C/td\u003E\u003Ctd rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003EAC Performing Arts: Acting - AOS/Cert Alumni\u003C/p\u003E\u003C/td\u003E\u003C/tr\u003E\u003Ctr\u003E\u003Ctd rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003E\u003Cstrong\u003EActing for Camera:\u003C/strong\u003E\u003C/p\u003E\u003Cp\u003EAOS Acting for Camera\u003C/p\u003E\u003Cp\u003EActing for Camera Certificate\u003C/p\u003E\u003C/td\u003E\u003Ctd rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003EAC Performing Arts: Acting for Camera - AOS/Cert Alumni\u003C/p\u003E\u003C/td\u003E\u003C/tr\u003E\u003Ctr\u003E\u003Ctd rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003E\u003Cstrong\u003EDance:\u003C/strong\u003E\u003C/p\u003E\u003Cp\u003EAOS Dance\u003C/p\u003E\u003Cp\u003EDance Theatre Certificate\u003C/p\u003E\u003C/td\u003E\u003Ctd rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003EAC Performing Arts: Dance - AOS/Cert Alumni\u003C/p\u003E\u003C/td\u003E\u003C/tr\u003E\u003Ctr\u003E\u003Ctd rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003E\u003Cstrong\u003EMusical Theatre:\u003C/strong\u003E\u003C/p\u003E\u003Cp\u003EAOS Musical Theatre\u003C/p\u003E\u003Cp\u003EIntegrated Certificate\u003C/p\u003E\u003C/td\u003E\u003Ctd rowspan=\"1\" colspan=\"1\"\u003E\u003Cp\u003EAC Performing Arts: Musical Theatre - AOS/Cert Alumni\u003C/p\u003E\u003C/td\u003E\u003C/tr\u003E\u003C/tbody\u003E\u003C/table\u003E"
+        },
+        {
+          "title": "BFA for Alumni",
+          "is_dark": false,
+          "body": "Interested in finishing 1 more year of study after your Adanced Certificate to earn your BFA?  We have options for you!",
+          "cta_title": "Learn More",
+          "cta_link": "/admissions-aid/undergraduate/alumni-program-options/bfa-for-alumni-admissions",
+          "id": "lve56iq6",
+          "type": "compact_wide_callout"
+        },
+        {
+          "title_first_half": "Ready to continue your education?",
+          "title_second_half": "Take the next step!",
+          "body": "Submit your AC Application for AOS & Certificate graduates and transfer 60 credits towards your Advanced Certificate.",
+          "image": {
+            "id": "images::images/dance/20191118_NY_DA4_Dance_Tech_ChrisMacke_1088.JPG",
+            "url": "https://amda-main.s3.amazonaws.com/images/dance/20191118_NY_DA4_Dance_Tech_ChrisMacke_1088.JPG",
+            "permalink": "https://amda-main.s3.amazonaws.com/images/dance/20191118_NY_DA4_Dance_Tech_ChrisMacke_1088.JPG",
+            "alt": "A row of tap dancers performs against a blue backdrop at AMDA New York City"
+          },
+          "cta_title": "Apply for AC",
+          "cta_link": "https://explore.amda.edu/portal/apply-alumni",
+          "id": "lve59otv",
+          "type": "cta_callout_with_image"
+        },
+        {
+          "type": "text",
+          "text": "\u003Cp\u003E\u003C/p\u003E"
+        }
+      ],
+      "page_nav": {
+        "breadcrumbs": [],
+        "sidebar": []
+      },
+      "parent": {
+        "id": "43dbfd88-1248-4da3-9d38-0ca5cbaeb456",
+        "title": "Alumni Program Options",
+        "url": "/admissions-aid/undergraduate/alumni-program-options",
+        "permalink": "https://www.amda.edu/admissions-aid/undergraduate/alumni-program-options"
+      },
+      "permalink": "https://www.amda.edu/admissions-aid/undergraduate/alumni-program-options/ac-for-alumni-admissions",
+      "private": false,
+      "published": true,
+      "slug": "ac-for-alumni-admissions",
+      "status": "published",
+      "tagline": "Already earned your AOS or Certificate and wish to spend an additional year on AMDA's New York campus honing your craft??",
+      "tiles": [],
+      "title": "AC for Alumni Admissions",
+      "updated_at": "2025-10-07T22:27:30.000000Z",
+      "uri": "/admissions-aid/undergraduate/alumni-program-options/ac-for-alumni-admissions",
+      "url": "/admissions-aid/undergraduate/alumni-program-options/ac-for-alumni-admissions"
+    }
+  ]
+}
