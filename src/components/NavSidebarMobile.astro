@@ -1,13 +1,82 @@
-import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
-import { Menu, MenuButton, MenuItem , MenuItems} from "@headlessui/react";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
+---
+const { sidebar } = Astro.props;
+---
 
-export default function NavSidebarMobile({ sidebar }) {
-	return (
-		<div className="cms-nav-sidebar mobile">
-			<div className="sm:hidden">
-		
-			</div>
-		</div>
-	);
-}
+<div x-data class="mx-auto w-full cms-nav-sidebar mobile sm:hidden">
+    <!-- Disclosure -->
+    <div x-disclosure class="block border-1 border-gray-800/10 pb-4 pt-4 first:pt-0 last:pb-0">
+        <!-- Disclosure Button -->
+        <button
+            x-disclosure:button
+            type="button"
+            class="group flex w-full items-start justify-between text-left text-gray bg-fuchsia-900 mt-4 p-6 ">
+            <span class="flex-1 font-bold text-md text-white">In This Section</span>
+
+            <!-- Heroicons mini chevron-up -->
+            <svg x-show="$disclosure.isOpen" x-cloak class="shrink-0 text-white size-5 group-hover:text-primary-lighter" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M9.47 6.47a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 1 1-1.06 1.06L10 8.06l-3.72 3.72a.75.75 0 0 1-1.06-1.06l4.25-4.25Z" clip-rule="evenodd"></path>
+            </svg>
+
+            <!-- Heroicons mini chevron-down -->
+            <svg x-show="!$disclosure.isOpen" class="shrink-0 text-white size-5 group-hover:text-primary-lighter" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"></path>
+            </svg>
+        </button>
+
+        <!-- Disclosure Panel -->
+        <div x-disclosure:panel>
+            {
+				sidebar && sidebar.map((item) => (
+					    <div x-data="{
+							id: 1,
+							get expanded() {
+								return this.active === this.id
+							},
+							set expanded(value) {
+								this.active = value ? this.id : null
+							},
+						}" role="region" class="block border-b border-gray-800/10 py-1 first:pt-0 last:border-b-0 last:pb-0">
+						<div class="flex">
+							<div class="flex w-full items-start justify-between text-left text-primary font-semibold">
+								<a
+									href={item.link}
+									class="block p-2  hover:text-primary-light"
+								>
+									{item.title}
+								</a>
+								{item.subpages.length > 0 ? (
+									  <button
+											type="button"
+											x-on:click="expanded = !expanded"
+											:aria-expanded="expanded"
+											class="ml-6 flex h-7 items-center pt-6 text-gray-400"
+										>
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="currentColor" class="size-6 mb-2">
+												<path fill-rule="evenodd" d="M4.22 6.22a.75.75 0 0 1 1.06 0L8 8.94l2.72-2.72a.75.75 0 1 1 1.06 1.06l-3.25 3.25a.75.75 0 0 1-1.06 0L4.22 7.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+											</svg>
+									</button>
+								) : (
+									<></>
+								)}
+							</div>
+						</div>
+						<div x-show="expanded" x-collapse class="text-base leading-7 pr-12">
+							{item.subpages.map((subpage) => (
+								<div
+									class="relative px-4 mb-1"
+								>
+									<a
+										href={subpage.link}
+										class="font-medium text-primary-dark  hover:text-secondary-dark"
+									>
+										{subpage.title}
+									</a>
+								</div>
+							))}
+						</div>
+					</div>
+				))
+			}
+        </div>
+    </div>
+</div>

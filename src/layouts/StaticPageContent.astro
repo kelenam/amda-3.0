@@ -1,6 +1,6 @@
 ---
 import NavSidebar from "../components/NavSidebar.astro";
-import NavSidebarMobile from "../components/NavSidebarMobile.jsx";
+import NavSidebarMobile from "../components/NavSidebarMobile.astro";
 import RenderBardIntro from "../lib/RenderBardIntro.jsx";
 import RenderHeading from "../lib/RenderHeading.jsx";
 
@@ -12,7 +12,7 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 <div class="max-w-6xl mx-auto px-6">
 	{
 		hasSidebar && (
-			<NavSidebarMobile sidebar={page_details.page_nav.sidebar} client:load />
+			<NavSidebarMobile sidebar={page_details.page_nav.sidebar} class="sm:hidden flex"/>
 		)
 	}
 	<div class={`flex ${hasSidebar ? "justify-between flex-row-reverse" : ""}`}>
