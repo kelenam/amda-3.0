@@ -1,7 +1,7 @@
 import HtmlToReact from "html-to-react";
 
 import AnchoredHeading from "../components/bard/AnchoredHeading";
-import AccordionSection from "../components/bard/AccordionSection";
+// import AccordionSection from "../components/bard/AccordionSection";
 import BackgroundImageWithDetailOverlay from "../components/bard/BackgroundImageWithDetailOverlay";
 import CenteredCallout from "../components/bard/CenteredCallout";
 import CenteredStatementWithAccentBG from "../components/bard/CenteredStatementWithAccentBG";

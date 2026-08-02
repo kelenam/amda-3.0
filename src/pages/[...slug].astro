@@ -1,8 +1,8 @@
 ---
 import { fetchPage } from "../lib/api.js";
 import StandardLayout from "../layouts/StandardLayout.astro";
-//****  jx Bard Components *****/
 import StaticPageContent from "../layouts/StaticPageContent.astro";
+//****  jx Bard Components *****/
 import AnchoredHeading from "../components/AnchoredHeading";
 import Text from "../components/bard/Text";
 import AccordionSection from "../components/sections/AccordionSection.astro";
@@ -13,8 +13,6 @@ import CompactWideCallout from "../components/bard/CompactWideCallout";
 import CtaCalloutWithImage from "../components/bard/CtaCalloutWithImage";
 import CTAGroup from "../components/bard/CTAGroup";
 import FourColumnsImageAndTextCards from "../components/bard/FourColumnsImageAndTextCards";
-import FullWidthAccordionListSection from "../components/bard/FullWidthAccordionListSection";
-import AdmissionRequirementsList from "../components/bard/AdmissionRequirementsList";
 import HalfImageHalfText from "../components/bard/HalfImageHalfText";
 import HalfTextQuadrantHalfImage from "../components/bard/HalfTextQuadrantHalfImage";
 import ImagesWithDetails from "../components/bard/ImagesWithDetails";
@@ -25,11 +23,20 @@ import TabbedSectionCards from "../components/bard/TabbedSectionCards";
 import TwoColumnImageCards from "../components/bard/TwoColumnImageCards";
 import TestimonialsGrid from "../components/bard/TestimonialsGrid";
 import ThreeColumnsWithHeader from "../components/bard/ThreeColumnsWithHeader";
-import ThreeColumnsWithImages from "../components/bard/ThreeColumnsWithImages";
 import ThreeColumnsWithBackground from "../components/bard/ThreeColumnsWithBackground";
 import VideoEmbed from "../components/bard/VideoEmbed";
 import VideoGallery from "../components/bard/VideoGallery";
 import Image from "../components/bard/Image";
+import ThreeColumnsWithImages from "../components/bard/ThreeColumnsWithImages";
+import FullWidthAccordionListSection from "../components/bard/FullWidthAccordionListSection";
+import AdmissionRequirementsList from "../components/bard/AdmissionRequirementsList";
+// import ScrollingCarousel from "../components/bard/ScrollingCarousel";
+// import SideBySide from "../components/bard/SideBySide";
+// import SlateEmbed from "../components/bard/SlateEmbed";
+// import SplitCarousel from "../components/bard/SplitCarousel";
+// import WithSidebar from "../components/bard/WithSidebar";
+
+
 export function getStaticPaths() {
 	return [
 		{ params: { slug: "programs" } },
@@ -77,7 +84,6 @@ export function getStaticPaths() {
 		{ params: { slug: "/academics/academic-advising" } },
 		{ params: { slug: "/academics/registrar" } },
 		{ params: { slug: "/academics/academic-affairs" } },
-		{ params: { slug: "/academics/institutional-effectiveness-research" } },
 		{ params: { slug: "/academics/institutional-effectiveness-research" } },
 		{
 			params: {
@@ -229,11 +235,11 @@ if (!page_details && !error) {
 		{
 			page_details.page_content.map((section) => {
 				if (section.type === "anchored_heading") {
-					return <AnchoredHeading data={section} />;
+					return <AnchoredHeading details={section} />;
 				} else if (section.type === "text") {
-					return <Text data={section} />;
+					return <Text details={section} />;
 				} else if (section.type === "accordion") {
-					return <AccordionSection />;
+					return <AccordionSection details={section}/>;
 				} else if (section.type === "stats_with_background") {
 					return <StatsWithBackground details={section} />;
 				} else if (section.type === "linkable_stats_with_background") {
@@ -275,7 +281,7 @@ if (!page_details && !error) {
 				} else if (section.type === "compact_wide_callout") {
 					return <CompactWideCallout details={section} />;
 				} else if (section.type === "full_width_accordion_list_section") {
-					return <FullWidthAccordionListSection details={section} />;
+					// return <FullWidthAccordionListSection details={section} />;
 				} else if (section.type === "tabbed_section_cards") {
 					return <TabbedSectionCards details={section} />;
 				} else if (section.type === "video_embed") {
@@ -285,9 +291,9 @@ if (!page_details && !error) {
 				} else if (section.type === "with_sidebar") {
 					// return <WithSidebar details={section} />
 				} else if (section.type === "admission_requirements_list") {
-					return <AdmissionRequirementsList details={section} />;
+					// return <AdmissionRequirementsList details={section} />;
 				} else {
-					return <Text data={section} />;
+					return <Text details={section} />;
 				}
 			})
 		}

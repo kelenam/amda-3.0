@@ -1,8 +1,6 @@
 ---
 import NavSidebar from "../components/NavSidebar.astro";
 import NavSidebarMobile from "../components/NavSidebarMobile.jsx";
-import AccordionSection from "../components/sections/AccordionSection.astro";
-import RenderBardComponent from "../lib/RenderBardComponent";
 import RenderBardIntro from "../lib/RenderBardIntro.jsx";
 import RenderHeading from "../lib/RenderHeading.jsx";
 
@@ -43,8 +41,7 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 		? ""
 		: "pb-12"}
 >
-	<!-- <div class="grow flex-0 cms py-2 max-w-6xl mx-auto px-4 md:px-6 lg:px-8 xl:px-8"> -->
-	<div class="">
+	<div>
 		<slot />
 	</div>
 </div>

@@ -1,4 +1,4 @@
-import { BANNER_FALLBACK } from "@/Constants"
+import { BANNER_FALLBACK } from "../../lib/constants"
 
 export default function BackgroundImageWithDetailOverlay({details}) {
     return (
