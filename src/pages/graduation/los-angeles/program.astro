@@ -1,0 +1,68 @@
+---
+import { fetchPage } from "../../../lib/api";
+const { slug } = Astro.params;
+const uri = slug ? "/" + slug : "/";
+let error = null;
+
+let page_details = null;
+page_details = await fetchPage(uri);
+try {
+	page_details = await fetchPage(uri);
+} catch (e) {
+	error = e;
+}
+
+// If the page is a "link" blueprint, the CMS redirects the browser
+if (page_details?.blueprint?.handle === "link") {
+	return Astro.redirect(page_details.url);
+}
+
+// 404 if nothing was found
+if (!page_details && !error) {
+	return Astro.redirect("/404");
+}
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+		<link rel="icon" href="/favicon.ico" />
+		<!-- <title>{metaTitle ?? title} | AMDA</title>
+		{metaDescription && <meta name="description" content={metaDescription} />}
+		{metaImage && <meta property="og:image" content={metaImage} />} -->
+	</head>
+	<div class={"bg-[#f6ebd3] overflow-y-hidden"}>
+		<div class="pb-60 pt-10 sm:pt-20">
+			<div class="pb-6">
+				<img
+					class="mx-auto max-w-3xl py-2"
+					src={page_details.banner.url}
+					alt=""
+				/>
+				<h1
+					class="text-center font-serif text-3xl font-bold uppercase text-primary sm:text-4xl"
+				>
+					{page_details.display_title}
+				</h1>
+				<h2 class="text-center font-serif text-2xl uppercase text-primary">
+					{page_details.subtitle}
+				</h2>
+			</div>
+			{
+				page_details.page_content.map((section, index) =>
+					RenderBardComponent(section, {}, false, index),
+				)
+			}
+			<div class="flex center py-10">
+				<a
+					class="mx-auto text-center font-semibold font-serif text-2xl text-primary"
+					href="/"
+				>
+					amda.edu
+				</a>
+			</div>
+		</div>
+	</div>
+</html>

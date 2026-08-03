@@ -1,0 +1,19 @@
+---
+import Programs from "../../../layouts/Programs.astro";
+const page_details = {
+	title: "High School Programs",
+	display_title: "High School Programs",
+	metaTitle: "",
+	metaDescription: "",
+	metaImage: "",
+	tagline: "",
+};
+const program_category = "high-school";
+
+---
+
+<Programs
+	page_details={page_details}
+    program_category={program_category}
+	query_params="&filter[program_categories:contains]=high-school"
+/>

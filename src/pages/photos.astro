@@ -1,0 +1,143 @@
+---
+import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import { fetchCollection } from "../lib/api.js";
+import StandardLayout from "../layouts/StandardLayout.astro";
+let galleries = null;
+let error = null;
+
+try {
+	galleries = await fetchCollection("canto_links");
+} catch (e) {
+	error = e;
+}
+
+const handleSelect = (event) => {
+	location.href = `${event.target.value}`;
+};
+
+const page_details = {
+	title: "Production Photos",
+	display_title: "Production Photos",
+	metaTitle: "",
+	metaDescription: "",
+	metaImage: "",
+	tagline: "",
+	hero_banner_type: {
+		value: "centered_simple",
+	},
+	page_nav: {},
+	intro_simple:
+		"Photo galleries are organized by their corresponding campus then semester and then event name.",
+};
+---
+
+<StandardLayout
+	title={page_details.title}
+	metaTitle={page_details.metaTitle}
+	metaDescription={page_details.metaDescription}
+	metaImage={page_details.metaImage}
+>
+	<div class="isolate overflow-hidden bg-gray-900">
+		<div
+			class="mx-auto max-w-7xl px-6 pb-96 pt-24 text-center sm:pt-32 lg:px-8"
+		>
+			<div class="mx-auto max-w-4xl">
+				<p class="text-base font-semibold leading-7 text-indigo-400">
+					{page_details.tagline}
+				</p>
+				<h1
+					class="text-4xl font-bold tracking-tight text-white first-letter:mt-2 lg:text-5xl"
+				>
+					{
+						page_details.display_title
+							? page_details.display_title
+							: page_details.title
+					}
+				</h1>
+			</div>
+			<div class="relative mt-6">
+				<div
+					class="mx-auto max-w-5xl text-lg leading-7 text-white/80"
+					set:html={page_details.intro_simple}
+				/>
+				<svg
+					viewBox="0 0 1208 1024"
+					class="absolute -top-10 left-1/2 -z-10 h-[64rem] -translate-x-1/2 [mask-image:radial-gradient(closest-side,white,transparent)] sm:-top-12 md:-top-20 lg:-top-12 xl:top-0"
+				>
+					<ellipse
+						cx={604}
+						cy={512}
+						fill="url(#6d1bd035-0dd1-437e-93fa-59d316231eb0)"
+						rx={604}
+						ry={512}></ellipse>
+					<defs>
+						<radialGradient id="6d1bd035-0dd1-437e-93fa-59d316231eb0">
+							<stop stop-color="#ffffff"></stop>
+							<stop offset={1} stop-color="#E935C1"></stop>
+						</radialGradient>
+					</defs>
+				</svg>
+			</div>
+		</div>
+		<div class="mb-20 pb-20">
+			<div class="-mt-80">
+				<div class="mx-auto max-w-7xl px-6 lg:px-8">
+					<div class="mx-auto flex max-w-xl justify-evenly lg:max-w-7xl">
+						<div
+							class="mx-auto grid max-w-md grid-cols-1 gap-2 lg:max-w-7xl lg:grid-cols-2"
+						>
+							{
+								galleries &&
+									galleries.map((gallery, index) => (
+										<article
+											key="la"
+											class="relative isolate flex max-h-80 flex-col justify-end overflow-hidden rounded-2xl border-4 border-white bg-gray-900 px-8 pb-8 pt-80 duration-75 hover:border-4 hover:border-primary"
+										>
+											<img
+												src={gallery.section_image.url}
+												class="absolute inset-0 -z-10 h-full w-full object-cover"
+											/>
+											<div class="absolute inset-0 -z-10 bg-gradient-to-t from-gray-900 via-gray-900/40" />
+											<div class="absolute inset-0 -z-10 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
+											<h3 class="text-3xl font-semibold leading-7 text-white sm:text-4xl">
+												<span class="absolute inset-0" />
+												{gallery.title}
+											</h3>
+											<div class="relative mt-3">
+												<select
+													id="program_ed_level_select"
+													name="program_ed_level_select"
+													class="block w-full appearance-none rounded-md border border-transparent bg-gray-700 bg-none py-2 pl-3 pr-10 text-base text-white focus:border-white focus:outline-none focus:ring-1 focus:ring-white"
+													onChange={handleSelect}
+												>
+													<option value="#">{`Select ${gallery.title} Event`}</option>
+													{gallery.options.map((category) => (
+														<optgroup
+															label={category.semester}
+															key={category.semester}
+														>
+															{category.events.map((event) => (
+																<option key={event.link} value={event.link}>
+																	{event.title}
+																</option>
+															))}
+														</optgroup>
+													))}
+												</select>
+												<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2">
+													<ChevronDownIcon
+														class="h-4 w-4 text-white"
+														aria-hidden="true"
+													/>
+												</div>
+											</div>
+										</article>
+									))
+							}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</StandardLayout>

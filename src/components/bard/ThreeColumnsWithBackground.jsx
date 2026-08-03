@@ -42,7 +42,7 @@ export default function ThreeColumnWithBackground({ details }) {
                         {details.title}
                     </h2>
                     {details.body ? (
-                        <p className="mt-4 text-gray-200">{details.body}</p>
+                        <div className="mt-4 text-gray-200">{details.body}</div>
                     ) : (
                         <></>
                     )}
@@ -58,9 +58,9 @@ export default function ThreeColumnWithBackground({ details }) {
                                     >
                                         {card.title}
                                     </h3>
-                                    <p className="mt-2 text-sm text-gray-50">
+                                    <div className="mt-2 text-sm text-gray-100">
                                         {htmlToReact.parse(card.body)}
-                                    </p>
+                                    </div>
                                     <div className="flex mt-8 flex-wrap justify-start">
                                         {card.cta_group.map((cta) => (
                                             <a

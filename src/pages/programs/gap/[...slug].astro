@@ -1,0 +1,256 @@
+---
+import CtaCalloutWithImage from "../../../components/bard/CtaCalloutWithImage";
+import CTAGroup from "../../../components/bard/CTAGroup";
+import VideoEmbed from "../../../components/bard/VideoEmbed";
+import AdmissionRequirementsList from "../../../components/sections/AdmissionRequirementsList.astro";
+import StandardLayout from "../../../layouts/StandardLayout.astro";
+import { fetchEntry } from "../../../lib/api";
+const { slug } = Astro.params;
+let error = null;
+let program = null;
+export function getStaticPaths() {
+    return [ { params: { slug: 'gap-performing-arts-3w' } }, { params: { slug: 'gap-performing-arts-8w' } }];
+}
+try {
+	program = await fetchEntry("programs", slug);
+} catch (e) {
+	error = e;
+}
+---
+
+<StandardLayout title={program.title}>
+	<div class="relative bg-white">
+		<div class="lg:absolute lg:inset-0">
+			<div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+				<img
+					class="h-56 w-full object-cover lg:absolute lg:h-full"
+					src={program.image && program.image.url}
+					alt={program.image && program.image.alt}
+				/>
+			</div>
+		</div>
+		<div
+			class="relative px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:mx-auto lg:grid lg:max-w-7xl lg:grid-cols-2 lg:px-8"
+		>
+			<div class="lg:col-start-1 lg:pr-8">
+				<div
+					class="mx-auto max-w-prose text-base lg:ml-0 lg:mr-auto lg:max-w-lg"
+				>
+					<div class="text-small leading-6">
+						<nav class="py-5 sm:hidden" aria-label="Back">
+							<a
+								href="/programs-list"
+								class="flex items-center text-sm font-medium text-secondary hover:text-secondary2"
+							>
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke-width="1.5"
+									stroke="currentColor"
+									class="size-6"
+								>
+									<path
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										d="M15.75 19.5 8.25 12l7.5-7.5"></path>
+								</svg>
+
+								Back
+							</a>
+						</nav>
+						<nav class="hidden px-1 pb-2 pt-5 sm:flex" aria-label="Breadcrumb">
+							<ol role="list" class="flex items-center space-x-4">
+								<li>
+									<div class="flex">
+										<p
+											class="text-sm font-medium text-secondary" 
+										>
+											Programs
+										</p>
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											fill="none"
+											viewBox="0 0 24 24"
+											stroke-width="1.5"
+											stroke="currentColor"
+											class="chevron"
+										>
+											<path
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												d="m8.25 4.5 7.5 7.5-7.5 7.5"></path>
+										</svg>
+										<a
+											href={`/programs/${
+												program.program_categories &&
+												program.program_categories[0].slug
+											}`}
+											class="text-sm font-medium text-secondary hover:text-secondary2"
+										>
+											{
+												program.program_categories &&
+													program.program_categories[0].title
+											}
+										</a>
+									</div>
+								</li>
+							</ol>
+						</nav>
+					</div>
+					<h1
+						class="leading-11 text-4xl font-extrabold text-gray-800 sm:text-5xl"
+					>
+						{program.title}
+					</h1>
+					<div
+						class="text-md mb-6 mt-8 text-gray-500"
+						set:html={program.description}
+					/>
+					{program.cta_group && <CTAGroup details={program} />}
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="overflow-hidden bg-white px-4 py-8 sm:px-6 lg:px-8 xl:py-20">
+		<div class="mx-auto max-w-max lg:max-w-7xl">
+			<div class="relative">
+				<svg
+					class="absolute right-0 top-0 -mr-20 -mt-20 hidden md:block"
+					width={404}
+					height={384}
+					fill="none"
+					viewBox="0 0 404 384"
+					aria-hidden="true"
+				>
+					<defs>
+						<pattern
+							id="95e8f2de-6d30-4b7e-8159-f791729db21b"
+							x={0}
+							y={0}
+							width={20}
+							height={20}
+							patternUnits="userSpaceOnUse"
+						>
+							<rect
+								x={0}
+								y={0}
+								width={4}
+								height={4}
+								class="text-secondary-lightest"
+								fill="currentColor"></rect>
+						</pattern>
+					</defs>
+					<rect
+						width={404}
+						height={384}
+						fill="url(#95e8f2de-6d30-4b7e-8159-f791729db21b)"></rect>
+				</svg>
+				<svg
+					class="absolute bottom-0 left-0 -mb-20 -ml-20 hidden md:block"
+					width={404}
+					height={384}
+					fill="none"
+					viewBox="0 0 404 384"
+					aria-hidden="true"
+				>
+					<defs>
+						<pattern
+							id="7a00fe67-0343-4a3c-8e81-c145097a3ce0"
+							x={0}
+							y={0}
+							width={20}
+							height={20}
+							patternUnits="userSpaceOnUse"
+						>
+							<rect
+								x={0}
+								y={0}
+								width={4}
+								height={4}
+								class="text-secondary-lightest"
+								fill="currentColor"></rect>
+						</pattern>
+					</defs>
+					<rect
+						width={404}
+						height={384}
+						fill="url(#7a00fe67-0343-4a3c-8e81-c145097a3ce0)"></rect>
+				</svg>
+				<div
+					class="relative mx-auto max-w-6xl bg-white pb-12 pt-14 sm:px-2 lg:px-8"
+				>
+					<div class="mb-4">
+						<div class="max-w-prose bg-white text-base lg:max-w-none">
+							<p class="tagline">
+								{program.shortened_title} Program
+							</p>
+							<h2
+								class="text-3xl font-extrabold leading-8 tracking-tight text-gray-900 sm:text-4xl"
+							>
+								At A Glance
+							</h2>
+						</div>
+					</div>
+					<div class="lg:grid lg:grid-cols-2 lg:gap-6">
+						{/* Key Points and Completion Paths Section */}
+						<div>
+							<div class="pr-8 lg:max-w-none">
+								<h3
+									class="text-2xl font-bold leading-10 tracking-tight text-gray-900 sm:text-3xl"
+								>
+									Key Points
+								</h3>
+								{
+									program.key_points && program.key_points.length > 0 ? (
+										<ul key="key_points-list" class="mt-1">
+											{program.key_points.map((point, index) => (
+												<li
+													key={index}
+													class="my-2 ml-5 list-disc leading-7 text-slate-700 sm:text-lg"
+												>
+													{point}
+												</li>
+											))}
+										</ul>
+									) : (
+										<div key="fallback-empty" class="mt-4 text-gray-600">
+											Coming Soon!
+										</div>
+									)
+								}
+							</div>
+						</div>
+						{
+							program.videos &&
+								program.videos.length > 0 &&
+								program.videos.map((video, index) =>
+									index === 1 ? (
+										<VideoEmbed details={video} />
+									) : (
+										<VideoEmbed details={video} />
+									),
+								)
+						}
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="relative bg-white">
+		<AdmissionRequirementsList
+			details={{
+				tagline: program.abbreviated_title,
+				title: "Admission Requirements",
+				admission_requirements: program.admission_requirements,
+			}}
+		/>
+	</div>
+		{console.log(program.callout_cta)}
+
+	{
+		program.callout_cta && program.callout_cta.program_page_cta.cta_link && (
+			<CtaCalloutWithImage details={program.callout_cta.program_page_cta} />
+		)
+	}
+</StandardLayout>

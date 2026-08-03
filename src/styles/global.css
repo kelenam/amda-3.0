@@ -33,9 +33,253 @@
     --color-tertiary-darker: #096B95;
     --color-tertiary-darkest: #043448;
 }
-/* Alpine js directive to prevent flashing element on load */
-[x-cloak] { display: none !important; }
+@layer base {
+  .tagline {
+    @apply text-lg font-semibold leading-8 tracking-tight text-gray-900 block bg-gradient-to-r from-primary-light to-secondary-dark bg-clip-text text-transparent;
+  }
 
+  /* ----------------------------------------------------------------- */
+  /* --------------------- CMS Element Styling  ---------------------- */
+  /* ----------------------------------------------------------------- */
+  /* .cms h1 {
+      @apply mt-8 text-3xl font-semibold text-gray-700;
+    }
+  */
+  .cms h2 {
+    @apply mt-6 text-3xl font-extrabold tracking-tight text-secondary2 sm:text-4xl;
+  } 
+ 
+  .cms h3 {
+    @apply mt-5 text-2xl sm:text-3xl font-bold text-gray-800;
+  }
+
+  .cms h4 {
+    @apply mt-4 text-2xl font-bold text-gray-800;
+  }
+
+  .cms h5 {
+    @apply mt-4 text-xl font-bold text-gray-800;
+  }
+
+  .cms p {
+    @apply leading-6 text-gray-700 pt-1 pb-2;
+  }
+
+  /* .cms p a {
+    @apply text-tertiary-dark;
+  } */
+
+  .cms ul {
+    @apply list-disc ml-5 text-gray-600;
+  }
+
+  .cms ol {
+    @apply list-decimal ml-5 text-gray-600;
+  }
+
+  .cms li p {
+    @apply px-1 leading-6;
+  }
+
+  .cms hr {
+    @apply my-10 border border-gray-200;
+  }
+
+  .cms-nav-sidebar ul {
+    @apply list-none;
+  }
+
+  .cms table {
+    @apply my-1 border border-slate-200 pb-2 w-full sm:table-fixed table-auto break-words sm:break-normal;
+  }
+
+  .cms table h3 {
+    @apply text-2xl sm:text-3xl font-semibold text-gray-800;
+  }
+
+  .cms th {
+    @apply bg-slate-50 border-e border-slate-200;
+  }
+
+  .cms td {
+    @apply border border-slate-200;
+  }
+
+  .cms tr td p {
+    @apply leading-6 text-gray-700 pt-1;
+  }
+
+  .cms td h3 {
+    @apply p-2;
+  }
+
+  .cms td h4 {
+    @apply p-2;
+  }
+
+  .cms td h5 {
+    @apply p-2;
+  }
+
+  .cms td p {
+    @apply p-2;
+  }
+
+  .cms blockquote p {
+    @apply p-8 font-serif bg-gray-100 text-gray-800 rounded-sm italic;
+  }
+
+  .cms img {
+    @apply rounded-lg w-full;
+  }
+
+  /* Adjusts Side By Side Component */
+  .left-side .cms {
+    @apply sm:px-0 px-2;
+  }
+
+  .left-side .cms img {
+    @apply sm:max-w-lg max-w-md;
+  }
+
+  .right-side .cms img {
+    @apply sm:max-w-lg max-w-md;
+  }
+  .right-side .cms {
+    @apply sm:px-0 px-2;
+  }
+
+  /* Used for Sidebar (non-nav sidebar) Styling */
+  .sidebar .cms h3 {
+    @apply mt-0;
+  }
+
+  /* -------------------------------------------------------------------------- */
+  /*                                Form Styling                                */
+  /* -------------------------------------------------------------------------- */
+  .form {
+    @apply max-w-5xl mx-auto;
+  }
+
+  .form label {
+    @apply block text-sm font-medium leading-6 text-gray-900;
+  }
+
+  .form input[value] {
+    @apply ml-9;
+  }
+
+  .form div {
+    @apply pb-1;
+  }
+  .form-error {
+    @apply text-red-500 bg-red-100 text-center rounded p-1.5 mt-1;
+  }
+
+  .form .form_responses input[type="text"] {
+    @apply block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-tertiary-darker sm:text-sm sm:leading-6;
+  }
+/* 
+  button {
+    @apply rounded-md border-2 border-transparent hover:border-primary-light bg-primary px-9 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-light;
+  } */
+
+  /* .form input {
+    @apply block flex-1 border-0 bg-transparent py-1.5 pl-1 text-gray-900 placeholder:text-gray-400 focus:ring-0 sm:text-sm sm:leading-6;
+  }
+
+  .form textarea {
+    @apply block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6;
+  }
+
+  .form select {
+    @apply block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:max-w-xs sm:text-sm sm:leading-6;
+  } */
+
+  .html a {
+    @apply text-secondary;
+  }
+
+  .cms a {
+    @apply text-secondary;
+  }
+
+  /* ----------------------------------------------------------------- */
+  /* ----------------- Call-To-Action (CTA) Styling  ----------------- */
+  /* ----------------------------------------------------------------- */
+
+  /* Used to indent the CTAs in the Program.jsx Admiss.requirements dropdowns under */
+  /* a ul/ol. Need to work on better fix.*/
+  /* .cta {
+      @apply ml-6;
+    }
+    .cta {
+      @apply ml-6;
+    } */
+
+  .cta-primary-background-w-light-text {
+    @apply rounded-md border border-transparent bg-primary px-9 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-light;
+  }
+
+  .cta-primary-background-light-w-primary-text {
+    @apply rounded-md bg-primary-lightest px-6 py-2.5 font-semibold text-primary shadow-sm hover:bg-tertiary-lighter;
+  }
+
+  .cta-secondary-background-w-light-text {
+    @apply rounded-md bg-secondary px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-secondary-light;
+  }
+
+  .cta-secondary-background-light-with-secondary-text {
+    @apply rounded-md bg-secondary-lightest px-6 py-2.5 font-semibold text-secondary shadow-sm hover:bg-primary-lightest;
+  }
+
+  .cta-simple-primary-text {
+    @apply py-2.5 font-semibold text-primary hover:text-primary-light;
+  }
+
+  .cta-simple-secondary-text {
+    @apply py-2.5 font-semibold text-secondary hover:text-secondary-light;
+  }
+
+  .cta-simple-primary-lighter-text {
+    @apply py-2.5 font-semibold text-primary-lighter hover:text-primary-light;
+  }
+
+  .cta-simple-secondary-lighter-text {
+    @apply py-2.5 font-semibold text-secondary-lighter hover:text-secondary-light;
+  }
+
+  .cta-simple-off-white-text {
+    @apply py-2.5 font-semibold text-white hover:text-secondary-lightest;
+  }
+
+  .cta-simple-dark-gray-text {
+    @apply py-2.5 font-semibold text-gray-800 hover:text-gray-900;
+  }
+
+  .cta-simple-dark-gray-text-with-border {
+    @apply px-4 py-3 transform duration-500 ease-in-out border-transparent font-semibold text-gray-800 hover:text-gray-900 border rounded-lg border-slate-300 hover:bg-slate-300 hover:border-transparent;
+  }
+
+  .cta-black-background-w-white-text {
+    @apply px-4 py-3 transform duration-500 ease-in-out border border-transparent bg-black hover:border-white text-base font-bold rounded-md shadow-sm text-white hover:bg-transparent sm:px-8;
+  }
+
+  .cta-primary-translucent-w-primary-border {
+    @apply px-4 py-3 transform duration-500 ease-in-out border-2 hover:border-transparent bg-transparent border-primary text-base font-bold rounded-md shadow-sm text-primary hover:bg-primary hover:text-white sm:px-8;
+  }
+}
+  /* ----------------------------------------------------------------- */
+  /* ------------------------ Base Styling  -------------------------- */
+  /* ----------------------------------------------------------------- */
+
+/* Alpine js directive to prevent flashing element on load */
+[x-cloak] {
+    display: none !important;
+}
+.chevron {
+  @apply mx-2 h-5 w-5 flex-shrink-0 text-secondary-lighter;
+}
 .tagline {
     @apply text-lg font-semibold leading-8 tracking-tight block bg-linear-to-r from-primary-light to-secondary-dark bg-clip-text text-transparent;
 }
@@ -134,4 +378,59 @@
 
 .cms img {
     @apply rounded-lg w-full;
+}
+
+/* ----------------------------------------------------------------- */
+/* ----------------- Call-To-Action (CTA) Styling  ----------------- */
+/* ----------------------------------------------------------------- */
+.cta-primary-background-w-light-text {
+    @apply rounded-md border border-transparent bg-primary px-9 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-light;
+}
+
+.cta-primary-background-light-w-primary-text {
+    @apply rounded-md bg-primary-lightest px-6 py-2.5 font-semibold text-primary shadow-sm hover:bg-tertiary-lighter;
+}
+
+.cta-secondary-background-w-light-text {
+    @apply rounded-md bg-secondary px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-secondary-light;
+}
+
+.cta-secondary-background-light-with-secondary-text {
+    @apply rounded-md bg-secondary-lightest px-6 py-2.5 font-semibold text-secondary shadow-sm hover:bg-primary-lightest;
+}
+
+.cta-simple-primary-text {
+    @apply py-2.5 font-semibold text-primary hover:text-primary-light;
+}
+
+.cta-simple-secondary-text {
+    @apply py-2.5 font-semibold text-secondary hover:text-secondary-light;
+}
+
+.cta-simple-primary-lighter-text {
+    @apply py-2.5 font-semibold text-primary-lighter hover:text-primary-light;
+}
+
+.cta-simple-secondary-lighter-text {
+    @apply py-2.5 font-semibold text-secondary-lighter hover:text-secondary-light;
+}
+
+.cta-simple-off-white-text {
+    @apply py-2.5 font-semibold text-white hover:text-secondary-lightest;
+}
+
+.cta-simple-dark-gray-text {
+    @apply py-2.5 font-semibold text-gray-800 hover:text-gray-900;
+}
+
+.cta-simple-dark-gray-text-with-border {
+    @apply px-4 py-3 transform duration-500 ease-in-out border-transparent font-semibold text-gray-800 hover:text-gray-900 border rounded-lg border-slate-300 hover:bg-slate-300 hover:border-transparent;
+}
+
+.cta-black-background-w-white-text {
+    @apply px-4 py-3 transform duration-500 ease-in-out border border-transparent bg-black hover:border-white text-base font-bold rounded-md shadow-sm text-white hover:bg-transparent sm:px-8;
+}
+
+.cta-primary-translucent-w-primary-border {
+    @apply px-4 py-3 transform duration-500 ease-in-out border-2 hover:border-transparent bg-transparent border-primary text-base font-bold rounded-md shadow-sm text-primary hover:bg-primary hover:text-white sm:px-8;
 }

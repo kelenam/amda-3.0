@@ -1,222 +1,149 @@
-'use client';
+---
+const news_filters = {
+	filters: { article_tags: ["placeholder"] },
+};
 
-import {
-    Dialog,
-    DialogBackdrop,
-    DialogPanel,
-    Disclosure,
-    DisclosureButton,
-    DisclosurePanel,
-    Popover,
-    PopoverButton,
-    PopoverGroup,
-    PopoverPanel,
-} from '@headlessui/react';
-import { ChevronDownIcon } from '@heroicons/react/20/solid';
-import { XMarkIcon } from '@heroicons/react/24/outline';
-import { useState } from 'react';
+const x_data = `{
+	query: "",
+	selected: [],
+	industries: ${JSON.stringify(news_filters.filters.article_tags)},
+	get filteredIndustries() {
+	console.log(this.selected)
+		return this.query === ""
+			? this.industries
+			: this.industries.filter((industry) => {
+					return industry.name.toLowerCase().includes(this.query.toLowerCase());
+				});
+	},
+	remove(industry) {
+		this.selected = this.selected.filter((i) => i !== industry);
+	},
+}`;
+---
 
-export default function FilterBar({ sections, inputState, handleTagToggle }) {
-    const [open, setOpen] = useState(false);
+<div x-data=`${x_data}` class="max-w-xs w-full">
+	<!-- Combobox -->
+	<div
+		x-combobox
+		x-model="selected"
+		multiple
+		by="id"
+		class="relative w-full bg-transparent border-none p-0"
+	>
+		<div
+			x-show="selected.length"
+			class="mt-1 mb-4 flex flex-wrap items-center gap-2"
+		>
+			<template x-for="selectedIndustry in selected" :key="selectedIndustry.id">
+				<div
+					class="inline-flex items-center font-medium whitespace-nowrap text-sm py-1 rounded-md px-2 text-gray-700 bg-gray-400/15"
+				>
+					<span x-text="selectedIndustry.title"></span>
 
-    return (
-        <div className="bg-white">
-            {/* Mobile filter dialog */}
-            <Dialog
-                open={open}
-                onClose={setOpen}
-                className="relative z-40 sm:hidden"
-            >
-                <DialogBackdrop
-                    transition
-                    className="fixed inset-0 bg-black bg-opacity-25 transition-opacity duration-300 ease-linear data-[closed]:opacity-0"
-                />
+					<!-- Heroicons mini x-mark -->
+					<button
+						type="button"
+						class="p-1 -my-1 -mr-1 opacity-50 hover:opacity-100"
+						x-on:click.prevent="remove(selectedIndustry)"
+					>
+						<svg
+							class="shrink-0 size-4"
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 16 16"
+							fill="currentColor"
+							aria-hidden="true"
+						>
+							<path
+								d="M5.28 4.22a.75.75 0 0 0-1.06 1.06L6.94 8l-2.72 2.72a.75.75 0 1 0 1.06 1.06L8 9.06l2.72 2.72a.75.75 0 1 0 1.06-1.06L9.06 8l2.72-2.72a.75.75 0 0 0-1.06-1.06L8 6.94 5.28 4.22Z"
+							></path>
+						</svg>
+					</button>
+				</div>
+			</template>
+		</div>
 
-                <div className="fixed inset-0 z-40 flex">
-                    <DialogPanel
-                        transition
-                        className="relative ml-auto flex h-full w-full max-w-xs transform flex-col overflow-y-auto bg-white py-4 pb-12 shadow-xl transition duration-300 ease-in-out data-[closed]:translate-x-full"
-                    >
-                        <div className="flex items-center justify-between px-4">
-                            <h2 className="text-lg font-medium text-gray-900">
-                                Filters
-                            </h2>
-                            <button
-                                type="button"
-                                onClick={() => setOpen(false)}
-                                className="-mr-2 flex h-10 w-10 items-center justify-center rounded-md bg-white p-2 text-gray-400"
-                            >
-                                <span className="sr-only">Close menu</span>
-                                <XMarkIcon
-                                    aria-hidden="true"
-                                    className="h-6 w-6"
-                                />
-                            </button>
-                        </div>
+		<div class="mt-1 group w-full block relative">
+			<!-- Combobox Input -->
+			<input
+				x-combobox:input
+				@change="query = $event.target.value;"
+				class="focus:outline-none focus:ring-0 px-3 py-2 rounded-lg border border-gray-200 bg-white shadow-sm w-full placeholder-gray-400"
+				placeholder="Choose Tags..."
+				autocomplete="off"
+			/>
 
-                        {/* Filters */}
-                        <form className="mt-4">
-                            {sections.map((section) => (
-                                <Disclosure
-                                    key={section.id}
-                                    as="div"
-                                    className="border-t border-gray-200 px-4 py-6"
-                                >
-                                    <h3 className="-mx-2 -my-3 flow-root">
-                                        <DisclosureButton className="group flex w-full items-center justify-between bg-white px-2 py-3 text-sm text-gray-400">
-                                            <span className="font-medium text-gray-900">
-                                                {section.title}
-                                            </span>
-                                            <span className="ml-6 flex items-center">
-                                                <ChevronDownIcon
-                                                    aria-hidden="true"
-                                                    className="h-5 w-5 rotate-0 transform group-data-[open]:-rotate-180"
-                                                />
-                                            </span>
-                                        </DisclosureButton>
-                                    </h3>
-                                    <DisclosurePanel className="pt-6">
-                                        <div className="space-y-4">
-                                            {section.filters.map((option) => (
-                                                <div
-                                                    key={option.slug}
-                                                    className="group flex items-center"
-                                                >
-                                                    <input
-                                                        defaultValue={
-                                                            option.slug
-                                                        }
-                                                        defaultChecked={
-                                                            inputState.includes(
-                                                                `filter-${option.slug}`,
-                                                            )
-                                                                ? true
-                                                                : false
-                                                        }
-                                                        id={`filter-${option.slug}`}
-                                                        name={`${section.id}[]`}
-                                                        type="checkbox"
-                                                        className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-secondary"
-                                                        onClick={() =>
-                                                            handleTagToggle(
-                                                                option.slug,
-                                                            )
-                                                        }
-                                                    />
-                                                    <label
-                                                        htmlFor={`filter-${option.slug}`}
-                                                        className="ml-3 text-sm text-gray-500"
-                                                    >
-                                                        {option.title}
-                                                    </label>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </DisclosurePanel>
-                                </Disclosure>
-                            ))}
-                        </form>
-                    </DialogPanel>
-                </div>
-            </Dialog>
+			<!-- Combobox Button -->
+			<button
+				x-combobox:button
+				class="absolute inset-y-0 right-0 flex items-center pr-2"
+			>
+				<!-- Heroicons up/down -->
+				<svg
+					class="shrink-0 size-5 text-gray-300 group-hover:text-gray-800"
+					viewBox="0 0 20 20"
+					fill="none"
+					stroke="currentColor"
+					aria-hidden="true"
+					><path
+						d="M7 7l3-3 3 3m0 6l-3 3-3-3"
+						stroke-width="1.5"
+						stroke-linecap="round"
+						stroke-linejoin="round"></path></svg
+				>
+			</button>
+		</div>
 
-            {/* Filters */}
-            <section aria-labelledby="filter-heading">
-                <h2 id="filter-heading" className="sr-only">
-                    Filters
-                </h2>
-                <div className="border-b border-gray-200 bg-white pb-4">
-                    <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-                        <div
-                            as="div"
-                            className="relative inline-block text-left"
-                        >
-                            <div>
-                                <p className="group hidden justify-center font-medium text-gray-700 hover:text-gray-900 sm:inline-flex">
-                                    Filters
-                                </p>
-                            </div>
-                        </div>
+		<!-- Combobox Options -->
+		<div
+			x-combobox:options
+			x-cloak
+			class="absolute right-0 z-10 mt-2 max-h-80 w-full overflow-y-scroll overscroll-contain rounded-lg border border-gray-200 bg-white p-1.5 shadow-sm outline-none"
+		>
+			<ul class="">
+				<template
+					x-for="industry in filteredIndustries"
+					:key="industry.id"
+					hidden
+				>
+					<li
+						x-combobox:option
+						:value="industry"
+						:disabled="industry.disabled"
+						:class="{
+								'bg-gray-100': $comboboxOption.isActive,
+								'text-gray-800': ! $comboboxOption.isActive && ! $comboboxOption.isDisabled,
+								'text-gray-400 cursor-not-allowed': $comboboxOption.isDisabled,
+							}"
+						class="group flex w-full cursor-default items-center rounded-md px-2 py-1.5 transition-colors"
+					>
+						<div class="w-6 shrink-0">
+							<svg
+								class="size-5 shrink-0"
+								x-show="$comboboxOption.isSelected"
+								xmlns="http://www.w3.org/2000/svg"
+								viewBox="0 0 20 20"
+								fill="currentColor"
+								aria-hidden="true"
+							>
+								<path
+									fill-rule="evenodd"
+									d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z"
+									clip-rule="evenodd"></path>
+							</svg>
+						</div>
 
-                        <button
-                            type="button"
-                            onClick={() => setOpen(true)}
-                            className="inline-block font-medium text-gray-700 hover:text-gray-900 sm:hidden"
-                        >
-                            Filters
-                        </button>
+						<span x-text="industry.title"></span>
+					</li>
+				</template>
+			</ul>
 
-                        <div className="hidden sm:block">
-                            <div className="flow-root">
-                                <PopoverGroup className="-mx-4 flex items-center divide-x divide-gray-200">
-                                    {sections.map((section) => (
-                                        <Popover
-                                            key={section.id}
-                                            className="relative inline-block px-4 text-left"
-                                        >
-                                            <PopoverButton className="group inline-flex justify-center text-sm font-medium text-gray-700 hover:text-gray-900">
-                                                {section.title}
-                                                <ChevronDownIcon
-                                                    aria-hidden="true"
-                                                    className="-mr-1 ml-1 h-5 w-5 flex-shrink-0 text-gray-400 group-hover:text-gray-500"
-                                                />
-                                            </PopoverButton>
-
-                                            <PopoverPanel
-                                                transition
-                                                className="absolute right-0 z-10 mt-2 origin-top-right rounded-md bg-white p-4 shadow-2xl ring-1 ring-black ring-opacity-5 transition focus:outline-none data-[closed]:scale-95 data-[closed]:transform data-[closed]:opacity-0 data-[enter]:duration-100 data-[leave]:duration-75 data-[enter]:ease-out data-[leave]:ease-in"
-                                            >
-                                                <form className="space-y-4">
-                                                    {section.filters.map(
-                                                        (option, optionIdx) => (
-                                                            <div
-                                                                key={
-                                                                    option.slug
-                                                                }
-                                                                className="group flex items-center"
-                                                            >
-                                                                <input
-                                                                    defaultValue={
-                                                                        option.slug
-                                                                    }
-                                                                    defaultChecked={
-                                                                        inputState.includes(
-                                                                            `filter-${option.slug}`,
-                                                                        )
-                                                                            ? true
-                                                                            : false
-                                                                    }
-                                                                    id={`filter-${option.slug}`}
-                                                                    name={`${section.id}[]`}
-                                                                    type="checkbox"
-                                                                    className="h-4 w-4 rounded border-gray-300 text-primary focus:ring-secondary"
-                                                                    onClick={() =>
-                                                                        handleTagToggle(
-                                                                            option.slug,
-                                                                        )
-                                                                    }
-                                                                />
-                                                                <label
-                                                                    htmlFor={`filter-${option.slug}`}
-                                                                    className="ml-3 whitespace-nowrap pr-6 text-sm font-medium text-gray-900"
-                                                                >
-                                                                    {
-                                                                        option.title
-                                                                    }
-                                                                </label>
-                                                            </div>
-                                                        ),
-                                                    )}
-                                                </form>
-                                            </PopoverPanel>
-                                        </Popover>
-                                    ))}
-                                </PopoverGroup>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-    );
-}
+			<!-- Empty Message -->
+			<p
+				x-show="filteredIndustries.length === 0"
+				class="px-2 py-1.5 text-gray-600"
+			>
+				No results founds.
+			</p>
+		</div>
+	</div>
+</div>

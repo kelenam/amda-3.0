@@ -1,0 +1,21 @@
+---
+import DefaultHero from "../../components/Headings/DefaultHero.astro";
+import StandardLayout from "../../layouts/StandardLayout.astro";
+const page_details = {
+	title: "AMDA Faculty Videos",
+	display_title: "AMDA Faculty Videos",
+	metaTitle: "",
+	metaDescription: "",
+	metaImage: "",
+	tagline: "",
+};
+---
+
+<StandardLayout
+	title={page_details.title}
+	metaTitle={page_details.metaTitle}
+	metaDescription={page_details.metaDescription}
+	metaImage={page_details.metaImage}
+>
+	<div style='padding:56.25% 0 0 0;position:relative;'><iframe src='https://vimeo.com/showcase/1203050/embed2' allow='autoplay; fullscreen; picture-in-picture; gyroscope; accelerometer; clipboard-write; encrypted-media; web-share' frameborder='0' style='position:absolute;top:0;left:0;width:100%;height:100%;'></iframe></div>
+</StandardLayout>

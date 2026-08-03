@@ -1,0 +1,17 @@
+---
+import Programs from "../../../layouts/Programs.astro";
+const page_details = {
+    title: "Undergraduate Programs",
+	display_title: "Undergraduate Programs",
+	metaTitle: "",
+	metaDescription: "",
+	metaImage: "",
+	tagline: "",
+}
+const program_category = "undergraduate";
+---
+<Programs
+	page_details={page_details}
+    program_category={program_category}
+	query_params="&filter[program_categories:contains]=undergraduate"
+/>

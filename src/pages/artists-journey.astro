@@ -1,0 +1,145 @@
+---
+import StandardLayout from "../layouts/StandardLayout.astro";
+import { fetchCollection } from "../lib/api.js";
+let promos = null;
+let error = null;
+
+try {
+	promos = await fetchCollection("promos");
+} catch (e) {
+	error = e;
+}
+const page_details = {
+    title: "Artist's Journey",
+    display_title: "Artist's Journey",
+    tagline: '',
+    hero_banner_type: {
+        value: 'centered_simple',
+    },
+    page_nav: {},
+    metaDescription: `AMDA’s Artist’s Journey series brings you inside candid conversations with acclaimed actors, directors, and other creative professionals as they share personal stories, career insights, and hard-earned lessons. Filmed live on campus, or virtually, each hour-long session offers an inspiring look at the triumphs, challenges, and discoveries that shape a life in the performing arts.`,
+};
+---
+<StandardLayout
+    title={page_details.title}
+    metaDescription={page_details.metaDescription}
+    metaTitle={page_details.title}
+>
+    <div class="relative isolate h-50 pt-24 sm:h-100">
+        <img
+            src="https://amda-main.s3.amazonaws.com/assets/artist-s-journey-logo-1400x500px-2.jpg"
+            alt="artist's journey logo banner"
+            class="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+    </div>
+    <div class="mx-auto max-w-7xl">
+        <div class="cms mb-2 rounded-xl bg-slate-50 px-6 py-4 sm:mt-6">
+            {/* <h2>An Artist's Journey</h2> */}
+            <p>
+                AMDA’s Artist’s Journey series invites you into in-depth
+                conversations with acclaimed actors, directors, and
+                creative professionals as they share their personal
+                stories, career insights, and lessons learned. Filmed
+                live on campus — and at times virtually — in front of
+                AMDA students and faculty, each hour-long session offers
+                an inspiring look at the triumphs, challenges, and
+                discoveries that shape a life in the performing arts.
+            </p>
+        </div>
+        <div class="m-4 mx-auto p-2 text-center">
+            <a
+                href="https://explore.amda.edu/register/?id=13ffe372-c6e6-4bab-b6eb-1d1bb6aa63f9"
+                class="cta-primary-background-w-light-text sm:flex-0 m-1"
+            >
+                Learn More about AMDA
+            </a>
+        </div>
+        {/* <h3
+            id={''}
+            class="mx-2 mt-6 text-3xl font-extrabold tracking-tight text-secondary2 sm:text-4xl"
+        >
+            Upcoming Guests
+        </h3>
+        <div class="flex flex-wrap justify-center overflow-x-auto py-6">
+            {promos.map((promo) =>
+                !promo.past_guest ? (
+                    <div class="my-2 w-1/3 px-3">
+                        <img
+                            src={promo.image.url && promo.image.url}
+                            alt=""
+                            class="h-60 w-full rounded-lg object-cover object-center"
+                        />
+                        <div class="mt-2 flex max-w-80 justify-between">
+                            <div class="leading-4">
+                                <p class="text-xl font-bold text-slate-800">
+                                    {promo.title}
+                                </p>
+                                <p class="font-medium text-slate-900">
+                                    {promo.time_frame} ({promo.campus})
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                ) : (
+                    <></>
+                ),
+            )}
+        </div> */}
+        <section class="relative h-200" allowfullscreen>
+            <iframe
+                src="https://www.youtube.com/embed/videoseries?si=UWeF9C6whUcCK8Mm&amp;list=PLPPgJ7db_y7l5c4tYuxoSVsddJ5ANQPqh"
+                allow="fullscreen; autoplay"
+                autoplay
+                webkitallowfullscreen
+                mozallowfullscreen
+                allowfullscreen
+                frameborder="0"
+                class="absolute left-0 top-0 h-full w-full pb-8"
+            ></iframe>
+        </section>
+        <h3
+            id={''}
+            class="mx-2 mt-6 text-3xl font-extrabold tracking-tight text-secondary2 sm:text-4xl"
+        >
+            Previous Guests
+        </h3>
+        <div class="flex flex-wrap justify-center overflow-x-auto py-6">
+            {promos.map((promo) =>
+                promo.past_guest ? (
+                    <a
+                        class="my-2 w-full px-3 duration-200 hover:scale-95 sm:w-1/3"
+                        href={promo.link && promo.link}
+                    >
+                        <img
+                            src={promo.image.url && promo.image.url}
+                            alt=""
+                            class="h-60 w-full rounded-lg object-cover object-center"
+                        />
+                        <div class="mt-2 flex max-w-80 justify-between">
+                            <div class="leading-4">
+                                <p class="text-xl font-bold text-primary">
+                                    {promo.title}
+                                </p>
+                                <p class="text-xl font-serif leading-6 font-medium text-primary-darkest">
+                                    {promo.credits}
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                ) : (
+                    <></>
+                ),
+            )}
+        </div>
+        <div class="m-4 mx-auto p-2 text-center">
+            <a
+                href="https://www.youtube.com/watch?list=PLPPgJ7db_y7l5c4tYuxoSVsddJ5ANQPqh&v=09ejbrH-WHk"
+                class="cta-primary-background-light-w-primary-text sm:flex-0 m-w-1/2 m-1"
+            >
+                Explore More Artist's Journey Videos
+                <span aria-hidden="true"> &rarr;</span>
+            </a>
+        </div>
+    </div>
+</StandardLayout>
+

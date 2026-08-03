@@ -1,0 +1,195 @@
+---
+// import HeadingBannerNewsArticle from "@/Components/HeadingBanners/HeadingBannerNewsArticle";
+// import RenderNewsArticleBardComponent from "@/Utilities/RenderNewsArticleBardComponent";
+import CTAGroup from "../../components/bard/CTAGroup";
+import Image from "../../components/bard/Image";
+import Text from "../../components/bard/Text";
+import StandardLayout from "../../layouts/StandardLayout.astro";
+import { fetchEntry } from "../../lib/api"; 
+import dateFormatter from "../../lib/dateFormatter";
+const { slug } = Astro.params;
+let error = null;
+let article = null;
+export function getStaticPaths() {
+	return [
+        { params: { slug: `/tony-awards-2026` } },
+        { params: {"slug": "introducing-new-bfa-in-vocal-performance-commercial-music-program"}},
+        { params: {"slug":"introducing-new-bfa-in-vocal-performance-commercial-music-program"}},
+        { params: {"slug":"amda-art-as-a-platform-for-social-justice-black-history-month-2024"}},
+        { params: {"slug":"amda-graduates-shine-at-the-66th-annual-grammy-awards"}},
+        { params: {"slug":"amda-commemorates-womens-history-month-and-international-womens-day"}},
+        { params: {"slug":"2024-drama-league-award-nominations"}},
+        { params: {"slug":"2024-outer-critics-circle-award-nominations"}},
+        { params: {"slug":"join-us-at-our-may-2024-open-house-events"}},
+        { params: {"slug":"2024-drama-desk-award-nominations"}},
+        { params: {"slug":"2024-tony-award-nominations"}},
+        { params: {"slug":"2024-lucille-lortel-awards"}},
+        { params: {"slug":"remembering-amda-la-faculty-member-sean-viator"}},
+        { params: {"slug":"the-77th-annual-tony-awards"}},
+        { params: {"slug":"amda-sponsors-broadway-in-bryant-park-2024"}},
+        { params: {"slug":"upcoming-open-house-aug-10-2024"}},
+        { params: {"slug":"amda-ranks-4-on-playbills-10-most-represented-colleges-on-broadway-list"}},
+        { params: {"slug":"upcoming-open-house-nov-16-2024"}},
+        { params: {"slug":"amda-proudly-sponsors-season-5-of-broadwayworlds-next-on-stage-competition"}},
+        { params: {"slug":"from-amda-to-oz-amda-grads-defy-gravity-in-wicked"}},
+        { params: {"slug":"save-the-date-giving-tuesday-is-december-3-2024"}},
+        { params: {"slug":"save-the-date-giving-tuesday-is-december-3-2024-1"}},
+        { params: {"slug":"amda-graduate-luke-tennies-recipe-for-success"}},
+        { params: {"slug":"amda-and-iheartradio-broadway-announce-the-ultimate-talent-competition"}},
+        { params: {"slug":"broadway-shows-to-watch-in-2025"}},
+        { params: {"slug":"2025-lucille-lortel-award-nominations"}},
+        { params: {"slug":"2025-drama-league-award-nominations"}},
+        { params: {"slug":"2025-outer-critics-circle-award-nominations"}},
+        { params: {"slug":"must-watch-tv-shows-this-spring"}},
+        { params: {"slug":"2025-drama-desk-award-nominations"}},
+        { params: {"slug":"2025-tony-awards-nominations"}},
+        { params: {"slug":"amda-online-student-work"}},
+        { params: {"slug":"amda-welcomes-nycda-students"}},
+        { params: {"slug":"amda-returns-as-sponsor-of-broadway-in-bryant-park"}},
+        { params: {"slug":"amdas-dr-cynthia-clarke-to-deliver-prestigious-keynote-at-apa-2025-convention"}},
+        { params: {"slug":"theatre-degree-careers"}},
+        { params: {"slug":"alumni-spotlight-celebrating-10-years-of-hamilton-on-stage"}},
+        { params: {"slug":"amda-once-again-named-among-top-colleges-on-broadway-by-playbill"}},
+        { params: {"slug":"professional-dancer-jobs-stage-film-tv"}},
+        { params: {"slug":"amda-faculty-member-william-dickerson-publishes-new-book-on-twin-peaks"}},
+        { params: {"slug":"anthony-anderson-inspires-amda-students-during-artist-journey-event"}},
+        { params: {"slug":"a-historic-gift-launches-a-new-era-of-fundraising-and-access-at-amda"}},
+        { params: {"slug":"martin-lawrence-honored-at-amda-with-lifetime-achievement-award-at-inspiring-artist-journey-event"}},
+        { params: {"slug":"jobs-in-movies-tv-how-to-get-into-the-industry-and-build-a-lasting-career"}},
+        { params: {"slug":"amda-grad-marissa-bode-soars-in-wicked-for-good"}},
+        { params: {"slug":"how-amda-is-shaping-the-stars-of-tomorrow-a-student-perspective"}},
+        { params: {"slug":"ralph-macchio-visits-amda-students-during-special-artist-journey-event-in-new-york"}},
+        { params: {"slug":"team-kellys-newest-standout-amda-graduate-jonah-mayor-on-nbcs-the-voice"}},
+        { params: {"slug":"amda-alumni-earn-2026-drama-league-award-nominations"}},
+        { params: {"slug":"amda-alumni-earn-2026-drama-desk-award-nominations"}},
+        { params: {"slug":"amda-alumni-earn-2026-outer-critics-circle-award-nominations-1"}},
+        { params: {"slug":"amda-summer-acting-intensive-france"}},
+        { params: {"slug":"amda-alumni-earn-2026-tony-award-nominations"}},
+        { params: {"slug":"tony-awards-2026"}}
+    ];
+}
+try {
+	article = await fetchEntry('news_articles', slug);
+} catch (e) {
+	error = e;
+}
+---
+<StandardLayout
+	title={article.display_title ? article.display_title : article.title}
+	metaTitle={article.page_title
+		? article.page_title
+		: article.display_title
+			? article.display_title
+			: article.title}
+	metaDescription={article.page_description ? article.page_description : ""}
+	metaImage={article.page_thumbnail
+		? article.page_thumbnail.url
+		: "https://amda-main.s3.amazonaws.com/assets/amda2024_logos-purple_wordmark-600px.png"}
+> 
+	<!-- <HeadingBannerNewsArticle details={article} /> -->
+     	<div class="bg-white px-6 lg:px-8">
+			<div class="relative isolate overflow-hidden bg-gradient-to-b from-primary-lightest">
+				<div
+					class="absolute inset-y-0 right-1/2 -z-10 -mr-96 w-[200%] origin-top-right skew-x-[-30deg] bg-white shadow-xl shadow-primary-lightest ring-1 ring-primary-lightest sm:-mr-80 lg:-mr-96"
+					aria-hidden="true"
+				/>
+				<div class="mx-auto max-w-5xl sm:pt-16 pt-8 ">
+					<div class="mx-auto max-w-6xl lg:mx-0 flex-col">
+						{/* If image available */}
+						{article.banner_image ? (
+							<Image details={article.banner_image} />
+						) : (
+							<></>
+						)}
+						<div class=" mt-2 sm:mt-4">
+							<div class="leading-6 text-small">
+								<nav class="sm:hidden py-5" aria-label="Back">
+									<a
+										href="/news"
+										class="flex items-center text-sm font-medium  text-secondary hover:indigo-700"
+									>
+										<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+                                        </svg>
+										News
+									</a>
+								</nav>
+								<nav
+									class="hidden sm:flex px-1 py-5"
+									aria-label="Breadcrumb"
+								>
+									<ol role="list" class="flex items-center space-x-4">
+										<li>
+											<div class="flex">
+												<a
+													href="/"
+													class="text-sm font-medium text-secondary hover:text-secondary2"
+												>
+													Home
+												</a>
+											</div>
+										</li>
+										<li>
+											<div class="flex items-center">
+												<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                                                </svg>
+
+												<a
+													href="/news"
+													class="ml-4 text-sm font-medium text-secondary hover:text-secondary2 capitalize"
+												>
+													News
+												</a>
+											</div>
+										</li>
+									</ol>
+								</nav>
+							</div>
+							<h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+								{article.display_title ? article.display_title : article.title}
+							</h1>
+							<div class="my-2 sm:my-4 flex items-center">
+								{article.show_date_published && (
+									<time dateTime={article.date} class="mr-2 text-gray-600">
+										{article.date ? (
+											dateFormatter(article.date, true)
+										) : (
+											<span></span>
+										)}
+									</time>
+								)}
+								{article.article_tags && article.article_tags.length > 0 ? (
+									article.article_tags.map((tag) => (
+										<span
+											href=""
+											class="ml-2 relative z-10 rounded-full px-3 py-1 font-medium bg-fuchsia-50 text-primary-light  capitalize"
+										>
+											{tag.title}
+										</span>
+									))
+								) : (
+									<></>
+								)}
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-white sm:h-32" />
+			</div>
+		</div>
+	<div class="border border-t-gray-50 bg-white px-6 pb-24 pt-4 lg:px-8">
+		<div class="mx-auto max-w-5xl text-base leading-7 text-gray-700">
+			<div class="cms mt-6 leading-8 sm:text-lg">
+				{
+					article.content.map((section) => {
+                        if (section.type === "text") {
+					        return <Text details={section} />;
+                        }
+                    })
+				}
+			</div>
+		</div>
+	</div>
+</StandardLayout>

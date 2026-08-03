@@ -1,0 +1,121 @@
+---
+import DefaultHero from "../../components/Headings/DefaultHero.astro";
+import StandardLayout from "../../layouts/StandardLayout.astro";
+import { fetchCollection, fetchTaxonomy } from "../../lib/api.js";
+import dateFormatter from "../../lib/dateFormatter";
+let news = null;
+let news_filters = null;
+let error = null;
+
+try {
+	news = await fetchCollection("news_articles", "&sort=-date&fields=id,url,banner_image,show_date_published,date,article_tags,title,blurb'");
+	news_filters = await fetchTaxonomy("news_filters", "news");
+} catch (e) {
+	error = e;
+}
+const page_details = {
+	title: "News",
+	display_title: "AMDA College News, Student Stories, Alumni Updates & Events",
+	metaTitle: "AMDA College News, Student Stories, Alumni Updates & Events",
+	metaDescription:
+		"Explore stories, achievements, and the latest happenings from AMDA College of the Performing Arts — where artists create.",
+	metaImage: "",
+	tagline: "Discover",
+	body: "Explore stories, achievements, and the latest happenings from AMDA College of the Performing Arts — where artists create.",
+	dark: false,
+	display_options: {
+		value: "justify-center",
+		key: "justify-center",
+	},
+	cta_group: [
+		{
+			link: "/admissions-aid/undergraduate/audition",
+			title: "Visit Audition Page",
+			display_options: {
+				key: "cta-primary-background-light-w-primary-text",
+			},
+		},
+	],
+	hero_image: {
+		url: "https://amda-main.s3.amazonaws.com/images/on-air.jpg",
+		alt: "",
+	},
+};
+---
+
+<StandardLayout
+	title={page_details.title}
+	metaTitle={page_details.metaTitle}
+	metaDescription={page_details.metaDescription}
+	metaImage={page_details.metaImage}
+>
+	<DefaultHero data={page_details} />
+	<div class="max-w-7xl mx-auto">
+	
+		<div class="mx-auto mt-12 grid max-w-2xl gap-5 md:grid-cols-2 lg:max-w-none lg:grid-cols-4 pb-10">
+			{news.map((article) => (
+				<div class="mx-8 flex flex-col overflow-hidden shadow-lg hover:shadow-xl sm:mx-0">
+					<a key={article.id} href={article.url ? article.url : "#"}>
+						<div class="group shrink-0">
+							<img
+								class="h-44 w-full object-cover"
+								src={
+									article.banner_image.image
+										? article.banner_image.image.url
+										: "https://amda-main.s3.amazonaws.com/images/news/default.svg"
+								}
+								alt={article.alt ?? "AMDA logo.svg"}
+							/>
+						</div>
+						<div class="flex flex-1 flex-col justify-between bg-white p-4">
+							<div class="group mx-2 flex-1">
+								<div class="mt-2 flex flex-wrap items-center gap-x-1 text-xs">
+									{article.show_date_published ? (
+										<time
+											datetime={article.date}
+											class="mr-2 text-gray-600"
+										>
+											{article.date ? (
+												dateFormatter(article.date, true)
+											) : (
+												<span></span>
+											)}
+										</time>
+									) : (
+										<></>
+									)}
+									{article.article_tags.length > 0 &&
+										article.article_tags.map((tag) => (
+											<p class="relative rounded-full bg-fuchsia-50 px-3 py-1.5 font-medium capitalize text-primary-light">
+												{tag.title}
+											</p>
+										))}
+								</div>
+								<a href={article.url} class="">
+									<p class="mt-4 text-xl font-semibold leading-tight text-gray-900">
+										{article.title}
+									</p>
+									<p class="mt-2 line-clamp-4 text-base text-gray-500">
+										{article.blurb}
+										{console.log(article)}
+									</p>
+								</a>
+								<div class="my-3 flex items-center">
+									<div class="text-base font-medium">
+										<a
+											href={article.url}
+											class="cursor-pointer text-primary"
+										>
+											{" "}
+											Read More <span aria-hidden="true">&rarr;</span>
+										</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</a>
+				</div>
+			))}
+		</div>
+	</div>
+</StandardLayout>

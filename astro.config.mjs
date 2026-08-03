@@ -14,5 +14,6 @@ export default defineConfig({
     },
     redirects: {
     "/rfi": "/request-info",
+    "/student-life/student-employment": "/student-employment"
   }
 });

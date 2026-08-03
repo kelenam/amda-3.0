@@ -1,0 +1,215 @@
+---
+import StandardLayout from "../layouts/StandardLayout.astro";
+import { fetchCollection } from "../lib/api";
+import setTagColor from "../lib/setTagColor";
+const {page_details, program_category, query_params} = Astro.props;
+let programs = null;
+let error = null;
+try {
+	programs = await fetchCollection("programs", query_params);
+} catch (e) {
+	error = e;
+}
+---
+<StandardLayout
+	title={page_details.title}
+	metaTitle={page_details.metaTitle}
+	metaDescription={page_details.metaDescription}
+	metaImage={page_details.metaImage}
+>
+    <div class="flex flex-col pb-12 max-w-6xl mx-auto">
+        <div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
+            <div class="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
+                <div class="shadow overflow-hidden border-b border-gray-200 sm:rounded-lg">
+                    {/* MOBILE VIEW TABLES*/}
+                    <div class="flex md:hidden">
+                        <div class="bg-white divide-y divide-gray-200 w-full">
+                            {programs && programs.length > 0 ? (
+                                programs.map((program) => (
+                                    <a
+                                        href={`/programs/${program_category}/${program.slug}`}
+                                        key={program.id}
+                                        class="flex items-center p-1"
+                                    >
+                                        <div class="p-2 flex shrink-0">
+                                            <img
+                                                class="h-full w-32 cover rounded-md"
+                                                src={program.image && program.image.url}
+                                                alt={program.image && program.image.alt}
+                                            />
+                                        </div>
+                                        <div class="w-full flex justify-between">
+                                            <div class="py-1">
+                                                <div class="text-md font-medium text-gray-900 leading-tight">
+                                                    {program.display_title
+                                                        ? program.display_title
+                                                        : program.title}
+                                                </div>
+                                                <div class="text-sm text-gray-600 flex justify-evenly">
+                                                    <div class="flex-1">{program.blurb}</div>
+                                                </div>
+                                                <div class="flex flex-wrap">
+                                                    <div>
+                                                        {program.areas_of_study.map((area) => (
+                                                            <p
+                                                                class={
+                                                                    setTagColor(area.slug) +
+                                                                    " px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
+                                                                }
+                                                                key={area.slug}
+                                                            >
+                                                                {area.title}
+                                                            </p>
+                                                        ))}
+                                                    </div>
+                                                    <div class="py-1 mx-3 text-sm text-secondary-dark">
+                                                        {program.campuses.map((campus, idx) => (
+                                                            <span key={idx}>
+                                                                {program.campuses.length > 1 &&
+                                                                idx !== program.campuses.length - 1
+                                                                    ? campus.title + ", "
+                                                                    : campus.title}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                    <div class="py-1 mx-3 text-sm text-secondary-darker">
+                                                    
+                                                        {program.program_lengths &&
+                                                            program.program_lengths.map(
+                                                                (length, idx) =>
+                                                                    length &&
+                                                                    idx === 0 && (
+                                                                        <p key={idx} class="">
+                                                                            {length.title}
+                                                                        </p>
+                                                                    )
+                                                            )}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="flex flex-col justify-center mx-2 h-5 w-5 flex-shrink-0 text-secondary-lighter">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" class="size-6 text-primary">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </a>
+                                ))
+                            ) : (
+                                <></>
+                            )}
+                            {programs && programs.length === 0 && (
+                                <div class="p-6  text-gray-500">
+                                    No programs currently available for the specified tags.
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                    {/* TABLET VIEW AND UP TABLES*/}
+                    <ul
+                        role="list"
+                        class="divide-y divide-gray-200 min-w-full hidden md:table overflow-y-hidden"
+                    >
+                        {programs ? (
+                            programs.map((program) => (
+                                <li key={program.id}>
+                                    <a
+                                        href={`/programs/${program_category}/${program.slug}`}
+                                        class=" hover:bg-slate-50 grid grid-cols-12 px-3 py-4"
+                                    >
+                                        <div class="flex-auto flex-col self-center col-span-5">
+                                            <div class="flex items-center">
+                                                <div class="flex-shrink-0 h-full w-20">
+                                                    <img
+                                                        class="h-14 w-20 cover rounded-md"
+                                                        src={program.image && program.image.url}
+                                                        alt={program.image && program.image.alt}
+                                                    />
+                                                </div>
+                                                <div class="px-3 ml-2">
+                                                    <div class="text-md font-medium text-gray-900">
+                                                        {program.title}
+                                                        <div class="self-center">
+                                                            {program.areas_of_study.map((area) => (
+                                                                <p
+                                                                    class={
+                                                                        setTagColor(area.slug) +
+                                                                        " px-2 inline-flex text-xs leading-5 font-semibold rounded-full"
+                                                                    }
+                                                                    key={area.slug}
+                                                                >
+                                                                    {area.title}
+                                                                </p>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex-auto flex-col self-center col-span-4">
+                                            <div class="text-sm text-gray-600 pr-4">
+                                                {program.blurb}
+                                            </div>
+                                        </div>
+                                        <div class="flex-auto flex-col self-center col-span-2">
+                                            <div class="text-sm text-gray-600 xl:pl-4">
+                                                {program.program_lengths &&
+                                                    program.program_lengths.map(
+                                                        (length, idx) =>
+                                                            length &&
+                                                            idx === 0 && (
+                                                                <p key={idx} class="">
+                                                                    {length.title}
+                                                                </p>
+                                                            )
+                                                    )}
+                                            </div>
+                                        </div>
+                                        <div class="whitespace-nowrap text-sm text-gray-500 col-start-12 col-span-1 flex justify-end">
+                                            <div class="flex flex-wrap">
+                                                {program.campuses.map((campus, idx) => (
+                                                    <p
+                                                        key={idx}
+                                                        class="self-center items-center leading-"
+                                                    >
+                                                        {program.campuses.length > 1 &&
+                                                        idx !== program.campuses.length - 1
+                                                            ? campus.title + ", "
+                                                            : campus.title}
+                                                    </p>
+                                                ))}
+                                            </div>
+                                            <div class="px-4 whitespace-nowrap text-right text-sm font-medium self-center items-center">
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    class="h-5 w-5 text-secondary hover:text-secondary-dark"
+                                                    viewBox="0 0 20 20"
+                                                    fill="currentColor"
+                                                >
+                                                    <path
+                                                        fillRule="evenodd"
+                                                        d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                                                        clipRule="evenodd"
+                                                    />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            ))
+                        ) : (
+                            <li>
+                                <div class="p-6 text-gray-500">Loading programs...</div>
+                            </li>
+                        )}
+                        {programs && programs.length === 0 && (
+                            <li class="p-6  text-gray-500">
+                                No programs currently available for the specified filters.
+                            </li>
+                        )}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</StandardLayout>

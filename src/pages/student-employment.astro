@@ -1,0 +1,54 @@
+---
+import DefaultHero from "../components/Headings/DefaultHero.astro";
+import StandardLayout from "../layouts/StandardLayout.astro";
+const page_details = {
+	title: "Jobs at AMDA",
+	display_title: "Jobs at AMDA",
+	metaTitle: "AMDA College News, Student Stories, Alumni Updates & Events",
+	metaDescription: "",
+	metaImage: "",
+	tagline: "",
+	page_nav: {},
+	intro:
+		"This job boards is for the AMDA instituition at large. If you are a student looking for employment, please refer to the <a href='/student-employment'>Student Employment</a> page.",
+	hero_image: {
+		url: "https://amda-main.s3.amazonaws.com/images/on-air.jpg",
+		alt: "",
+	},
+};
+---
+
+<StandardLayout
+	title={page_details.title}
+	metaTitle={page_details.metaTitle}
+	metaDescription={page_details.metaDescription}
+	metaImage={page_details.metaImage}
+>
+	<div class="bg-slate-50 px-6 py-6 sm:pt-16 sm:pb-12 lg:px-8">
+		<div class="mx-auto max-w-3xl text-center">
+			<p class="tagline">{page_details.tagline && page_details.tagline}</p>
+			<h1 class="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+				{
+					page_details.display_title
+						? page_details.display_title
+						: page_details.title
+				}
+			</h1>
+			<div
+				class="mt-4 text leading-6 text-gray-600 html"
+				set:html={page_details.intro}
+			/>
+		</div>
+	</div>
+	<section class="bg-slate-50 pb-10">
+		<div
+			class="jv-careersite mx-auto max-w-4xl jobvite p-10 bg-white rounded-xl"
+			data-careersite="amda-internal"
+			data-force-redirect
+		>
+			<script
+				src="https://jobs.jobvite.com/__assets__/scripts/careersite/public/iframe.js"
+				defer></script>
+		</div>
+	</section>
+</StandardLayout>
