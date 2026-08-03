@@ -1,38 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-    --color-primary-lightest: #F2E3F7;
-    --color-primary-lighter: #CA8DDD;
-    --color-primary-light: #B156CD;
-    --color-primary: #5A206C;
-    --color-primary-dark: #481A57;
-    --color-primary-darker: #381443;
-    --color-primary-darkest: #240D2B;
+  --color-primary-lightest: #F2E3F7;
+  --color-primary-lighter: #CA8DDD;
+  --color-primary-light: #B156CD;
+  --color-primary: #5A206C;
+  --color-primary-dark: #481A57;
+  --color-primary-darker: #381443;
+  --color-primary-darkest: #240D2B;
 
-    --color-secondary-lightest: #FBE4F8;
-    --color-secondary-lighter: #EF90E1;
-    --color-secondary-light: #E656D1;
-    --color-secondary: #A51890;
-    --color-secondary-dark: #861374;
-    --color-secondary-darker: #620E55;
-    --color-secondary-darkest: #430A3A;
+  --color-secondary-lightest: #FBE4F8;
+  --color-secondary-lighter: #EF90E1;
+  --color-secondary-light: #E656D1;
+  --color-secondary: #A51890;
+  --color-secondary-dark: #861374;
+  --color-secondary-darker: #620E55;
+  --color-secondary-darkest: #430A3A;
 
-    --color-secondary2-lightest: #D5C1EB;
-    --color-secondary2-lighter: #A97FD6;
-    --color-secondary2-light: #8042C3;
-    --color-secondary2: #2F1748;
-    --color-secondary2-dark: #26133A;
-    --color-secondary2-darker: #1C0E2B;
-    --color-secondary2-darkest: #12091B;
+  --color-secondary2-lightest: #D5C1EB;
+  --color-secondary2-lighter: #A97FD6;
+  --color-secondary2-light: #8042C3;
+  --color-secondary2: #2F1748;
+  --color-secondary2-dark: #26133A;
+  --color-secondary2-darker: #1C0E2B;
+  --color-secondary2-darkest: #12091B;
 
-    --color-tertiary-lightest: #F5FCFE;
-    --color-tertiary-lighter: #D4F0FC;
-    --color-tertiary-light: #BCE8FB;
-    --color-tertiary: #8ED8F8;
-    --color-tertiary-dark: #0E9FDD;
-    --color-tertiary-darker: #096B95;
-    --color-tertiary-darkest: #043448;
+  --color-tertiary-lightest: #F5FCFE;
+  --color-tertiary-lighter: #D4F0FC;
+  --color-tertiary-light: #BCE8FB;
+  --color-tertiary: #8ED8F8;
+  --color-tertiary-dark: #0E9FDD;
+  --color-tertiary-darker: #096B95;
+  --color-tertiary-darkest: #043448;
 }
+
 @layer base {
   .tagline {
     @apply text-lg font-semibold leading-8 tracking-tight text-gray-900 block bg-gradient-to-r from-primary-light to-secondary-dark bg-clip-text text-transparent;
@@ -47,8 +48,8 @@
   */
   .cms h2 {
     @apply mt-6 text-3xl font-extrabold tracking-tight text-secondary2 sm:text-4xl;
-  } 
- 
+  }
+
   .cms h3 {
     @apply mt-5 text-2xl sm:text-3xl font-bold text-gray-800;
   }
@@ -145,6 +146,7 @@
   .right-side .cms img {
     @apply sm:max-w-lg max-w-md;
   }
+
   .right-side .cms {
     @apply sm:px-0 px-2;
   }
@@ -172,6 +174,7 @@
   .form div {
     @apply pb-1;
   }
+
   .form-error {
     @apply text-red-500 bg-red-100 text-center rounded p-1.5 mt-1;
   }
@@ -179,7 +182,8 @@
   .form .form_responses input[type="text"] {
     @apply block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-tertiary-darker sm:text-sm sm:leading-6;
   }
-/* 
+
+  /* 
   button {
     @apply rounded-md border-2 border-transparent hover:border-primary-light bg-primary px-9 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-light;
   } */
@@ -269,168 +273,169 @@
     @apply px-4 py-3 transform duration-500 ease-in-out border-2 hover:border-transparent bg-transparent border-primary text-base font-bold rounded-md shadow-sm text-primary hover:bg-primary hover:text-white sm:px-8;
   }
 }
-  /* ----------------------------------------------------------------- */
-  /* ------------------------ Base Styling  -------------------------- */
-  /* ----------------------------------------------------------------- */
+
+/* ----------------------------------------------------------------- */
+/* ------------------------ Base Styling  -------------------------- */
+/* ----------------------------------------------------------------- */
 
 /* Alpine js directive to prevent flashing element on load */
 [x-cloak] {
-    display: none !important;
+  display: none !important;
 }
+.accordion {
+  @apply flex w-full items-center justify-between text-left font-medium text-gray-800;
+}
+.color-block {
+  @apply text-white mt-1.5 flex w-full items-start justify-between bg-primary px-6 py-4 text-left;
+}
+
 .chevron {
   @apply mx-2 h-5 w-5 flex-shrink-0 text-secondary-lighter;
 }
+
 .tagline {
-    @apply text-lg font-semibold leading-8 tracking-tight block bg-linear-to-r from-primary-light to-secondary-dark bg-clip-text text-transparent;
+  @apply text-lg font-semibold leading-8 tracking-tight block bg-linear-to-r from-primary-light to-secondary-dark bg-clip-text text-transparent;
 }
 
 .html a {
-    @apply text-secondary;
+  @apply text-secondary;
 }
 
 .cms a {
-    @apply text-secondary;
+  @apply text-secondary;
 }
 
 .cms h2 {
-    @apply mt-6 text-3xl font-extrabold tracking-tight text-secondary2 sm:text-4xl;
+  @apply mt-6 text-3xl font-extrabold tracking-tight text-secondary2 sm:text-4xl;
 }
 
 .cms h3 {
-    @apply mt-5 text-2xl sm:text-3xl font-bold text-gray-800;
+  @apply mt-5 text-2xl sm:text-3xl font-bold text-gray-800;
 }
 
 .cms h4 {
-    @apply mt-4 text-2xl font-bold text-gray-800;
+  @apply mt-4 text-2xl font-bold text-gray-800;
 }
 
 .cms h5 {
-    @apply mt-4 text-xl font-bold text-gray-800;
+  @apply mt-4 text-xl font-bold text-gray-800;
 }
-
-.cms p {
-    /* @apply leading-6 text-gray-700 pt-1 pb-2; */
-}
-
-/* .cms p a {
-    @apply text-tertiary-dark;
-  } */
 
 .cms ul {
-    @apply list-disc ml-5 text-gray-600;
+  @apply list-disc ml-5 text-gray-600;
 }
 
 .cms ol {
-    @apply list-decimal ml-5 text-gray-600;
+  @apply list-decimal ml-5 text-gray-600;
 }
 
 .cms li p {
-    @apply px-1 leading-6;
+  @apply px-1 leading-6;
 }
 
 .cms hr {
-    @apply my-10 border border-gray-200;
+  @apply my-10 border border-gray-200;
 }
 
 .cms-nav-sidebar ul {
-    @apply list-none;
+  @apply list-none;
 }
 
 .cms table {
-    @apply my-1 border border-slate-200 pb-2 w-full sm:table-fixed table-auto break-words sm:break-normal;
+  @apply my-1 border border-slate-200 pb-2 w-full sm:table-fixed table-auto break-words sm:break-normal;
 }
 
 .cms table h3 {
-    @apply text-2xl sm:text-3xl font-semibold text-gray-800;
+  @apply text-2xl sm:text-3xl font-semibold text-gray-800;
 }
 
 .cms th {
-    @apply bg-slate-50 border-e border-slate-200;
+  @apply bg-slate-50 border-e border-slate-200;
 }
 
 .cms td {
-    @apply border border-slate-200;
+  @apply border border-slate-200;
 }
 
 .cms tr td p {
-    @apply leading-6 text-gray-700 pt-1;
+  @apply leading-6 text-gray-700 pt-1;
 }
 
 .cms td h3 {
-    @apply p-2;
+  @apply p-2;
 }
 
 .cms td h4 {
-    @apply p-2;
+  @apply p-2;
 }
 
 .cms td h5 {
-    @apply p-2;
+  @apply p-2;
 }
 
 .cms td p {
-    @apply p-2;
+  @apply p-2;
 }
 
 .cms blockquote p {
-    @apply p-8 font-serif bg-gray-100 text-gray-800 rounded-sm italic;
+  @apply p-8 font-serif bg-gray-100 text-gray-800 rounded-sm italic;
 }
 
 .cms img {
-    @apply rounded-lg w-full;
+  @apply rounded-lg w-full;
 }
 
 /* ----------------------------------------------------------------- */
 /* ----------------- Call-To-Action (CTA) Styling  ----------------- */
 /* ----------------------------------------------------------------- */
 .cta-primary-background-w-light-text {
-    @apply rounded-md border border-transparent bg-primary px-9 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-light;
+  @apply rounded-md border border-transparent bg-primary px-9 py-2.5 font-semibold text-white shadow-sm hover:bg-primary-light;
 }
 
 .cta-primary-background-light-w-primary-text {
-    @apply rounded-md bg-primary-lightest px-6 py-2.5 font-semibold text-primary shadow-sm hover:bg-tertiary-lighter;
+  @apply rounded-md bg-primary-lightest px-6 py-2.5 font-semibold text-primary shadow-sm hover:bg-tertiary-lighter;
 }
 
 .cta-secondary-background-w-light-text {
-    @apply rounded-md bg-secondary px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-secondary-light;
+  @apply rounded-md bg-secondary px-6 py-2.5 font-semibold text-white shadow-sm hover:bg-secondary-light;
 }
 
 .cta-secondary-background-light-with-secondary-text {
-    @apply rounded-md bg-secondary-lightest px-6 py-2.5 font-semibold text-secondary shadow-sm hover:bg-primary-lightest;
+  @apply rounded-md bg-secondary-lightest px-6 py-2.5 font-semibold text-secondary shadow-sm hover:bg-primary-lightest;
 }
 
 .cta-simple-primary-text {
-    @apply py-2.5 font-semibold text-primary hover:text-primary-light;
+  @apply py-2.5 font-semibold text-primary hover:text-primary-light;
 }
 
 .cta-simple-secondary-text {
-    @apply py-2.5 font-semibold text-secondary hover:text-secondary-light;
+  @apply py-2.5 font-semibold text-secondary hover:text-secondary-light;
 }
 
 .cta-simple-primary-lighter-text {
-    @apply py-2.5 font-semibold text-primary-lighter hover:text-primary-light;
+  @apply py-2.5 font-semibold text-primary-lighter hover:text-primary-light;
 }
 
 .cta-simple-secondary-lighter-text {
-    @apply py-2.5 font-semibold text-secondary-lighter hover:text-secondary-light;
+  @apply py-2.5 font-semibold text-secondary-lighter hover:text-secondary-light;
 }
 
 .cta-simple-off-white-text {
-    @apply py-2.5 font-semibold text-white hover:text-secondary-lightest;
+  @apply py-2.5 font-semibold text-white hover:text-secondary-lightest;
 }
 
 .cta-simple-dark-gray-text {
-    @apply py-2.5 font-semibold text-gray-800 hover:text-gray-900;
+  @apply py-2.5 font-semibold text-gray-800 hover:text-gray-900;
 }
 
 .cta-simple-dark-gray-text-with-border {
-    @apply px-4 py-3 transform duration-500 ease-in-out border-transparent font-semibold text-gray-800 hover:text-gray-900 border rounded-lg border-slate-300 hover:bg-slate-300 hover:border-transparent;
+  @apply px-4 py-3 transform duration-500 ease-in-out border-transparent font-semibold text-gray-800 hover:text-gray-900 border rounded-lg border-slate-300 hover:bg-slate-300 hover:border-transparent;
 }
 
 .cta-black-background-w-white-text {
-    @apply px-4 py-3 transform duration-500 ease-in-out border border-transparent bg-black hover:border-white text-base font-bold rounded-md shadow-sm text-white hover:bg-transparent sm:px-8;
+  @apply px-4 py-3 transform duration-500 ease-in-out border border-transparent bg-black hover:border-white text-base font-bold rounded-md shadow-sm text-white hover:bg-transparent sm:px-8;
 }
 
 .cta-primary-translucent-w-primary-border {
-    @apply px-4 py-3 transform duration-500 ease-in-out border-2 hover:border-transparent bg-transparent border-primary text-base font-bold rounded-md shadow-sm text-primary hover:bg-primary hover:text-white sm:px-8;
+  @apply px-4 py-3 transform duration-500 ease-in-out border-2 hover:border-transparent bg-transparent border-primary text-base font-bold rounded-md shadow-sm text-primary hover:bg-primary hover:text-white sm:px-8;
 }
