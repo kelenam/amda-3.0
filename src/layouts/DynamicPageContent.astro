@@ -1,0 +1,13 @@
+---
+import NavSidebar from "../components/NavSidebar.astro";
+import NavSidebarMobile from "../components/NavSidebarMobile.astro";
+import RenderBardIntro from "../lib/RenderBardIntro.jsx";
+import RenderHeading from "../lib/RenderHeading.jsx";
+
+const { page_details } = Astro.props;
+---
+
+<RenderHeading page_details={page_details} />
+<div>
+	<slot />
+</div>

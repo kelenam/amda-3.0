@@ -40,13 +40,17 @@ import AdmissionRequirementsList from "../components/bard/AdmissionRequirementsL
 export function getStaticPaths() {
 	return [
 		{ params: { slug: "programs" } },
+		{ params: { slug: "/programs/undergraduate" } },
+		{ params: { slug: "/programs/graduate" } },
+		{ params: { slug: "/programs/high-school" } },
+		{ params: { slug: "/programs/gap" } },
 		{ params: { slug: "academics" } },
 		{ params: { slug: "/academics/undergraduate" } },
-		{ params: { slug: "/academics/undergraduate/degrees-certificates" } },
-		{ params: { slug: "/academics/undergraduate/bfa" } },
-		{ params: { slug: "/academics/undergraduate/ba" } },
-		{ params: { slug: "/academics/undergraduate/aos" } },
-		{ params: { slug: "/academics/undergraduate/cert" } },
+		{ params: { slug: "/academics/undergraduate/degrees-certificates/bfa" } },
+		{ params: { slug: "/academics/undergraduate/degrees-certificates/ba" } },
+		{ params: { slug: "/academics/undergraduate/degrees-certificates/ac" } },
+		{ params: { slug: "/academics/undergraduate/degrees-certificates/aos" } },
+		{ params: { slug: "/academics/undergraduate/degrees-certificates/cert" } },
 		{ params: { slug: "/academics/undergraduate/areas-of-study" } },
 		{ params: { slug: "/academics/undergraduate/areas-of-study/acting" } },
 		{ params: { slug: "/academics/undergraduate/areas-of-study/dance" } },
@@ -75,6 +79,11 @@ export function getStaticPaths() {
 				slug: "/academics/undergraduate/areas-of-study/content-creation-minor",
 			},
 		},
+		{
+			params: {
+				slug: "/academics/undergraduate/areas-of-study/film-television-arts",
+			},
+		},
 		{ params: { slug: "/academics/graduate" } },
 		{ params: { slug: "/academics/graduate/degrees" } },
 		{ params: { slug: "/academics/graduate/degrees/master-of-fine-arts" } },
@@ -99,10 +108,21 @@ export function getStaticPaths() {
 		{ params: { slug: "admissions-aid" } },
 		{ params: { slug: "/admissions-aid/undergraduate" } },
 		{ params: { slug: "/admissions-aid/undergraduate/more-info" } },
+		{ params: { slug: "/admissions-aid/undergraduate/design-your-track" } },
 		{ params: { slug: "/admissions-aid/undergraduate/audition" } },
 		{
 			params: {
 				slug: "/admissions-aid/undergraduate/audition/campus-auditions",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/undergraduate/audition/acting-audition-details",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/undergraduate/audition/dance-audition-details",
 			},
 		},
 		{ params: { slug: "/admissions-aid/undergraduate/dates-lengths" } },
@@ -121,9 +141,63 @@ export function getStaticPaths() {
 		},
 		{
 			params: {
+				slug: "/admissions-aid/high-school",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/high-school/international-students",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/high-school/hsc-parent-info",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/high-school/demonstration-materials",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/high-school/dates-schedules",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/high-school/admitted-students",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/high-school/tuition-fees",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/online",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/online/dates-lengths",
+			},
+		},
+		{
+			params: {
+				slug: "/admissions-aid/online/international-students-online",
+			},
+		},
+		{
+			params: {
 				slug: "/admissions-aid/graduate",
 			},
 		},
+		{ params: { slug: "/admissions-aid/gap" } },
+		{ params: { slug: "/admissions-aid/gap/international-students" } },
+		{ params: { slug: "/admissions-aid/gap/dates-schedules" } },
+		{ params: { slug: "/admissions-aid/gap/admitted-students" } },
 		{ params: { slug: "/admissions-aid/graduate/dates-lengths" } },
 		{ params: { slug: "financial-aid-scholarships" } },
 		{ params: { slug: "/financial-aid-scholarships/undergraduate" } },
@@ -144,19 +218,17 @@ export function getStaticPaths() {
 		{ params: { slug: "/student-life/student-accounts" } },
 		// { params: { slug: "/student-life/student-employment" }},
 		{ params: { slug: "/student-life/student-handbook" } },
-		{ params: { slug: "/student-life/student-organizations" } },
 		{ params: { slug: "/student-life/amda-eats" } },
 		{ params: { slug: "/student-life/emergency-preparedness" } },
 		{ params: { slug: "about" } },
-		{ params: { slug: "/amda-at-a-glance" } },
-		{ params: { slug: "/about/offices-services" } },
+		{ params: { slug: "/about/amda-at-a-glance" } },
 		{ params: { slug: "/about/offices-services/performing-arts-library" } },
 		{ params: { slug: "/about/contact-us" } },
-		{ params: { slug: "/about/instituitional-learning-outcomes" } },
 		{ params: { slug: "edi" } },
 		{ params: { slug: "/edi/drc" } },
 		{ params: { slug: "/edi/drc/esa-policy" } },
 		{ params: { slug: "/edi/reporting-bias-incidents" } },
+		{ params: { slug: "/edi/lived-name-policy" } },
 		{ params: { slug: "/edi/title-ix" } },
 		{ params: { slug: "/edi/casting-practices" } },
 		{ params: { slug: "/edi/lives-name-policy" } },
@@ -184,11 +256,13 @@ export function getStaticPaths() {
 		{ params: { slug: "/giving/ways-to-give" } },
 		{ params: { slug: "events" } },
 		{ params: { slug: "/events/bring-amda-to-you" } },
+		{ params: { slug: "/events/international-engagement-events" } },
+		{ params: { slug: "/artists-journey" } },
 		{ params: { slug: "etc" } },
 		{ params: { slug: "/etc/terms-of-use" } },
 		{ params: { slug: "/etc/privacy-policy" } },
-		{ params: { slug: "/etc/disclosures" } },
 		{ params: { slug: "/etc/building-hours" } },
+		{ params: { slug: "/etc/niche" } },
 		{ params: { slug: "ilo" } },
 		{ params: { slug: "videos" } },
 		{ params: { slug: "/videos/faculty-videos" } },
@@ -200,6 +274,7 @@ export function getStaticPaths() {
 		{ params: { slug: "apply" } },
 		{ params: { slug: "thank-you" } },
 		{ params: { slug: "blackboard" } },
+		{ params: { slug: "ny-degree-pathway" } },
 	];
 }
 const { slug } = Astro.params;
