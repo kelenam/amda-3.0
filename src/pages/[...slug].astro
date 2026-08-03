@@ -6,7 +6,6 @@ import StaticPageContent from "../layouts/StaticPageContent.astro";
 import AnchoredHeading from "../components/AnchoredHeading";
 import Image from "../components/bard/Image";
 import CTAGroup from "../components/bard/CTAGroup";
-
 import AccordionSection from "../components/sections/AccordionSection.astro";
 import VideoEmbed from "../components/bard/VideoEmbed";
 import CtaCalloutWithImage from "../components/bard/CtaCalloutWithImage";
@@ -25,6 +24,7 @@ import CenteredStatementWithAccentBG from "../components/bard/CenteredStatementW
 import TwoColumnImageCards from "../components/bard/TwoColumnImageCards";
 import CenteredCallout from "../components/bard/CenteredCallout";
 import TabbedSectionCards from "../components/bard/TabbedSectionCards";
+import SideBySide from "../components/sections/SideBySide.astro";
 
 import LinkableStatsWithBackground from "../components/bard/LinkableStatsWithBackground";
 import Text from "../components/bard/Text";
@@ -34,11 +34,8 @@ import AdmissionRequirementsList from "../components/sections/AdmissionRequireme
 // import ThreeColumnsWithImages from "../components/bard/ThreeColumnsWithImages";
 // import FullWidthAccordionListSection from "../components/bard/FullWidthAccordionListSection";
 // import ScrollingCarousel from "../components/bard/ScrollingCarousel";
-// import SideBySide from "../components/bard/SideBySide";
 // import SplitCarousel from "../components/bard/SplitCarousel";
 // import WithSidebar from "../components/bard/WithSidebar";
-
-
 
 export function getStaticPaths() {
 	return [
@@ -314,7 +311,7 @@ if (!page_details && !error) {
 				} else if (section.type === "text") {
 					return <Text details={section} />;
 				} else if (section.type === "accordion") {
-					return <AccordionSection details={section}/>;
+					return <AccordionSection details={section} />;
 				} else if (section.type === "stats_with_background") {
 					return <StatsWithBackground details={section} />;
 				} else if (section.type === "linkable_stats_with_background") {
@@ -363,6 +360,8 @@ if (!page_details && !error) {
 					return <VideoEmbed details={section} />;
 				} else if (section.type === "video_gallery") {
 					return <VideoGallery details={section} />;
+				} else if (section.type === "side_by_side") {
+					return <SideBySide details={section} />;
 				} else if (section.type === "with_sidebar") {
 					// return <WithSidebar details={section} />
 				} else if (section.type === "admission_requirements_list") {
