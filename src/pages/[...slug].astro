@@ -2,40 +2,7 @@
 import { fetchPage } from "../lib/api.js";
 import StandardLayout from "../layouts/StandardLayout.astro";
 import StaticPageContent from "../layouts/StaticPageContent.astro";
-//****  jx Bard Components *****/
-import AnchoredHeading from "../components/AnchoredHeading";
-import Image from "../components/bard/Image";
-import CTAGroup from "../components/bard/CTAGroup";
-import AccordionSection from "../components/sections/AccordionSection.astro";
-import VideoEmbed from "../components/bard/VideoEmbed";
-import CtaCalloutWithImage from "../components/bard/CtaCalloutWithImage";
-import StatsWithBackground from "../components/bard/StatsWithBackground";
-import HalfImageHalfText from "../components/bard/HalfImageHalfText";
-import TestimonialsGrid from "../components/bard/TestimonialsGrid";
-import ThreeColumnsWithHeader from "../components/bard/ThreeColumnsWithHeader";
-import BackgroundImageWithDetailOverlay from "../components/bard/BackgroundImageWithDetailOverlay";
-import ThreeColumnsWithBackground from "../components/bard/ThreeColumnsWithBackground";
-import ImagesWithDetails from "../components/bard/ImagesWithDetails";
-import ScrollingCards from "../components/bard/ScrollingCards";
-import HalfTextQuadrantHalfImage from "../components/bard/HalfTextQuadrantHalfImage";
-import FourColumnsImageAndTextCards from "../components/bard/FourColumnsImageAndTextCards";
-import CompactWideCallout from "../components/bard/CompactWideCallout";
-import CenteredStatementWithAccentBG from "../components/bard/CenteredStatementWithAccentBG";
-import TwoColumnImageCards from "../components/bard/TwoColumnImageCards";
-import CenteredCallout from "../components/bard/CenteredCallout";
-import TabbedSectionCards from "../components/bard/TabbedSectionCards";
-import SideBySide from "../components/sections/SideBySide.astro";
-
-import LinkableStatsWithBackground from "../components/bard/LinkableStatsWithBackground";
-import Text from "../components/bard/Text";
-import VideoGallery from "../components/bard/VideoGallery";
-
-import AdmissionRequirementsList from "../components/sections/AdmissionRequirementsList.astro";
-// import ThreeColumnsWithImages from "../components/bard/ThreeColumnsWithImages";
-// import FullWidthAccordionListSection from "../components/bard/FullWidthAccordionListSection";
-// import ScrollingCarousel from "../components/bard/ScrollingCarousel";
-// import SplitCarousel from "../components/bard/SplitCarousel";
-// import WithSidebar from "../components/bard/WithSidebar";
+import DelegateSection from "../lib/delegateSection.astro";
 
 export function getStaticPaths() {
 	return [
@@ -304,72 +271,6 @@ if (!page_details && !error) {
 	metaImage={page_details?.meta_page_thumbnail?.url}
 >
 	<StaticPageContent page_details={page_details}>
-		{
-			page_details.page_content.map((section) => {
-				if (section.type === "anchored_heading") {
-					return <AnchoredHeading details={section} />;
-				} else if (section.type === "text") {
-					return <Text details={section} />;
-				} else if (section.type === "accordion") {
-					return <AccordionSection details={section} />;
-				} else if (section.type === "stats_with_background") {
-					return <StatsWithBackground details={section} />;
-				} else if (section.type === "linkable_stats_with_background") {
-					return <LinkableStatsWithBackground details={section} />;
-				} else if (section.type === "centered_callout") {
-					return <CenteredCallout details={section} />;
-				} else if (section.type === "half_text_half_image") {
-					return <HalfImageHalfText details={section} />;
-				} else if (section.type === "half_text_quadrant_half_image") {
-					return <HalfTextQuadrantHalfImage details={section} />;
-				} else if (section.type === "testimonials_grid") {
-					return <TestimonialsGrid details={section} />;
-				} else if (section.type === "three_columns_with_header") {
-					return <ThreeColumnsWithHeader details={section} />;
-				} else if (section.type === "three_columns_with_background") {
-					return <ThreeColumnsWithBackground details={section} />;
-				} else if (section.type === "three_columns_with_images") {
-					// return <ThreeColumnsWithImages details={section} />;
-				} else if (section.type === "background_image_with_detail_overlay") {
-					return <BackgroundImageWithDetailOverlay details={section} />;
-				} else if (section.type === "cta_group") {
-					return <CTAGroup details={section} />;
-				} else if (section.type === "image") {
-					return <Image details={section} />;
-				} else if (section.type === "images_with_details") {
-					return <ImagesWithDetails details={section} />;
-				} else if (section.type === "scrolling_cards") {
-					return <ScrollingCards details={section} />;
-				} else if (section.type === "cta_callout_with_image") {
-					return <CtaCalloutWithImage details={section} />;
-				} else if (section.type === "two_column_image_cards") {
-					return <TwoColumnImageCards details={section} />;
-				} else if (section.type === "split_carousel") {
-					// return <SplitCarousel details={section} />
-				} else if (section.type === "centered_statement_with_accent_bg") {
-					return <CenteredStatementWithAccentBG details={section} />;
-				} else if (section.type === "four_columns_image_and_text_cards") {
-					return <FourColumnsImageAndTextCards details={section} />;
-				} else if (section.type === "compact_wide_callout") {
-					return <CompactWideCallout details={section} />;
-				} else if (section.type === "full_width_accordion_list_section") {
-					// return <FullWidthAccordionListSection details={section} />;
-				} else if (section.type === "tabbed_section_cards") {
-					return <TabbedSectionCards details={section} />;
-				} else if (section.type === "video_embed") {
-					return <VideoEmbed details={section} />;
-				} else if (section.type === "video_gallery") {
-					return <VideoGallery details={section} />;
-				} else if (section.type === "side_by_side") {
-					return <SideBySide details={section} />;
-				} else if (section.type === "with_sidebar") {
-					// return <WithSidebar details={section} />
-				} else if (section.type === "admission_requirements_list") {
-					return <AdmissionRequirementsList details={section} />;
-				} else {
-					return <Text details={section} />;
-				}
-			})
-		}
+		<DelegateSection sections={page_details.page_content} />
 	</StaticPageContent>
 </StandardLayout>
