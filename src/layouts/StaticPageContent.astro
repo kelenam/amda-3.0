@@ -1,6 +1,7 @@
 ---
 import NavSidebar from "../components/NavSidebar.astro";
 import NavSidebarMobile from "../components/NavSidebarMobile.astro";
+import classNames from "../lib/classNames";
 import RenderBardIntro from "../lib/RenderBardIntro.jsx";
 import RenderHeading from "../lib/RenderHeading.jsx";
 
@@ -12,10 +13,17 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 <div class="max-w-6xl mx-auto px-6">
 	{
 		hasSidebar && (
-			<NavSidebarMobile sidebar={page_details.page_nav.sidebar} class="sm:hidden flex"/>
+			<NavSidebarMobile
+				sidebar={page_details.page_nav.sidebar}
+				class="sm:hidden flex"
+			/>
 		)
 	}
-	<div class={`flex ${hasSidebar ? "justify-between flex-row-reverse" : ""}`}>
+	<div
+		class={classNames(
+			`flex ${hasSidebar ? "justify-between flex-row-reverse sm:ml-6 lg:ml-10" : ""}`,
+		)}
+	>
 		{hasSidebar && <NavSidebar sidebar={page_details.page_nav.sidebar} />}
 		{
 			page_details.hero_banner_type?.value === "default" && (
@@ -25,7 +33,12 @@ const hasSidebar = page_details.page_nav?.sidebar?.length > 0;
 							{page_details.tagline}
 						</h2>
 					)}
-					<div class="mt-6 text-lg leading-7">
+					<div
+						class={classNames(
+							"mt-6 text-lg leading-7 ",
+							`${hasSidebar ? "sm:mr-6 lg:mr-10" : ""}`,
+						)}
+					>
 						{/* <IntroBardRenderer sections={page_details.intro} client:load /> */}
 						{page_details.intro && (
 							<RenderBardIntro sections={page_details.intro} />

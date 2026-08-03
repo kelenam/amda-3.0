@@ -17,13 +17,13 @@ import CTAGroup from "../../components/bard/CTAGroup";
 			type="button"
 			class="group accordion color-block"
 		>
-			<span class="flex-1 text-xl font-semibold">{details.title}</span>
+			<span class="flex-1 text-xl font-medium">{details.title}</span>
 
 			<!-- Heroicons mini chevron-up -->
 			<svg
 				x-show="$disclosure.isOpen"
 				x-cloak
-				class="shrink-0 text-white size-5 group-hover:text-secondary"
+				class="shrink-0 text-white size-5 group-hover:text-secondary-lightest"
 				aria-hidden="true"
 				xmlns="http://www.w3.org/2000/svg"
 				viewBox="0 0 20 20"
@@ -38,7 +38,7 @@ import CTAGroup from "../../components/bard/CTAGroup";
 			<!-- Heroicons mini chevron-down -->
 			<svg
 				x-show="!$disclosure.isOpen"
-				class="shrink-0 text-white s size-5 group-hover:text-secondary"
+				class="shrink-0 text-white s size-5 group-hover:text-secondary-lightest"
 				aria-hidden="true"
 				xmlns="http://www.w3.org/2000/svg"
 				viewBox="0 0 20 20"
