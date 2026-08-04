@@ -1,0 +1,138 @@
+---
+import DelegateSection from "../../lib/delegateSection.astro";
+const { details } = Astro.props;
+---
+
+<link
+	rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.5.x/dist/css/glide.core.min.css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/@glidejs/glide@3.5.x"></script>
+
+<style>
+	.glide__arrow {
+		border: none;
+	}
+	.glide__arrow--left,
+	span svg {
+		color: white;
+	}
+</style>
+<div class="bg-gradient-to-b from-[#22002c] via-primary to-[#ffffff] pt-4">
+	<div class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+		<div
+			class="px-4 sm:flex sm:items-center sm:justify-between sm:px-6 lg:px-8 xl:px-0"
+		>
+			<div class="mx-auto max-w-4xl text-center">
+				<h2 class="text-2xl font-extrabold text-white md:text-3xl lg:text-4xl">
+					See What's Happening at AMDA
+				</h2>
+			</div>
+		</div>
+		<a
+			href="#events"
+			class="hidden pb-2 text-end text-sm font-medium text-primary-lightest hover:text-secondary-lighter sm:block"
+		>
+			Browse All <span aria-hidden="true"> &rarr;</span>
+		</a>
+		<div
+			x-data="{
+                init() {
+                    new Glide(this.$refs.glide, {
+                        perView: 3,
+                        breakpoints: {
+                            640: {
+                                perView: 1,
+                            },
+                        },
+                        autoplay: 5000,
+                        type: 'carousel',
+                        animationDuration: 600,
+                        hoverpause: true
+                    }).mount({})
+                },
+            }"
+		>
+			<div x-ref="glide" class="glide block relative px-12 pt-6 sm:pt-4">
+				<div class="glide__track" data-glide-el="track">
+					<ul class="glide__slides">
+						{
+							details.carousel_items.map((item) => (
+								<li class="glide__slide flex flex-col items-center justify-center pb-6 w-80 rounded-md">
+									{console.log(item)}
+									<a href={item.link}>
+										<img
+											class="w-full rounded-lg max-h-50"
+											src={item.image.url}
+											alt={item.title}
+										/>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+				<div
+					class="glide__arrows pointer-events-none absolute inset-0 flex items-center justify-between"
+					data-glide-el="controls"
+				>
+					<!-- Previous Button -->
+					<button
+						class="glide__arrow glide__arrow--left pointer-events-auto disabled:opacity-50 rounded-lg border border-gray-200 p-1 inline-flex items-center justify-center"
+						data-glide-dir="<"
+					>
+						<span aria-hidden="true">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke-width="1.5"
+								stroke="currentColor"
+								class="size-6 text-gray-600"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="M15.75 19.5 8.25 12l7.5-7.5"></path>
+							</svg>
+						</span>
+						<span class="sr-only">Skip to previous slide page</span>
+					</button>
+
+					<!-- Next Button -->
+					<button
+						class="glide__arrow glide__arrow--left pointer-events-auto disabled:opacity-50 rounded-lg border border-gray-200 p-1 inline-flex items-center justify-center"
+						data-glide-dir=">"
+					>
+						<span aria-hidden="true">
+							<svg
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke-width="1.5"
+								stroke="currentColor"
+								class="size-6 text-gray-600"
+							>
+								<path
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									d="m8.25 4.5 7.5 7.5-7.5 7.5"></path>
+							</svg>
+						</span>
+						<span class="sr-only">Skip to next slide page</span>
+					</button>
+				</div>
+
+				<div class="px-4 sm:hidden">
+					<a
+						href="/events"
+						class="block pb-2 text-center text-sm font-semibold text-primary-dark hover:text-secondary-dark hover:opacity-90"
+					>
+						Browse all Events
+						<span aria-hidden="true"> &rarr;</span>
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

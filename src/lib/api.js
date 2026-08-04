@@ -26,9 +26,9 @@ export async function fetchCollection(collection, queryParams = "") {
 	return data ?? null;
 }
 
-export async function fetchEntry(collection, slug ) {
+export async function fetchEntry(collection, slug, queryParams = "") {
 	const data = await fetchCms(
-		`collections/${collection}/entries?filter[published]=true&filter[slug]=${slug}`,
+		`collections/${collection}/entries?filter[published]=true&filter[slug]=${slug}${queryParams}`,
 	);
 	return data?.[0] ?? null;
 }

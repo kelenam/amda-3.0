@@ -1,63 +1,52 @@
 ---
 import StandardLayout from "../layouts/StandardLayout.astro";
-import ScrollingCarousel from "../components/ScrollingCarousel.astro";
+import { fetchEntry } from "../lib/api";
+import HomepageVideo from "../components/sections/HomepageVideo";
+import HalfTextQuadrantHalfImage from "../components/bard/HalfTextQuadrantHalfImage";
+import BackgroundImageWithDetailOverlay from "../components/bard/BackgroundImageWithDetailOverlay";
+import HalfImageHalfText from "../components/bard/HalfImageHalfText";
+import CtaCalloutWithImage from "../components/bard/CtaCalloutWithImage";
+import Carousel from "../components/sections/Carousel.astro";
+import FeaturedNewsArticles from "../components/sections/FeaturedNewsArticles.astro";
+//split Carousel
+//featuredNews
 
-const details = {
-	header: {
-		header_line_1: "Your Future Career Starts with",
-		header_line_2: "Your AMDA Application",
-		blurb:
-			"For over 60 years, The American Musical and Dramatic Academy has launched some of the most successful careers in Film, Television, Broadway, Music, and more. With campuses in New York City and Hollywood, AMDA serves as both school and stage- providing an unparalleled performing arts education to a diverse community of creative artists from around the world.",
-		cta_1: {
-			title: "Get Started",
-			url: "/apply",
-		},
-		cta_2: {
-			title: "Watch Videos",
-			url: "https://www.amda.edu/videos",
-		},
-	},
-};
+let page_details = null;
+export function getStaticPaths() {
+	return [{ params: { slug: "null" } }];
+}
+try {
+	page_details = await fetchEntry("pages", "home", "&filter[slug]=home");
+} catch (e) {
+	error = e;
+}
+console.log(page_details.homepage_components);
 ---
+
 <StandardLayout title="Home">
-	<div class="overflow-x-hidden" >
+	<div class="overflow-x-hidden">
 		<div class="relative z-0">
 			<span class="absolute inset-x-0 bottom-0 h-1/2 bg-gray-900"></span>
 			<div class="max-w-8xl mx-auto bg-gray-900 sm:px-6 lg:px-8">
 				<div>
-					<div class="absolute inset-0 w-screen overflow-hidden">
-						<div style="padding:56.25% 0 0 0;position:relative;">
-							<iframe
-								src="https://player.vimeo.com/video/770007966?h=931d08a3f1&badge=0&autopause=0&player_id=0&app_id=58479"
-								frameborder="0"
-								allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-								referrerpolicy="strict-origin-when-cross-origin"
-								style="position:absolute;top:0;left:0;width:100%;height:100%;"
-								title="AMDA Montage"></iframe>
-						</div><script src="https://player.vimeo.com/api/player.js" ></script>
-						<div
-							class="absolute inset-0 overflow-hidden bg-black opacity-0 md:opacity-55"
-						>
-						</div>
-					</div>
+					<HomepageVideo page_details={page_details} client:load />
 					<div class="relative px-16 py-16 sm:px-6 sm:py-24 lg:px-56 lg:py-32">
 						<h1
 							class="text-center text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
 						>
 							<p class="block text-white">
-								{details.header.header_line_1}
+								{page_details.header_line_1}
 							</p>
 							<p
 								class="first-letter: block bg-linear-to-l from-purple-600 to-blue-400 bg-clip-text text-transparent"
 							>
-								{details.header.header_line_2}
+								{page_details.header_line_2}
 							</p>
 						</h1>
 						<div
 							class="mx-auto mt-12 max-w-xl text-center text-xl text-white sm:mt-6 sm:max-w-3xl"
-						>
-							{details.header.blurb}
-						</div>
+							set:html={page_details.description}
+						/>
 						<div
 							class="mx-auto mt-10 max-w-sm sm:flex sm:max-w-none sm:justify-center"
 						>
@@ -65,17 +54,17 @@ const details = {
 								class="space-y-4 sm:mx-auto sm:inline-grid sm:grid-cols-2 sm:gap-5 sm:space-y-0"
 							>
 								<a
-									href={details.header.cta_1.url}
-									class="flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-3 text-base font-medium text-white shadow-sm hover:bg-secondary sm:px-8"
+									href={page_details.cta_1_url}
+									class="flex items-center justify-center rounded-md border border-transparent bg-primary px-4 py-3 text-base font-medium text-white shadow-sm hover:bg-secondary sm:px-8 cursor-pointer"
 								>
-									{details.header.cta_1.title}
+									{page_details.cta_1_title}
 								</a>
 								<a
-									href={details.header.cta_2.url}
+									href={page_details.cta_2_url}
 									target="_blank"
-									class="flex transform items-center justify-center rounded-md border border-transparent bg-black px-4 py-3 text-base font-bold text-white shadow-sm duration-500 ease-in-out hover:border-white hover:bg-transparent sm:px-8"
+									class="flex transform items-center justify-center rounded-md border border-transparent bg-black px-4 py-3 text-base font-bold text-white shadow-sm duration-500 ease-in-out hover:border-white hover:bg-transparent sm:px-8 cursor-pointer"
 								>
-									{details.header.cta_2.title}
+									{page_details.cta_2_title}
 								</a>
 							</div>
 						</div>
@@ -83,6 +72,37 @@ const details = {
 				</div>
 			</div>
 		</div>
-		<ScrollingCarousel client:load />
+		<Carousel details={page_details.homepage_components[0]} />
+		<FeaturedNewsArticles details={page_details.homepage_components[1]}/>
+		{
+			page_details && (
+				<HalfTextQuadrantHalfImage
+					details={page_details.homepage_components[2]}
+				/>
+			)
+		}
+		{
+			page_details && (
+				<BackgroundImageWithDetailOverlay
+					details={page_details.homepage_components[3]}
+				/>
+			)
+		}
+		{
+			page_details && (
+				<HalfImageHalfText details={page_details.homepage_components[4]} />
+			)
+		}
+		{
+			page_details && (
+				<HalfImageHalfText details={page_details.homepage_components[5]} />
+			)
+		}
+		<!-- Split Carousel -->
+		{
+			page_details && (
+				<CtaCalloutWithImage details={page_details.homepage_components[7]} />
+			)
+		}
 	</div>
 </StandardLayout>

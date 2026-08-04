@@ -1,5 +1,6 @@
 
 export default function HalfTextQuadrantHalfImage({details}) {
+    {console.log(details)}
     return (
         <div className="relative bg-primary-dark">
             <div className="h-80 absolute inset-x-0 bottom-0 xl:top-0 xl:h-full">

@@ -1,0 +1,122 @@
+---
+import StandardLayout from "../../layouts/StandardLayout.astro";
+import { fetchCollection, fetchTaxonomy } from "../../lib/api.js";
+import dateFormatter from "../../lib/dateFormatter";
+let news = null;
+let error = null;
+
+try {
+	news = await fetchCollection("news_articles", "&fields=id,banner_image,alt,show_date_published,date,article_tags,url,blurb&filter[published]=true&limit=4&sort=featured_order");
+} catch (e) {
+	error = e;
+}
+const { details } = Astro.props;
+---
+<div class="py-12 pb-20">
+    <div class="mx-auto max-w-2xl text-center">
+        <p class="text-sm font-semibold uppercase">
+            <span class="bg-gradient-to-r from-tertiary-dark to-primary bg-clip-text text-transparent">
+                Follow the Latest
+            </span>
+        </p>
+        <h2
+            id={
+                details.title
+                    ? details.title.replace(/\s+/g, "-").toLowerCase()
+                    : ""
+            }
+            class="text-3xl tracking-tight font-extrabold text-gray-900 sm:text-4xl"
+        >
+            Trending News
+        </h2>
+    </div>
+    <div class="relative isolate bg-white pb-16 px-4 sm:px-6 lg:pb-20 lg:px-8">
+        <div class="relative max-w-7xl mx-auto">
+            <p class="text-end">
+                <a
+                    href="/news"
+                    class="text-end text-primary text-sm font-semibold"
+                >
+                    View All Articles <span aria-hidden="true">&rarr;</span>
+                </a>
+            </p>
+            <div class="mt-12 max-w-2xl mx-auto grid gap-5 md:grid-cols-2 lg:grid-cols-4 lg:max-w-none">
+                {news && news.length > 0 ? (
+                    news.map((article) => (
+                        <div
+                            class="mx-8 sm:mx-0 flex flex-col shadow-lg hover:shadow-xl overflow-hidden"
+                            key={article.id}
+                        >
+                            <div class="flex-shrink-0 group">
+                                <img
+                                    class="h-44 w-full object-cover"
+                                    src={
+                                        article.banner_image.image
+                                            ? article.banner_image.image.url
+                                            : "https://amda-main.s3.amazonaws.com/images/news/default.svg"
+                                    }
+                                    alt={article.alt ?? "AMDA logo.svg"}
+                                />
+                            </div>
+                            <div class="flex-1 bg-white p-4 flex flex-col justify-between">
+                                <div class="flex-1 group mx-2">
+                                    <div class="mt-2 flex items-center gap-x-4 text-xs">
+                                        {article.show_date_published ? (
+                                            <time
+                                                key={article.id}
+                                                dateTime={article.date}
+                                                class="text-gray-500"
+                                            >
+                                                {article.date ? (
+                                                    dateFormatter(article.date, true)
+                                                ) : (
+                                                    <span></span>
+                                                )}
+                                            </time>
+                                        ) : (
+                                            <></>
+                                        )}
+                                        {article.article_tags &&
+                                        article.article_tags.length > 0 ? (
+                                            article.article_tags.map((tag) => (
+                                                <span
+                                                    // href={`/news?filter=${article.article_tags[0]}`}
+                                                    class="relative z-10 rounded-full bg-fuchsia-50 px-3 py-1.5 font-medium text-primary-light hover:bg-gray-100 capitalize"
+                                                >
+                                                    {tag.title}
+                                                </span>
+                                            ))
+                                        ) : (
+                                            <span></span>
+                                        )}
+                                    </div>
+                                    <a href={article.url} class="">
+                                        <p class="mt-4 text-xl font-semibold leading-tight text-gray-900">
+                                            {article.title}
+                                        </p>
+                                        <p class="mt-2 text-base text-gray-500 line-clamp-4">
+                                            {article.blurb}
+                                        </p>
+                                    </a>
+                                    <div class="my-3 flex items-center">
+                                        <div class="text-base font-medium">
+                                            <a
+                                                href={article.url}
+                                                class="cursor-pointer text-primary"
+                                            >
+                                                {" "}
+                                                Read More <span aria-hidden="true">&rarr;</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ))
+                ) : (
+                    <div>No articles posted.</div>
+                )}
+            </div>
+        </div>
+    </div>
+</div>
